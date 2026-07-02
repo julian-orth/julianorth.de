@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Julian Orth — Frontend Engineer (React/TypeScript)",
+    "description": "Portfolio of Julian Orth — Frontend Engineer with over 7 years of experience in React and TypeScript."
+  },
+  "site": {
+    "name": "Julian Orth",
+    "role": "Frontend Engineer (React/TypeScript), Munich",
+    "logoAlt": "Julian Orth logo"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "toggleTheme": "Toggle theme"
+  },
+  "footer": {
+    "copyright": "© {year} Julian Orth — Frontend Engineer, Munich",
+    "tools": "Built with Next.js, TypeScript, and Tailwind CSS.",
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy"
+  },
+  "page": {
+    "roleLine": "Frontend Engineer (React/TypeScript) — Munich",
+    "aboutHeading": "About",
+    "skillsHeading": "Tech Stack",
+    "skillsDescription": "Modern tools and technologies for scalable web applications",
+    "experienceHeading": "Work Experience",
+    "projectsHeading": "Selected Projects",
+    "projectsSubheading": "Insight into my recent work",
+    "demo": "Demo",
+    "viewDetails": "View Details",
+    "contactHeading": "Contact",
+    "hero": {
+      "greeting": "Hello, I’m",
+      "greeting_intro": "Hey, my name is Julian.",
+      "cta": "Get in touch",
+      "cta_button": "Contact me",
+      "projects_cta": "Projects",
+      "intro": "I build scalable web applications with React and TypeScript with over 7 years of professional experience in product and agency environments."
+    },
+    "about": {
+      "paragraph": "Frontend Engineer with over 7 years of professional experience in product and agency environments, including 4 years specializing in React. Strong expertise in developing scalable web applications with React and TypeScript, proficient with modern frontend tools like Vite, TanStack Query, Redux, Vitest, and DevOps workflows. Experienced in integrating AI-powered features and APIs, working closely with backend, UX/UI design, and product owners.",
+      "highlights": "Key Focus Areas:",
+      "bulletsBold": [
+        "Building scalable web applications",
+        "State management and API integration",
+        "Modern DevOps workflows"
+      ],
+      "bulletsRest": [
+        "React, Next.js, TypeScript",
+        "TanStack Query, Redux",
+        "CI/CD, Testing & Performance"
+      ],
+      "viewTechStack": "View full tech stack",
+      "years_experience": "Years of Experience",
+      "frontend_development": "Frontend Development"
+    },
+    "projects": {
+      "movieRecommender": "AI Movie Recommender",
+      "movieRecommenderDesc": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
+      "frontendToolkit": "Frontend Toolkit",
+      "frontendToolkitDesc": "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side."
+    },
+    "contact": {
+      "available": "Let's build something great together.",
+      "email_cta": "Email me",
+      "email_subject": "Inquiry from your portfolio"
+    },
+    "experience": {
+      "intro": "My professional journey at a glance",
+      "present": "Present",
+      "jobs": [
+        {
+          "title": "Frontend Engineer",
+          "company": "NetWorld",
+          "location": "Berlin",
+          "period": "10.2023 - Present",
+          "highlightsBold": [
+            "SaaS Frontend",
+            "Performance & SEO",
+            "AI Features",
+            "State & Data Management"
+          ],
+          "highlightsRest": [
+            "Developing a web-based platform for seminar and participant management (React, TypeScript, TanStack Query)",
+            "Building high-performance Next.js product pages (Core Web Vitals, SEO) including Shopify integration",
+            "Designing and developing an AI-powered React application for automated creation of educational materials",
+            "Introducing TanStack Query to improve API structure, caching, and data consistency"
+          ]
+        },
+        {
+          "title": "Frontend Developer",
+          "company": "NEW.EGO",
+          "location": "Berlin",
+          "period": "10.2018 - 01.2023",
+          "highlightsBold": [
+            "Responsive Frontends",
+            "CMS Components",
+            "Web Projects"
+          ],
+          "highlightsRest": [
+            "Development and maintenance of responsive frontends following design specifications including SEO, performance, and mobile optimization",
+            "Implementation of custom CMS components with TYPO3 and WordPress, including database integration and multilingual content",
+            "Collaboration on 25+ web projects across various industries (automotive, finance, education, real estate)"
+          ]
+        },
+        {
+          "title": "Jr. Frontend Developer",
+          "company": "mb Support",
+          "location": "Regensburg",
+          "period": "01.2016 - 03.2018",
+          "highlightsBold": ["Web Applications", "OCR Product"],
+          "highlightsRest": [
+            "Development of desktop and mobile web applications focusing on usability, interaction, and UI components",
+            "Co-development of an OCR-based product for document digitization and creation of interactive workflows in Oracle APEX"
+          ]
+        },
+        {
+          "title": "Internship ITM",
+          "company": "Daimler AG",
+          "location": "Stuttgart",
+          "period": "02.2013 - 08.2013",
+          "highlightsBold": ["Exchange Platform", "Hackathon"],
+          "highlightsRest": [
+            "Co-development of an exchange platform to optimize collaboration with offshore developers based on MS SharePoint",
+            "2nd place at the ITM Hackathon with a Work-Life-Balance App"
+          ]
+        }
+      ]
+    },
+    "education": {
+      "heading": "Education",
+      "intro": "My academic background",
+      "degrees": [
+        {
+          "degree": "B.A. Bachelor of Arts",
+          "institution": "University of Regensburg",
+          "location": "Regensburg",
+          "period": "11.2011 - 12.2015",
+          "field": "Media Informatics, Information Science"
+        },
+        {
+          "degree": "Abitur (High School Diploma)",
+          "institution": "Erasmus-Grasser-Gymnasium",
+          "location": "Munich",
+          "period": "2011",
+          "field": "English, Economics & Law"
+        }
+      ]
+    }
+  }
+}
