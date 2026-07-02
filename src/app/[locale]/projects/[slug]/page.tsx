@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
-  Github,
+  GitBranch,
   ExternalLink,
   ArrowLeft,
   Calendar,
@@ -441,7 +441,7 @@ export default async function ProjectDetailPage({
               rel="noreferrer"
               className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
             >
-              <Github className="w-5 h-5" />
+              <GitBranch className="w-5 h-5" />
               {t.viewCode}
             </a>
           </div>
@@ -568,7 +568,7 @@ export default async function ProjectDetailPage({
               rel="noreferrer"
               className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
             >
-              <Github className="w-5 h-5" />
+              <GitBranch className="w-5 h-5" />
               View on GitHub
             </a>
           </div>
