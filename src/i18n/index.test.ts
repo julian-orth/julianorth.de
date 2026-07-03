@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import getTranslations from "./index";
 import de from "./de.json";
 import en from "./en.json";
-import by from "./by.json";
 
 describe("i18n getTranslations", () => {
   describe("Valid Locales", () => {
@@ -16,12 +15,6 @@ describe("i18n getTranslations", () => {
       const translations = getTranslations("en");
       expect(translations).toEqual(en);
       expect(translations.nav.about).toBe(en.nav.about);
-    });
-
-    it('returns Bavarian translations for "by" locale', () => {
-      const translations = getTranslations("by");
-      expect(translations).toEqual(by);
-      expect(translations.nav.about).toBe(by.nav.about);
     });
   });
 
@@ -53,7 +46,7 @@ describe("i18n getTranslations", () => {
 
   describe("Translation Structure", () => {
     it("ensures all locales have consistent nav structure", () => {
-      const locales = [de, en, by];
+      const locales = [de, en];
       const expectedNavKeys = [
         "about",
         "experience",
@@ -74,7 +67,7 @@ describe("i18n getTranslations", () => {
     });
 
     it("ensures all translations are non-empty strings", () => {
-      const locales = [de, en, by];
+      const locales = [de, en];
 
       locales.forEach((locale) => {
         Object.values(locale.nav).forEach((value) => {
@@ -85,10 +78,21 @@ describe("i18n getTranslations", () => {
     });
 
     it("verifies page section exists in all locales", () => {
-      [de, en, by].forEach((locale) => {
+      [de, en].forEach((locale) => {
         expect(locale.page).toBeDefined();
         expect(locale.page.aboutHeading).toBeDefined();
       });
+    });
+
+    it("includes the English home-page copy used in the UI", () => {
+      expect(en.page.hero.headlineLine1).toBe("I build interfaces,");
+      expect(en.page.hero.headlineLine2).toBe("that feel");
+      expect(en.page.hero.headlineLine3).toBe("right.");
+      expect(en.page.hero.viewProjectsCta).toBe("View projects");
+      expect(en.page.hero.requestCvCta).toBe("Request CV");
+      expect(en.page.aboutSecondary).toBe(
+        "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
+      );
     });
   });
 

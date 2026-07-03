@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://julianorth.de";
-  const locales = ["de", "en", "by"];
+  const locales = ["de", "en"];
   const projectSlugs = ["ai-movie-recommender", "frontend-toolkit"];
   const lastModified = new Date();
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import LocaleToggle from "./LocaleToggle";
 import { useRouter, usePathname } from "next/navigation";
-import { GermanFlag, BritishFlag, BavarianFlag } from "./FlagIcons";
+import { GermanFlag, BritishFlag } from "./FlagIcons";
 import { useTheme } from "../app/[locale]/ThemeContext";
 
 interface MobileMenuProps {
@@ -149,17 +149,6 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
                   aria-label="English"
                 >
                   <BritishFlag />
-                </button>
-                <button
-                  onClick={() => switchLocale("by")}
-                  className={`rounded-full border p-1.5 transition-all hover:scale-105 active:scale-95 ${
-                    locale === "by"
-                      ? "border-purple-500/60 bg-purple-500/10"
-                      : "border-gray-200 dark:border-zinc-700/60 hover:bg-gray-100 dark:hover:bg-zinc-800/50"
-                  }`}
-                  aria-label="Boarisch"
-                >
-                  <BavarianFlag />
                 </button>
               </div>
             </div>

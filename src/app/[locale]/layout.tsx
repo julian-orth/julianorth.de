@@ -10,8 +10,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const validLocale =
-    locale === "de" || locale === "en" || locale === "by" ? locale : "de";
+  const validLocale = locale === "de" || locale === "en" ? locale : "de";
   const t = getTranslations(validLocale);
 
   return {
@@ -27,7 +26,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  return [{ locale: "de" }, { locale: "en" }, { locale: "by" }];
+  return [{ locale: "de" }, { locale: "en" }];
 }
 
 export default async function LocaleLayout({
@@ -38,8 +37,7 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
-  const validLocale =
-    locale === "de" || locale === "en" || locale === "by" ? locale : "de";
+  const validLocale = locale === "de" || locale === "en" ? locale : "de";
   const t = getTranslations(validLocale);
 
   return (

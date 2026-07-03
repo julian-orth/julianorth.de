@@ -3,11 +3,7 @@
     "title": "Julian Orth — Frontend Engineer (React/TypeScript)",
     "description": "Portfolio von Julian Orth — Frontend Engineer mit Fokus auf React, Next.js und TypeScript in München."
   },
-  "site": {
-    "name": "Julian Orth",
-    "role": "Frontend Engineer (React/TypeScript), München",
-    "logoAlt": "Julian Orth logo"
-  },
+  "site": {},
   "nav": {
     "about": "Profil",
     "skills": "Tech Stack",
@@ -39,10 +35,39 @@
       "cta": "Kontakt aufnehmen",
       "cta_button": "Schreib mir",
       "projects_cta": "Projekte",
-      "intro": "Ich entwickle skalierbare Webanwendungen mit React und TypeScript und bringe über 7 Jahre Berufserfahrung aus dem Produkt- und Agenturumfeld mit."
+      "intro": "Ich entwickle skalierbare Webanwendungen mit React und TypeScript und bringe über 7 Jahre Berufserfahrung aus dem Produkt- und Agenturumfeld mit.",
+      "headlineLine1": "Ich baue Interfaces,",
+      "headlineLine2": "die sich",
+      "headlineLine3": "richtig",
+      "headlineLine4": "anfühlen.",
+      "introParagraph": "Frontend Engineer mit Fokus auf React, Next.js und TypeScript. Ich kombiniere klare UX mit robuster Architektur und entwickle digitale Produkte, die sich sowohl schnell anfühlen als auch langfristig skalieren lassen.",
+      "basisLabel": "Basis",
+      "basisValue": "München, DE",
+      "focusLabel": "Fokus",
+      "focusValue": "React · Next.js · TypeScript",
+      "statusLabel": "Status",
+      "statusValue": "derzeit in Festanstellung",
+      "viewProjectsCta": "Projekte ansehen →",
+      "requestCvCta": "Lebenslauf anfordern",
+      "navAriaWork": "Zu den Projekten",
+      "navAriaAbout": "Über mich",
+      "navAriaContact": "Kontakt"
     },
     "about": {
       "paragraph": "Frontend Engineer mit über 7 Jahren Berufserfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Fundierte Kenntnisse in der Entwicklung skalierbarer Webanwendungen mit React, Next.js und TypeScript sowie sicher im Umgang mit modernen Frontend-Tools wie TanStack Query, Redux, Tailwind CSS und DevOps-Workflows. Erfahrung in der Integration KI-gestützter Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
+      "secondary": "Ich arbeite gerne an klaren Produktideen, schnellen Iterationen und der Verbindung von Design, Entwickung und Business-Logik.",
+      "skills": {
+        "languages": "Sprachen",
+        "languagesValue": "TypeScript, JavaScript (ES2023)",
+        "frameworks": "Frameworks",
+        "frameworksValue": "React, Next.js",
+        "styling": "Styling",
+        "stylingValue": "Tailwind CSS, CSS Modules, Design Systems",
+        "tools": "Tools",
+        "toolsValue": "Vite, Git, Figma, Storybook",
+        "testing": "Testing",
+        "testingValue": "Vitest, Playwright, Testing Library"
+      },
       "highlights": "Schwerpunkte:",
       "bulletsBold": [
         "Entwicklung skalierbarer Webanwendungen",
@@ -58,17 +83,59 @@
       "years_experience": "Jahre Erfahrung",
       "frontend_development": "Frontend-Entwicklung"
     },
+    "aboutSecondary": "Ich arbeite gerne an klaren Produktideen, schnellen Iterationen und der Verbindung von Design, Entwickung und Business-Logik.",
     "projects": {
       "movieRecommender": "AI Movie Recommender",
       "movieRecommenderDesc": "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
       "frontendToolkit": "Frontend Toolkit",
-      "frontendToolkitDesc": "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig."
+      "frontendToolkitDesc": "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig.",
+      "kindProduct": "Produkt",
+      "kindTool": "Tool",
+      "kindExperiment": "Experiment",
+      "portfolioTitle": "Portfolio 2026",
+      "portfolioDescription": "Ein performantes, editorial wirkendes Portfolio mit Fokus auf Storytelling, Typografie und klarem Interface-Design.",
+      "liveView": "Live ansehen ↗",
+      "codeView": "Code ↗",
+      "countLabel": "{current} von {total}"
     },
     "contact": {
+      "heading": "Lass uns reden.",
+      "email": "hello@julianorth.dev",
+      "github": "GitHub ↗",
+      "linkedin": "LinkedIn ↗",
+      "cvDownload": "CV als PDF ↓",
       "available": "Lass uns gemeinsam etwas Großartiges entwickeln.",
       "email_cta": "E-Mail senden",
       "email_subject": "Anfrage von deinem Portfolio"
     },
+    "cvDialog": {
+      "title": "Lebenslauf anfordern",
+      "heading": "Dein Lebenslauf ist in Kürze für dich bereit.",
+      "copy": "Gib kurz deinen Namen und deine E-Mail-Adresse ein. Ich melde mich persönlich und sende dir den Lebenslauf als PDF.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Max Mustermann",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "max@beispiel.de",
+      "messageLabel": "Ein kurzer Hinweis",
+      "messagePlaceholder": "Ich freue mich auf den CV und nähere Infos zum Projekt.",
+      "closeLabel": "Dialog schließen",
+      "cancel": "Abbrechen",
+      "submit": "Anfrage senden",
+      "submittedState": "Anfrage notiert",
+      "success": "Danke! Deine Anfrage ist notiert. Ich melde mich in Kürze bei dir.",
+      "errors": {
+        "nameRequired": "Bitte gib deinen Namen ein.",
+        "emailRequired": "Bitte gib deine E-Mail-Adresse ein.",
+        "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
+      }
+    },
+    "fileTags": {
+      "home": "app/[locale]/page.tsx",
+      "projects": "work/index.tsx",
+      "about": "about/bio.md",
+      "contact": "contact/index.tsx"
+    },
+    "brand": "julian.orth",
     "experience": {
       "intro": "Meine berufliche Laufbahn im Überblick",
       "present": "Heute",

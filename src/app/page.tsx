@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-
 export default function RootPage() {
-  redirect("/de");
+  // Intentionally left blank — middleware will rewrite `/` to `/de` internally.
+  return null;
 }

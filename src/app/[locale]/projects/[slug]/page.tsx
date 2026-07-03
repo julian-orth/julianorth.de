@@ -61,7 +61,7 @@ const projects: ProjectData[] = [
 ];
 
 export async function generateStaticParams() {
-  const locales = ["de", "en", "by"];
+  const locales = ["de", "en"];
 
   return locales.flatMap((locale) =>
     projects.map((project) => ({
@@ -89,12 +89,10 @@ export async function generateMetadata({
     movieRecommender: {
       de: "AI Movie Recommender",
       en: "AI Movie Recommender",
-      by: "AI Movie Recommender",
     },
     frontendToolkit: {
       de: "Frontend Toolkit",
       en: "Frontend Toolkit",
-      by: "Frontend Toolkit",
     },
   };
 
@@ -102,19 +100,16 @@ export async function generateMetadata({
     movieRecommenderDesc: {
       de: "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
       en: "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-      by: "KI-gstützte Filmempfehlungsplattform mid stimmungsbasierter Suach, personalisierten Vorschlägen und Firebase-Authentifizierung.",
     },
     frontendToolkitDesc: {
       de: "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig.",
       en: "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
-      by: "Datenschutzfreundliche Sammlung vo über 21 Entwickla-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – ois clientseitig.",
     },
   };
 
   const metaTitles: Record<string, string> = {
     de: "Projektdetails",
     en: "Project Details",
-    by: "Projekt-Details",
   };
 
   const title = projectTitles[project.titleKey]?.[locale] || project.titleKey;
@@ -166,18 +161,6 @@ export default async function ProjectDetailPage({
       technicalImplementation: "Technical Implementation",
       projectImages: "Screenshots",
     },
-    by: {
-      backToProjects: "Zruck zu de Projekte",
-      liveDemo: "Live Demo",
-      viewCode: "Code oschaua",
-      projectDetails: "Projekt-Details",
-      year: "Johr",
-      role: "Rolle",
-      technologies: "Technologien",
-      keyFeatures: "Hoiptmerkmale",
-      technicalImplementation: "Technische Umsetzung",
-      projectImages: "Screenshots",
-    },
   };
 
   const t = translations[locale] || translations.en;
@@ -186,12 +169,10 @@ export default async function ProjectDetailPage({
     movieRecommender: {
       de: "AI Movie Recommender",
       en: "AI Movie Recommender",
-      by: "AI Movie Recommender",
     },
     frontendToolkit: {
       de: "Frontend Toolkit",
       en: "Frontend Toolkit",
-      by: "Frontend Toolkit",
     },
   };
 
@@ -199,12 +180,10 @@ export default async function ProjectDetailPage({
     movieRecommenderDesc: {
       de: "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
       en: "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-      by: "KI-gstützte Filmempfehlungsplattform mid stimmungsbasierter Suach, personalisierten Vorschlägen und Firebase-Authentifizierung.",
     },
     frontendToolkitDesc: {
       de: "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig.",
       en: "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
-      by: "Datenschutzfreundliche Sammlung vo über 21 Entwickla-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – ois clientseitig.",
     },
   };
 
@@ -212,12 +191,10 @@ export default async function ProjectDetailPage({
     fullStackDev: {
       de: "Full-Stack Entwicklung",
       en: "Full-Stack Development",
-      by: "Full-Stack Entwicklung",
     },
     fullStackDevDesign: {
       de: "Full-Stack Entwicklung & Design",
       en: "Full-Stack Development & Design",
-      by: "Full-Stack Entwicklung & Design",
     },
   };
 
@@ -242,16 +219,6 @@ export default async function ProjectDetailPage({
         "Dark/Light theme with persistent storage",
         "Responsive design for all devices",
         "TMDB API integration for movie data",
-      ],
-      by: [
-        "KI-gstützte Filmempfehlungen mid OpenAI API",
-        "Stimmungsbasierte Suach mid 8 vaschiedenen emotionalen Zustände",
-        "Firebase-Authentifizierung fia d'Benutzavawoidung",
-        "Favoritenvawoidung mid Firestore-Datenbank",
-        "Meahsprochige Unterstützung (Englisch & Deitsch)",
-        "Dark/Light Theme mid persistenta Speicherung",
-        "Responsives Design fia oi Geräte",
-        "TMDB API-Integration fia Filmdatn",
       ],
     },
     frontendToolkitFeatures: {
@@ -299,28 +266,6 @@ export default async function ProjectDetailPage({
         "HTML Entity Encoder - Convert special characters to HTML entities",
         "Case Converter - Transform text between different case styles",
       ],
-      by: [
-        "JSON Formatter - JSON validieren, verschönern und formatieren mid Syntax-Hervorhebung",
-        "UUID Generator - Eindeutige Kennungen mid Unterstützung fia v1, v4 und v7 erstellen",
-        "Base64 Encoder/Decoder - Base64-Strings mid MIME-Unterstützung kodieren und dekodieren",
-        "Timestamp Converter - Zwischen Unix-Timestamps und lesbaren Datn konvertieren",
-        "QR Code Generator - Opassbare QR-Codes fia Text oder URLs erstellen",
-        "Text Diff Checker - Texte mid zeilenweiser Differenzvisualisierung vagleichen",
-        "Hash Generator - MD5-, SHA-1-, SHA-256- und SHA-512-Hashes generieren",
-        "URL Encoder/Decoder - URL-Parameter sicha kodieren und dekodieren",
-        "Color Converter - Zwischen HEX-, RGB-, HSL-Forbformaten konvertieren",
-        "Lorem Ipsum Generator - Platzhaltatext fia Designs generieren",
-        "Markdown Preview - Live-Vorschau vo Markdown mid Syntax-Hervorhebung",
-        "CSS Minifier - CSS-Code komprimieren, um Dateigröße z'reduzieren",
-        "JavaScript Minifier - JavaScript-Code fia Produktion minimieren",
-        "Password Generator - Sichere Passwörter mid benutzerdefinierten Optionen erstellen",
-        "Image Compressor - Büdgräßn reduzieren bei gleichbleibender Qualität",
-        "CSS Unit Converter - Zwischen px, rem, em und anderen CSS-Einheiten konvertieren",
-        "Regex Tester - Reguläre Ausdrücke mid Live-Matching testen und debuggen",
-        "JWT Decoder - JSON Web Tokens dekodieren und inspizieren",
-        "HTML Entity Encoder - Sonderzeichen in HTML-Entitäten umwandeln",
-        "Case Converter - Text zwischen vaschiedenen Schreibweisen transformieren",
-      ],
     },
   };
 
@@ -346,16 +291,6 @@ export default async function ProjectDetailPage({
         "Comprehensive testing with Vitest",
         "Vercel deployment with serverless functions",
       ],
-      by: [
-        "Entwickelt mid React 19 und TypeScript fia Typsicherheit",
-        "Vite fia schnelle Entwicklung und optimierte Builds",
-        "Tailwind CSS mid Flowbite-Komponenten fürs UI",
-        "Express Server fia OpenAI API-Integration",
-        "Firebase-Services fia Authentifizierung und Datnspeicherung",
-        "Framer Motion fia flüssige Animationen",
-        "Umfassende Tests mid Vitest",
-        "Vercel-Deployment mid Serverless-Funktionen",
-      ],
     },
     frontendToolkitTech: {
       de: [
@@ -377,16 +312,6 @@ export default async function ProjectDetailPage({
         "Fully responsive and mobile-friendly",
         "Zero backend - all tools run in browser",
         "WCAG AA compliant for accessibility",
-      ],
-      by: [
-        "Next.js 15 App Router fia optimale Performance",
-        "React 19 mid TypeScript fia typsichere Entwicklung",
-        "Tailwind CSS 4 mid benutzerdefinierten CSS-Variablen",
-        "SEO-optimiert mid strukturierten Datn und Metadatn",
-        "Dark Mode mid localStorage-Persistenz",
-        "Vollständig responsiv und mobilfreundlich",
-        "Koa Backend - oi Tools laufen im Browser",
-        "WCAG AA-konform fia Barrierefreiheit",
       ],
     },
   };

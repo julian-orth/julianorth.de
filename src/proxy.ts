@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const locales = ["de", "en", "by"];
+const locales = ["de", "en"];
 const defaultLocale = "de";
 
 function getLocale(request: NextRequest): string {

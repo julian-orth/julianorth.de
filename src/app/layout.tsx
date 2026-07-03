@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import "./[locale]/globals.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
+
   return (
     <html lang="de" suppressHydrationWarning>
       <head>
@@ -15,6 +17,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
+        <link rel="alternate" href={`${siteUrl}/`} hrefLang="de" />
+        <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
+        <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

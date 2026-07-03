@@ -3,11 +3,7 @@
     "title": "Julian Orth — Frontend Engineer (React/TypeScript)",
     "description": "Portfolio of Julian Orth — Frontend Engineer with over 7 years of experience in React and TypeScript."
   },
-  "site": {
-    "name": "Julian Orth",
-    "role": "Frontend Engineer (React/TypeScript), Munich",
-    "logoAlt": "Julian Orth logo"
-  },
+  "site": {},
   "nav": {
     "about": "About",
     "skills": "Skills",
@@ -39,10 +35,39 @@
       "cta": "Get in touch",
       "cta_button": "Contact me",
       "projects_cta": "Projects",
-      "intro": "I build scalable web applications with React and TypeScript with over 7 years of professional experience in product and agency environments."
+      "intro": "I build scalable web applications with React and TypeScript with over 7 years of professional experience in product and agency environments.",
+      "headlineLine1": "I build interfaces,",
+      "headlineLine2": "that feel",
+      "headlineLine3": "right.",
+      "headlineLine4": "",
+      "introParagraph": "Frontend Engineer with a focus on React, Next.js, and TypeScript. I combine clear UX with robust architecture and build digital products that feel fast and scale well over time.",
+      "basisLabel": "Base",
+      "basisValue": "Munich, DE",
+      "focusLabel": "Focus",
+      "focusValue": "React · Next.js · TypeScript",
+      "statusLabel": "Status",
+      "statusValue": "currently in permanent employment",
+      "viewProjectsCta": "View projects",
+      "requestCvCta": "Request CV",
+      "navAriaWork": "To the projects",
+      "navAriaAbout": "About me",
+      "navAriaContact": "Contact"
     },
     "about": {
       "paragraph": "Frontend Engineer with over 7 years of professional experience in product and agency environments, including 4 years specializing in React. Strong expertise in developing scalable web applications with React and TypeScript, proficient with modern frontend tools like Vite, TanStack Query, Redux, Vitest, and DevOps workflows. Experienced in integrating AI-powered features and APIs, working closely with backend, UX/UI design, and product owners.",
+      "secondary": "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
+      "skills": {
+        "languages": "Languages",
+        "languagesValue": "TypeScript, JavaScript (ES2023)",
+        "frameworks": "Frameworks",
+        "frameworksValue": "React, Next.js",
+        "styling": "Styling",
+        "stylingValue": "Tailwind CSS, CSS Modules, Design Systems",
+        "tools": "Tools",
+        "toolsValue": "Vite, Git, Figma, Storybook",
+        "testing": "Testing",
+        "testingValue": "Vitest, Playwright, Testing Library"
+      },
       "highlights": "Key Focus Areas:",
       "bulletsBold": [
         "Building scalable web applications",
@@ -58,17 +83,59 @@
       "years_experience": "Years of Experience",
       "frontend_development": "Frontend Development"
     },
+    "aboutSecondary": "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
     "projects": {
       "movieRecommender": "AI Movie Recommender",
       "movieRecommenderDesc": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
       "frontendToolkit": "Frontend Toolkit",
-      "frontendToolkitDesc": "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side."
+      "frontendToolkitDesc": "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
+      "kindProduct": "Product",
+      "kindTool": "Tool",
+      "kindExperiment": "Experiment",
+      "portfolioTitle": "Portfolio 2026",
+      "portfolioDescription": "A high-performance, editorial-style portfolio focused on storytelling, typography, and clear interface design.",
+      "liveView": "View live ↗",
+      "codeView": "Code ↗",
+      "countLabel": "{current} of {total}"
     },
     "contact": {
+      "heading": "Let’s talk.",
+      "email": "hello@julianorth.dev",
+      "github": "GitHub ↗",
+      "linkedin": "LinkedIn ↗",
+      "cvDownload": "CV as PDF ↓",
       "available": "Let's build something great together.",
       "email_cta": "Email me",
       "email_subject": "Inquiry from your portfolio"
     },
+    "cvDialog": {
+      "title": "Request CV",
+      "heading": "Your CV will be ready for you shortly.",
+      "copy": "Enter your name and email address briefly. I will get back to you personally and send the CV as a PDF.",
+      "nameLabel": "Name",
+      "namePlaceholder": "John Doe",
+      "emailLabel": "Email",
+      "emailPlaceholder": "john@example.com",
+      "messageLabel": "A short note",
+      "messagePlaceholder": "I’m looking forward to the CV and more details about the project.",
+      "closeLabel": "Close dialog",
+      "cancel": "Cancel",
+      "submit": "Send request",
+      "submittedState": "Request noted",
+      "success": "Thanks! Your request has been noted. I’ll get back to you shortly.",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "emailRequired": "Please enter your email address.",
+        "invalidEmail": "Please enter a valid email address."
+      }
+    },
+    "fileTags": {
+      "home": "app/[locale]/page.tsx",
+      "projects": "work/index.tsx",
+      "about": "about/bio.md",
+      "contact": "contact/index.tsx"
+    },
+    "brand": "julian.orth",
     "experience": {
       "intro": "My professional journey at a glance",
       "present": "Present",

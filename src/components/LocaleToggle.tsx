@@ -2,15 +2,14 @@
 import { useLocaleContext } from "../app/[locale]/LocaleContext";
 import { useState, useRef, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { GermanFlag, BritishFlag, BavarianFlag } from "./FlagIcons";
+import { GermanFlag, BritishFlag } from "./FlagIcons";
 
-const LOCALES = ["de", "en", "by"] as const;
+const LOCALES = ["de", "en"] as const;
 type Locale = (typeof LOCALES)[number];
 
 const localeLabels: Record<Locale, string> = {
   de: "Deutsch",
   en: "English",
-  by: "Boarisch",
 };
 
 const LocaleFlag = ({ locale }: { locale: Locale }) => {
@@ -19,8 +18,6 @@ const LocaleFlag = ({ locale }: { locale: Locale }) => {
       return <GermanFlag />;
     case "en":
       return <BritishFlag />;
-    case "by":
-      return <BavarianFlag />;
   }
 };
 
