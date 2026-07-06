@@ -1,10 +1,20 @@
 "use client";
 
 import { FormEvent, useContext, useEffect, useMemo, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpRight,
+  FileText,
+  Moon,
+  Sun,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
+import { ProtectedEmail } from "@/components/ProtectedEmail";
 import { LocaleContext } from "./LocaleContext";
 import { useTheme } from "./ThemeContext";
+
+const CONTACT_CLICK_INTERVAL_MS = 8000;
 
 export default function Page() {
   const localeContext = useContext(LocaleContext);
@@ -22,6 +32,22 @@ export default function Page() {
     email?: string;
   }>({});
   const [requestSent, setRequestSent] = useState(false);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+  const [contactHoney, setContactHoney] = useState("");
+  const [contactErrors, setContactErrors] = useState<{
+    name?: string;
+    email?: string;
+    message?: string;
+    form?: string;
+  }>({});
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactSent, setContactSent] = useState(false);
+  const [contactFormStartedAt] = useState(() => Date.now());
+  const [lastContactSubmitAt, setLastContactSubmitAt] = useState<number | null>(
+    null,
+  );
 
   const openCvDialog = () => {
     setDialogOpen(true);
@@ -75,6 +101,90 @@ export default function Page() {
 
     setRequestErrors({});
     setRequestSent(true);
+  };
+
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const trimmedName = contactName.trim();
+    const trimmedEmail = contactEmail.trim();
+    const trimmedMessage = contactMessage.trim();
+    const nextErrors: {
+      name?: string;
+      email?: string;
+      message?: string;
+      form?: string;
+    } = {};
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const now = Date.now();
+
+    if (lastContactSubmitAt && now - lastContactSubmitAt < CONTACT_CLICK_INTERVAL_MS) {
+      nextErrors.form = t.page.contact.form.errors.tooFast;
+    }
+
+    if (!trimmedName) {
+      nextErrors.name = t.page.contact.form.errors.nameRequired;
+    }
+
+    if (!trimmedEmail) {
+      nextErrors.email = t.page.contact.form.errors.emailRequired;
+    } else if (!emailPattern.test(trimmedEmail)) {
+      nextErrors.email = t.page.contact.form.errors.invalidEmail;
+    }
+
+    if (!trimmedMessage) {
+      nextErrors.message = t.page.contact.form.errors.messageRequired;
+    } else if (trimmedMessage.length > 1500) {
+      nextErrors.message = t.page.contact.form.errors.messageTooLong;
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setContactErrors(nextErrors);
+      return;
+    }
+
+    setContactErrors({});
+    setContactSent(false);
+    setContactSubmitting(true);
+    setLastContactSubmitAt(now);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          website: contactHoney,
+          formStartedAt: contactFormStartedAt,
+          submittedAt: now,
+        }),
+      });
+
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+
+        setContactErrors({
+          form: payload?.error || t.page.contact.form.error,
+        });
+        return;
+      }
+
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+      setContactHoney("");
+      setContactSent(true);
+    } catch {
+      setContactErrors({ form: t.page.contact.form.error });
+    } finally {
+      setContactSubmitting(false);
+    }
   };
 
   useEffect(() => {
@@ -166,6 +276,11 @@ export default function Page() {
     setActiveLocale(nextLocale);
     window.location.assign(targetPath);
   };
+
+  const heroProjectsCta = t.page.hero.viewProjectsCta.replace(
+    /\s*[→›»]\s*$/,
+    "",
+  );
 
   const projects = useMemo(
     () => [
@@ -310,14 +425,16 @@ export default function Page() {
           </div>
           <div className="cta-row">
             <a className="btn btn-primary" href="#work">
-              {t.page.hero.viewProjectsCta}
+              <span>{heroProjectsCta}</span>
+              <ArrowRight size={17} strokeWidth={2.15} aria-hidden="true" />
             </a>
             <button
               type="button"
               className="btn btn-ghost"
               onClick={openCvDialog}
             >
-              {t.page.hero.requestCvCta}
+              <span>{t.page.hero.requestCvCta}</span>
+              <FileText size={16} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </section>
@@ -358,10 +475,12 @@ export default function Page() {
                 </div>
                 <div className="project-links">
                   <a href={project.link} target="_blank" rel="noreferrer">
-                    {t.page.projects.liveView}
+                    <span>{t.page.projects.liveView}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                   <a href={project.github} target="_blank" rel="noreferrer">
-                    {t.page.projects.codeView}
+                    <span>{t.page.projects.codeView}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -407,34 +526,143 @@ export default function Page() {
             {t.page.fileTags.contact}
           </div>
           <div className="contact-inner reveal">
-            <div>
+            <div className="contact-lead">
               <h2>{t.page.contact.heading}</h2>
-              <a className="email" href={`mailto:${t.page.contact.email}`}>
-                {t.page.contact.email}
-              </a>
+              <p>{t.page.contact.available}</p>
+              <div className="contact-direct-mail">
+                <span>{t.page.contact.form.directEmailLabel}</span>
+                <ProtectedEmail className="email" />
+              </div>
             </div>
-            <div className="social">
+            <div className="contact-actions">
+              <form className="contact-form" onSubmit={handleContactSubmit} noValidate>
+                <div className="field">
+                  <label htmlFor="contact-name">{t.page.contact.form.nameLabel}</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    value={contactName}
+                    onChange={(event) => setContactName(event.target.value)}
+                    placeholder={t.page.contact.form.namePlaceholder}
+                    autoComplete="name"
+                    aria-invalid={Boolean(contactErrors.name)}
+                    aria-describedby={contactErrors.name ? "contact-name-error" : undefined}
+                  />
+                  {contactErrors.name ? (
+                    <span className="field-error" id="contact-name-error">
+                      {contactErrors.name}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-email">{t.page.contact.form.emailLabel}</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    value={contactEmail}
+                    onChange={(event) => setContactEmail(event.target.value)}
+                    placeholder={t.page.contact.form.emailPlaceholder}
+                    autoComplete="email"
+                    aria-invalid={Boolean(contactErrors.email)}
+                    aria-describedby={contactErrors.email ? "contact-email-error" : undefined}
+                  />
+                  {contactErrors.email ? (
+                    <span className="field-error" id="contact-email-error">
+                      {contactErrors.email}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="field field-honeypot" aria-hidden="true">
+                  <label htmlFor="contact-website">
+                    {t.page.contact.form.honeypotLabel}
+                  </label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={contactHoney}
+                    onChange={(event) => setContactHoney(event.target.value)}
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-message">
+                    {t.page.contact.form.messageLabel}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={contactMessage}
+                    onChange={(event) => setContactMessage(event.target.value)}
+                    placeholder={t.page.contact.form.messagePlaceholder}
+                    rows={5}
+                    aria-invalid={Boolean(contactErrors.message)}
+                    aria-describedby={
+                      contactErrors.message ? "contact-message-error" : undefined
+                    }
+                  />
+                  {contactErrors.message ? (
+                    <span className="field-error" id="contact-message-error">
+                      {contactErrors.message}
+                    </span>
+                  ) : null}
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary contact-submit"
+                  disabled={contactSubmitting}
+                >
+                  {contactSubmitting
+                    ? t.page.contact.form.sending
+                    : t.page.contact.form.submit}
+                </button>
+
+                {contactErrors.form ? (
+                  <p className="contact-status contact-status-error" role="alert">
+                    {contactErrors.form}
+                  </p>
+                ) : null}
+
+                {contactSent ? (
+                  <p className="contact-status contact-status-success" role="status" aria-live="polite">
+                    {t.page.contact.form.success}
+                  </p>
+                ) : null}
+              </form>
+
+              <div className="social">
               <a
                 href="https://github.com/julian-orth"
                 target="_blank"
                 rel="noreferrer"
               >
-                {t.page.contact.github}
+                <span>{t.page.contact.github}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/in/julian-orth/"
                 target="_blank"
                 rel="noreferrer"
               >
-                {t.page.contact.linkedin}
+                <span>{t.page.contact.linkedin}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <button
                 type="button"
-                className="btn btn-ghost"
+                className="social-button"
                 onClick={openCvDialog}
               >
-                {t.page.contact.cvDownload}
+                <span>{t.page.contact.cvDownload}</span>
+                <ArrowDownToLine size={16} aria-hidden="true" />
               </button>
+            </div>
             </div>
           </div>
         </section>

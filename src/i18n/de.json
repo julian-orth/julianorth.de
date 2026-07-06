@@ -94,19 +94,40 @@
       "kindExperiment": "Experiment",
       "portfolioTitle": "Portfolio 2026",
       "portfolioDescription": "Ein performantes, editorial wirkendes Portfolio mit Fokus auf Storytelling, Typografie und klarem Interface-Design.",
-      "liveView": "Live ansehen ↗",
-      "codeView": "Code ↗",
+      "liveView": "Live ansehen",
+      "codeView": "Code",
       "countLabel": "{current} von {total}"
     },
     "contact": {
       "heading": "Lass uns reden.",
-      "email": "hello@julianorth.dev",
-      "github": "GitHub ↗",
-      "linkedin": "LinkedIn ↗",
-      "cvDownload": "CV als PDF ↓",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cvDownload": "CV als PDF",
       "available": "Lass uns gemeinsam etwas Großartiges entwickeln.",
       "email_cta": "E-Mail senden",
-      "email_subject": "Anfrage von deinem Portfolio"
+      "email_subject": "Anfrage von deinem Portfolio",
+      "form": {
+        "nameLabel": "Name",
+        "namePlaceholder": "Max Mustermann",
+        "emailLabel": "E-Mail",
+        "emailPlaceholder": "max@beispiel.de",
+        "messageLabel": "Nachricht",
+        "messagePlaceholder": "Beschreibe kurz dein Anliegen.",
+        "honeypotLabel": "Website",
+        "directEmailLabel": "Direkt per E-Mail:",
+        "submit": "Nachricht senden",
+        "sending": "Wird gesendet...",
+        "success": "Danke! Deine Nachricht wurde übermittelt. Ich melde mich zeitnah.",
+        "error": "Senden fehlgeschlagen. Bitte versuche es in einem Moment erneut.",
+        "errors": {
+          "nameRequired": "Bitte gib deinen Namen ein.",
+          "emailRequired": "Bitte gib deine E-Mail-Adresse ein.",
+          "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+          "messageRequired": "Bitte gib eine Nachricht ein.",
+          "messageTooLong": "Bitte halte deine Nachricht unter 1500 Zeichen.",
+          "tooFast": "Bitte warte kurz, bevor du erneut sendest."
+        }
+      }
     },
     "cvDialog": {
       "title": "Lebenslauf anfordern",

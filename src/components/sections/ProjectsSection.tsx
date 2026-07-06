@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
@@ -150,7 +150,7 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                       rel="noreferrer"
                       className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-medium transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ArrowUpRight className="w-4 h-4" />
                       <span>{t.page.demo}</span>
                     </a>
                   )}
@@ -163,6 +163,7 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                       rel="noreferrer"
                       className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-medium transition-colors"
                     >
+                      <ArrowUpRight className="w-4 h-4" />
                       <span>GitHub</span>
                     </a>
                   )}

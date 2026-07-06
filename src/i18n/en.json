@@ -94,19 +94,40 @@
       "kindExperiment": "Experiment",
       "portfolioTitle": "Portfolio 2026",
       "portfolioDescription": "A high-performance, editorial-style portfolio focused on storytelling, typography, and clear interface design.",
-      "liveView": "View live ↗",
-      "codeView": "Code ↗",
+      "liveView": "View live",
+      "codeView": "Code",
       "countLabel": "{current} of {total}"
     },
     "contact": {
       "heading": "Let’s talk.",
-      "email": "hello@julianorth.dev",
-      "github": "GitHub ↗",
-      "linkedin": "LinkedIn ↗",
-      "cvDownload": "CV as PDF ↓",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cvDownload": "CV as PDF",
       "available": "Let's build something great together.",
       "email_cta": "Email me",
-      "email_subject": "Inquiry from your portfolio"
+      "email_subject": "Inquiry from your portfolio",
+      "form": {
+        "nameLabel": "Name",
+        "namePlaceholder": "John Doe",
+        "emailLabel": "Email",
+        "emailPlaceholder": "john@example.com",
+        "messageLabel": "Message",
+        "messagePlaceholder": "Briefly describe your request.",
+        "honeypotLabel": "Website",
+        "directEmailLabel": "Direct email:",
+        "submit": "Send message",
+        "sending": "Sending...",
+        "success": "Thanks! Your message was sent. I will get back to you soon.",
+        "error": "Sending failed. Please try again in a moment.",
+        "errors": {
+          "nameRequired": "Please enter your name.",
+          "emailRequired": "Please enter your email address.",
+          "invalidEmail": "Please enter a valid email address.",
+          "messageRequired": "Please enter a message.",
+          "messageTooLong": "Please keep your message under 1500 characters.",
+          "tooFast": "Please wait a moment before sending again."
+        }
+      }
     },
     "cvDialog": {
       "title": "Request CV",

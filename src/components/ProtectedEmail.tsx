@@ -11,21 +11,25 @@ export function ProtectedEmail({
   subject?: string;
 }) {
   const [email, setEmail] = useState("");
+  const fallbackLabel = "kontakt [at] julianorth [dot] de";
 
   useEffect(() => {
-    // Base64 verschlüsselt: "kontakt@julianorth.de"
-    const encoded = "a29udGFrdEBqdWxpYW5vcnRoLmRl";
-    const decoded = atob(encoded);
-    setEmail(decoded);
+    const emailCharCodes = [
+      107, 111, 110, 116, 97, 107, 116, 64, 106, 117, 108, 105, 97, 110, 111,
+      114, 116, 104, 46, 100, 101,
+    ];
+    setEmail(String.fromCharCode(...emailCharCodes));
   }, []);
 
-  const mailtoUrl = subject
-    ? `mailto:${email}?subject=${encodeURIComponent(subject)}`
-    : `mailto:${email}`;
+  const mailtoUrl = email
+    ? subject
+      ? `mailto:${email}?subject=${encodeURIComponent(subject)}`
+      : `mailto:${email}`
+    : undefined;
 
   return (
     <a href={mailtoUrl} className={className}>
-      {children || email || "E-Mail laden..."}
+      {children || email || fallbackLabel}
     </a>
   );
 }
