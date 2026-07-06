@@ -46,7 +46,7 @@
       "focusLabel": "Fokus",
       "focusValue": "React · Next.js · TypeScript",
       "statusLabel": "Status",
-      "statusValue": "derzeit in Festanstellung",
+      "statusValue": "Aktuell in Festanstellung",
       "viewProjectsCta": "Projekte ansehen →",
       "requestCvCta": "Lebenslauf anfordern",
       "navAriaWork": "Zu den Projekten",
@@ -110,7 +110,7 @@
     },
     "cvDialog": {
       "title": "Lebenslauf anfordern",
-      "heading": "Dein Lebenslauf ist in Kürze für dich bereit.",
+      "heading": "Der Lebenslauf ist in Kürze für dich bereit.",
       "copy": "Gib kurz deinen Namen und deine E-Mail-Adresse ein. Ich melde mich persönlich und sende dir den Lebenslauf als PDF.",
       "nameLabel": "Name",
       "namePlaceholder": "Max Mustermann",

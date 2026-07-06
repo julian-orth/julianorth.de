@@ -1,14 +1,17 @@
 "use client";
 
 import { FormEvent, useContext, useEffect, useMemo, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { LocaleContext } from "./LocaleContext";
+import { useTheme } from "./ThemeContext";
 
 export default function Page() {
   const localeContext = useContext(LocaleContext);
   if (!localeContext) throw new Error("LocaleContext not found");
   const { t, locale } = localeContext;
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
   const [activeLocale, setActiveLocale] = useState(locale);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
@@ -234,27 +237,40 @@ export default function Page() {
               </a>
             </li>
           </ul>
-          <div
-            className={`langtoggle locale-${activeLocale}`}
-            role="group"
-            aria-label="Sprache wählen"
-          >
+          <div className="header-actions">
             <button
               type="button"
-              aria-pressed={activeLocale === "de"}
-              disabled={activeLocale === "de"}
-              onClick={() => switchLocale("de")}
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              title="Toggle theme"
             >
-              DE
+              <span className="theme-icon">
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </span>
             </button>
-            <button
-              type="button"
-              aria-pressed={activeLocale === "en"}
-              disabled={activeLocale === "en"}
-              onClick={() => switchLocale("en")}
+            <div
+              className={`langtoggle locale-${activeLocale}`}
+              role="group"
+              aria-label="Sprache wählen"
             >
-              EN
-            </button>
+              <button
+                type="button"
+                aria-pressed={activeLocale === "de"}
+                disabled={activeLocale === "de"}
+                onClick={() => switchLocale("de")}
+              >
+                DE
+              </button>
+              <button
+                type="button"
+                aria-pressed={activeLocale === "en"}
+                disabled={activeLocale === "en"}
+                onClick={() => switchLocale("en")}
+              >
+                EN
+              </button>
+            </div>
           </div>
         </nav>
       </header>
@@ -454,11 +470,11 @@ export default function Page() {
               ×
             </button>
             <div className="dialog-header">
-              <span className="dot"></span>
-              <div>
+              <div className="dialog-header-meta">
+                <span className="dot"></span>
                 <p className="eyebrow">{t.page.cvDialog.title}</p>
-                <h2>{t.page.cvDialog.heading}</h2>
               </div>
+              <h2>{t.page.cvDialog.heading}</h2>
             </div>
             <p className="dialog-copy">{t.page.cvDialog.copy}</p>
 

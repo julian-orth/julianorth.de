@@ -12,12 +12,18 @@ const localeLabels: Record<Locale, string> = {
   en: "English",
 };
 
-const LocaleFlag = ({ locale }: { locale: Locale }) => {
+const LocaleFlag = ({
+  locale,
+  size = 22,
+}: {
+  locale: Locale;
+  size?: number;
+}) => {
   switch (locale) {
     case "de":
-      return <GermanFlag />;
+      return <GermanFlag size={size} />;
     case "en":
-      return <BritishFlag />;
+      return <BritishFlag size={size} />;
   }
 };
 
@@ -77,10 +83,10 @@ export default function LocaleToggle() {
       <button
         aria-label="Toggle language"
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full border border-gray-200 dark:border-zinc-700/60 p-1.5 hover:bg-gray-100 dark:hover:bg-zinc-800/50 transition-all hover:scale-105 active:scale-95 group"
+        className="group flex h-11 w-11 items-center justify-center rounded-full border border-gray-200/80 bg-white/80 p-2 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:hover:bg-zinc-800/60"
         style={{ transformOrigin: "center" }}
       >
-        <LocaleFlag locale={locale as Locale} />
+        <LocaleFlag locale={locale as Locale} size={22} />
         {/* Hover label for current locale */}
         <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
           {localeLabels[locale as Locale]}
@@ -108,13 +114,13 @@ export default function LocaleToggle() {
             <button
               onClick={() => switchLocale(loc)}
               aria-label={`Switch to ${localeLabels[loc]}`}
-              className="rounded-full border border-gray-200/40 dark:border-zinc-700/40 p-1.5 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl shadow-lg hover:bg-gray-100 dark:hover:bg-zinc-800/50 transition-all hover:scale-110 active:scale-95 group"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-gray-200/60 bg-white/85 p-2 shadow-lg backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-110 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/50 dark:bg-[#232336]/85 dark:hover:bg-zinc-800/60"
               style={{
                 transformOrigin: "center",
                 transform: isOpen ? "scale(1)" : "scale(0)",
               }}
             >
-              <LocaleFlag locale={loc} />
+              <LocaleFlag locale={loc} size={22} />
               {/* Hover label */}
               <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 {localeLabels[loc]}

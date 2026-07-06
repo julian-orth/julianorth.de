@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowDownRight,
+  ArrowUpRight,
   ChevronDown,
   CornerRightDown,
   MoveDown,
@@ -95,7 +95,7 @@ export function HeroSection({ t }: HeroSectionProps) {
                 className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-gray-100 dark:bg-white/5 backdrop-blur-sm border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-sm sm:text-base text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-400 dark:hover:border-gray-400 transition-all duration-300"
               >
                 {t.page.hero.projects_cta}
-                <ArrowDownRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
             </div>
 

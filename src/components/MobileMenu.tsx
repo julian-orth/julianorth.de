@@ -118,12 +118,27 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
               <button
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className="rounded-full p-2 hover:bg-gray-100 dark:hover:bg-zinc-800/50 transition-all hover:scale-105 active:scale-95 cursor-pointer relative group"
+                data-theme={theme}
+                className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/70 bg-white/80 text-gray-700 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:text-gray-100 dark:hover:bg-zinc-800/60"
               >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-gray-900 dark:text-gray-100">
-                  {t.nav.toggleTheme}
-                </span>
+                <div className="relative flex h-5 w-5 items-center justify-center overflow-hidden">
+                  <Sun
+                    size={18}
+                    className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      theme === "dark"
+                        ? "translate-y-2 rotate-90 scale-0 opacity-0"
+                        : "translate-y-0 rotate-0 scale-100 opacity-100"
+                    }`}
+                  />
+                  <Moon
+                    size={18}
+                    className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      theme === "dark"
+                        ? "translate-y-0 rotate-0 scale-100 opacity-100"
+                        : "-translate-y-2 -rotate-90 scale-0 opacity-0"
+                    }`}
+                  />
+                </div>
               </button>
 
               {/* Language selector - all 3 flags */}
@@ -194,9 +209,27 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         <button
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="rounded-full p-1.5 hover:bg-gray-100 dark:hover:bg-zinc-800/50 transition-all hover:scale-105 active:scale-95 cursor-pointer relative group"
+          data-theme={theme}
+          className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/70 bg-white/80 text-gray-700 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:text-gray-100 dark:hover:bg-zinc-800/60"
         >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          <div className="relative flex h-5 w-5 items-center justify-center overflow-hidden">
+            <Sun
+              size={18}
+              className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                theme === "dark"
+                  ? "translate-y-2 rotate-90 scale-0 opacity-0"
+                  : "translate-y-0 rotate-0 scale-100 opacity-100"
+              }`}
+            />
+            <Moon
+              size={18}
+              className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                theme === "dark"
+                  ? "translate-y-0 rotate-0 scale-100 opacity-100"
+                  : "-translate-y-2 -rotate-90 scale-0 opacity-0"
+              }`}
+            />
+          </div>
           <span className="absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 text-gray-900 dark:text-gray-100">
             {t.nav.toggleTheme}
           </span>

@@ -46,7 +46,7 @@
       "focusLabel": "Focus",
       "focusValue": "React · Next.js · TypeScript",
       "statusLabel": "Status",
-      "statusValue": "currently in permanent employment",
+      "statusValue": "Currently in permanent employment",
       "viewProjectsCta": "View projects",
       "requestCvCta": "Request CV",
       "navAriaWork": "To the projects",
@@ -110,7 +110,7 @@
     },
     "cvDialog": {
       "title": "Request CV",
-      "heading": "Your CV will be ready for you shortly.",
+      "heading": "The CV will be ready for you shortly.",
       "copy": "Enter your name and email address briefly. I will get back to you personally and send the CV as a PDF.",
       "nameLabel": "Name",
       "namePlaceholder": "John Doe",

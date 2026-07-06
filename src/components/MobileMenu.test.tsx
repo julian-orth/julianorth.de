@@ -89,6 +89,13 @@ describe("MobileMenu", () => {
     expect(mockToggleTheme).toHaveBeenCalledTimes(1);
   });
 
+  it("exposes the active theme state on the theme toggle", () => {
+    render(<MobileMenu {...defaultProps} />);
+
+    const themeButtons = screen.getAllByLabelText("Toggle theme");
+    expect(themeButtons[0]).toHaveAttribute("data-theme", "light");
+  });
+
   describe("Locale Switching", () => {
     it("switches locale and sets cookie", () => {
       render(<MobileMenu {...defaultProps} locale="en" />);

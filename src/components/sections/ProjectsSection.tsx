@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, ArrowRight, Sparkles } from "lucide-react";
+import { ExternalLink, ArrowUpRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
@@ -139,7 +139,7 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                     className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm sm:text-base rounded-lg font-medium transition-colors"
                   >
                     <span>{t.page.viewDetails}</span>
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </Link>
 
                   {/* Live demo */}
