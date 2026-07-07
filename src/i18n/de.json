@@ -108,16 +108,18 @@
       "email_subject": "Anfrage von deinem Portfolio",
       "form": {
         "nameLabel": "Name",
-        "namePlaceholder": "Max Mustermann",
+        "namePlaceholder": "Dein Name",
         "emailLabel": "E-Mail",
-        "emailPlaceholder": "max@beispiel.de",
+        "emailPlaceholder": "name@mail.de",
         "messageLabel": "Nachricht",
         "messagePlaceholder": "Beschreibe kurz dein Anliegen.",
         "honeypotLabel": "Website",
         "directEmailLabel": "Direkt per E-Mail:",
         "submit": "Nachricht senden",
         "sending": "Wird gesendet...",
+        "successTitle": "Nachricht gesendet",
         "success": "Danke! Deine Nachricht wurde übermittelt. Ich melde mich zeitnah.",
+        "newMessage": "Neue Nachricht schicken",
         "error": "Senden fehlgeschlagen. Bitte versuche es in einem Moment erneut.",
         "errors": {
           "nameRequired": "Bitte gib deinen Namen ein.",
@@ -129,14 +131,21 @@
         }
       }
     },
+    "contactDialog": {
+      "title": "Kontakt aufnehmen",
+      "heading": "Schreib mir direkt eine Nachricht.",
+      "copy": "Füll kurz das Formular aus. Ich antworte dir persönlich per E-Mail.",
+      "closeLabel": "Dialog schließen",
+      "cancel": "Abbrechen"
+    },
     "cvDialog": {
       "title": "Lebenslauf anfordern",
       "heading": "Der Lebenslauf ist in Kürze für dich bereit.",
       "copy": "Gib kurz deinen Namen und deine E-Mail-Adresse ein. Ich melde mich persönlich und sende dir den Lebenslauf als PDF.",
       "nameLabel": "Name",
-      "namePlaceholder": "Max Mustermann",
+      "namePlaceholder": "Dein Name",
       "emailLabel": "E-Mail",
-      "emailPlaceholder": "max@beispiel.de",
+      "emailPlaceholder": "name@beispiel.de",
       "messageLabel": "Ein kurzer Hinweis",
       "messagePlaceholder": "Ich freue mich auf den CV und nähere Infos zum Projekt.",
       "closeLabel": "Dialog schließen",

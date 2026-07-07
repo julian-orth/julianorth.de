@@ -4,8 +4,10 @@ import { FormEvent, useContext, useEffect, useMemo, useState } from "react";
 import {
   ArrowDownToLine,
   ArrowRight,
+  CheckCircle2,
   ArrowUpRight,
   FileText,
+  LoaderCircle,
   Moon,
   Sun,
 } from "lucide-react";
@@ -22,8 +24,9 @@ export default function Page() {
   const { t, locale } = localeContext;
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
-  const [activeLocale, setActiveLocale] = useState(locale);
+  const activeLocale = locale;
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
@@ -55,14 +58,32 @@ export default function Page() {
     setRequestSent(false);
   };
 
+  const openContactDialog = () => {
+    setContactDialogOpen(true);
+    setContactErrors({});
+    setContactSent(false);
+  };
+
+  const restartContactForm = () => {
+    setContactName("");
+    setContactEmail("");
+    setContactMessage("");
+    setContactHoney("");
+    setContactErrors({});
+    setContactSent(false);
+    setContactSubmitting(false);
+  };
+
   const closeCvDialog = () => setDialogOpen(false);
+  const closeContactDialog = () => setContactDialogOpen(false);
 
   useEffect(() => {
-    if (!dialogOpen) return;
+    if (!dialogOpen && !contactDialogOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setDialogOpen(false);
+        setContactDialogOpen(false);
       }
     };
 
@@ -74,7 +95,7 @@ export default function Page() {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [dialogOpen]);
+  }, [contactDialogOpen, dialogOpen]);
 
   const handleCvSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -118,7 +139,10 @@ export default function Page() {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const now = Date.now();
 
-    if (lastContactSubmitAt && now - lastContactSubmitAt < CONTACT_CLICK_INTERVAL_MS) {
+    if (
+      lastContactSubmitAt &&
+      now - lastContactSubmitAt < CONTACT_CLICK_INTERVAL_MS
+    ) {
       nextErrors.form = t.page.contact.form.errors.tooFast;
     }
 
@@ -165,9 +189,9 @@ export default function Page() {
       });
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { error?: string }
-          | null;
+        const payload = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
 
         setContactErrors({
           form: payload?.error || t.page.contact.form.error,
@@ -254,10 +278,6 @@ export default function Page() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    setActiveLocale(locale);
-  }, [locale]);
-
   const switchLocale = (nextLocale: string) => {
     if (!pathname || nextLocale === activeLocale) return;
 
@@ -273,7 +293,6 @@ export default function Page() {
         : // other locales should be prefixed
           `/${nextLocale}${stripped === "/" ? "" : stripped}`;
 
-    setActiveLocale(nextLocale);
     window.location.assign(targetPath);
   };
 
@@ -314,6 +333,11 @@ export default function Page() {
       t.page.projects.movieRecommenderDesc,
       t.page.projects.frontendToolkit,
       t.page.projects.frontendToolkitDesc,
+      t.page.projects.kindProduct,
+      t.page.projects.kindTool,
+      t.page.projects.kindExperiment,
+      t.page.projects.portfolioTitle,
+      t.page.projects.portfolioDescription,
     ],
   );
 
@@ -528,141 +552,38 @@ export default function Page() {
           <div className="contact-inner reveal">
             <div className="contact-lead">
               <h2>{t.page.contact.heading}</h2>
-              <p>{t.page.contact.available}</p>
               <div className="contact-direct-mail">
                 <span>{t.page.contact.form.directEmailLabel}</span>
-                <ProtectedEmail className="email" />
+                <ProtectedEmail className="email" onClick={openContactDialog} />
               </div>
             </div>
             <div className="contact-actions">
-              <form className="contact-form" onSubmit={handleContactSubmit} noValidate>
-                <div className="field">
-                  <label htmlFor="contact-name">{t.page.contact.form.nameLabel}</label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    value={contactName}
-                    onChange={(event) => setContactName(event.target.value)}
-                    placeholder={t.page.contact.form.namePlaceholder}
-                    autoComplete="name"
-                    aria-invalid={Boolean(contactErrors.name)}
-                    aria-describedby={contactErrors.name ? "contact-name-error" : undefined}
-                  />
-                  {contactErrors.name ? (
-                    <span className="field-error" id="contact-name-error">
-                      {contactErrors.name}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="field">
-                  <label htmlFor="contact-email">{t.page.contact.form.emailLabel}</label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    value={contactEmail}
-                    onChange={(event) => setContactEmail(event.target.value)}
-                    placeholder={t.page.contact.form.emailPlaceholder}
-                    autoComplete="email"
-                    aria-invalid={Boolean(contactErrors.email)}
-                    aria-describedby={contactErrors.email ? "contact-email-error" : undefined}
-                  />
-                  {contactErrors.email ? (
-                    <span className="field-error" id="contact-email-error">
-                      {contactErrors.email}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="field field-honeypot" aria-hidden="true">
-                  <label htmlFor="contact-website">
-                    {t.page.contact.form.honeypotLabel}
-                  </label>
-                  <input
-                    id="contact-website"
-                    name="website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={contactHoney}
-                    onChange={(event) => setContactHoney(event.target.value)}
-                  />
-                </div>
-
-                <div className="field">
-                  <label htmlFor="contact-message">
-                    {t.page.contact.form.messageLabel}
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    value={contactMessage}
-                    onChange={(event) => setContactMessage(event.target.value)}
-                    placeholder={t.page.contact.form.messagePlaceholder}
-                    rows={5}
-                    aria-invalid={Boolean(contactErrors.message)}
-                    aria-describedby={
-                      contactErrors.message ? "contact-message-error" : undefined
-                    }
-                  />
-                  {contactErrors.message ? (
-                    <span className="field-error" id="contact-message-error">
-                      {contactErrors.message}
-                    </span>
-                  ) : null}
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn btn-primary contact-submit"
-                  disabled={contactSubmitting}
-                >
-                  {contactSubmitting
-                    ? t.page.contact.form.sending
-                    : t.page.contact.form.submit}
-                </button>
-
-                {contactErrors.form ? (
-                  <p className="contact-status contact-status-error" role="alert">
-                    {contactErrors.form}
-                  </p>
-                ) : null}
-
-                {contactSent ? (
-                  <p className="contact-status contact-status-success" role="status" aria-live="polite">
-                    {t.page.contact.form.success}
-                  </p>
-                ) : null}
-              </form>
-
               <div className="social">
-              <a
-                href="https://github.com/julian-orth"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>{t.page.contact.github}</span>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/julian-orth/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>{t.page.contact.linkedin}</span>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                className="social-button"
-                onClick={openCvDialog}
-              >
-                <span>{t.page.contact.cvDownload}</span>
-                <ArrowDownToLine size={16} aria-hidden="true" />
-              </button>
-            </div>
+                <a
+                  href="https://github.com/julian-orth"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>{t.page.contact.github}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/julian-orth/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>{t.page.contact.linkedin}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  className="social-button"
+                  onClick={openCvDialog}
+                >
+                  <span>{t.page.contact.cvDownload}</span>
+                  <ArrowDownToLine size={16} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -683,6 +604,8 @@ export default function Page() {
           className="cv-dialog-backdrop"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="cv-dialog-title"
+          aria-describedby="cv-dialog-copy"
           onClick={closeCvDialog}
         >
           <div
@@ -702,9 +625,11 @@ export default function Page() {
                 <span className="dot"></span>
                 <p className="eyebrow">{t.page.cvDialog.title}</p>
               </div>
-              <h2>{t.page.cvDialog.heading}</h2>
+              <h2 id="cv-dialog-title">{t.page.cvDialog.heading}</h2>
             </div>
-            <p className="dialog-copy">{t.page.cvDialog.copy}</p>
+            <p className="dialog-copy" id="cv-dialog-copy">
+              {t.page.cvDialog.copy}
+            </p>
 
             <form className="cv-form" onSubmit={handleCvSubmit} noValidate>
               <div className="field">
@@ -713,6 +638,7 @@ export default function Page() {
                   id="cv-name"
                   name="cv-name"
                   type="text"
+                  required
                   value={requestName}
                   onChange={(event) => setRequestName(event.target.value)}
                   placeholder={t.page.cvDialog.namePlaceholder}
@@ -735,6 +661,7 @@ export default function Page() {
                   id="cv-email"
                   name="cv-email"
                   type="email"
+                  required
                   value={requestEmail}
                   onChange={(event) => setRequestEmail(event.target.value)}
                   placeholder={t.page.cvDialog.emailPlaceholder}
@@ -758,6 +685,7 @@ export default function Page() {
                 <textarea
                   id="cv-message"
                   name="cv-message"
+                  required
                   value={requestMessage}
                   onChange={(event) => setRequestMessage(event.target.value)}
                   placeholder={t.page.cvDialog.messagePlaceholder}
@@ -786,6 +714,216 @@ export default function Page() {
                 </p>
               ) : null}
             </form>
+          </div>
+        </div>
+      ) : null}
+
+      {contactDialogOpen ? (
+        <div
+          className="cv-dialog-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-dialog-title"
+          aria-describedby="contact-dialog-copy"
+          onClick={closeContactDialog}
+        >
+          <div
+            className="cv-dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="dialog-close"
+              onClick={closeContactDialog}
+              aria-label={t.page.contactDialog.closeLabel}
+            >
+              ×
+            </button>
+            <div className="dialog-header">
+              <div className="dialog-header-meta">
+                <span className="dot"></span>
+                <p className="eyebrow">{t.page.contactDialog.title}</p>
+              </div>
+              <h2 id="contact-dialog-title">{t.page.contactDialog.heading}</h2>
+            </div>
+            <p className="dialog-copy" id="contact-dialog-copy">
+              {t.page.contactDialog.copy}
+            </p>
+
+            {!contactSent ? (
+              <form
+                className="cv-form"
+                onSubmit={handleContactSubmit}
+                noValidate
+              >
+                <div className="field">
+                  <label htmlFor="contact-name">
+                    {t.page.contact.form.nameLabel}
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(event) => setContactName(event.target.value)}
+                    placeholder={t.page.contact.form.namePlaceholder}
+                    autoComplete="name"
+                    aria-invalid={Boolean(contactErrors.name)}
+                    aria-describedby={
+                      contactErrors.name ? "contact-name-error" : undefined
+                    }
+                  />
+                  {contactErrors.name ? (
+                    <span className="field-error" id="contact-name-error">
+                      {contactErrors.name}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-email">
+                    {t.page.contact.form.emailLabel}
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(event) => setContactEmail(event.target.value)}
+                    placeholder={t.page.contact.form.emailPlaceholder}
+                    autoComplete="email"
+                    aria-invalid={Boolean(contactErrors.email)}
+                    aria-describedby={
+                      contactErrors.email ? "contact-email-error" : undefined
+                    }
+                  />
+                  {contactErrors.email ? (
+                    <span className="field-error" id="contact-email-error">
+                      {contactErrors.email}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="field field-honeypot" aria-hidden="true">
+                  <label htmlFor="contact-website">
+                    {t.page.contact.form.honeypotLabel}
+                  </label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    autoComplete="off"
+                    tabIndex={-1}
+                    value={contactHoney}
+                    onChange={(event) => setContactHoney(event.target.value)}
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-message">
+                    {t.page.contact.form.messageLabel}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    value={contactMessage}
+                    onChange={(event) => setContactMessage(event.target.value)}
+                    placeholder={t.page.contact.form.messagePlaceholder}
+                    rows={5}
+                    aria-invalid={Boolean(contactErrors.message)}
+                    aria-describedby={
+                      contactErrors.message
+                        ? "contact-message-error"
+                        : undefined
+                    }
+                  />
+                  {contactErrors.message ? (
+                    <span className="field-error" id="contact-message-error">
+                      {contactErrors.message}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="dialog-actions contact-dialog-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={closeContactDialog}
+                  >
+                    {t.page.contactDialog.cancel}
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-primary contact-submit"
+                    disabled={contactSubmitting}
+                    aria-busy={contactSubmitting}
+                  >
+                    {contactSubmitting ? (
+                      <>
+                        <LoaderCircle
+                          className="contact-submit-spinner"
+                          size={16}
+                          aria-hidden="true"
+                        />
+                        <span>{t.page.contact.form.sending}</span>
+                      </>
+                    ) : (
+                      <span>{t.page.contact.form.submit}</span>
+                    )}
+                  </button>
+                </div>
+
+                {contactErrors.form ? (
+                  <p
+                    className="contact-status contact-status-error"
+                    role="alert"
+                  >
+                    {contactErrors.form}
+                  </p>
+                ) : null}
+              </form>
+            ) : (
+              <div
+                className="contact-success-panel"
+                role="status"
+                aria-live="polite"
+              >
+                <div className="contact-success-icon-wrap">
+                  <CheckCircle2
+                    className="contact-success-icon"
+                    size={34}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="contact-success-copy">
+                  <p className="contact-success-title">
+                    {t.page.contact.form.successTitle}
+                  </p>
+                  <p className="contact-success-text">
+                    {t.page.contact.form.success}
+                  </p>
+                  <div className="dialog-actions contact-dialog-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={closeContactDialog}
+                    >
+                      {t.page.contactDialog.closeLabel}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={restartContactForm}
+                    >
+                      {t.page.contact.form.newMessage}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       ) : null}

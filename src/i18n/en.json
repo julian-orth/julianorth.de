@@ -108,16 +108,18 @@
       "email_subject": "Inquiry from your portfolio",
       "form": {
         "nameLabel": "Name",
-        "namePlaceholder": "John Doe",
+        "namePlaceholder": "Your name",
         "emailLabel": "Email",
-        "emailPlaceholder": "john@example.com",
+        "emailPlaceholder": "name@mail.com",
         "messageLabel": "Message",
         "messagePlaceholder": "Briefly describe your request.",
         "honeypotLabel": "Website",
         "directEmailLabel": "Direct email:",
         "submit": "Send message",
         "sending": "Sending...",
+        "successTitle": "Message sent",
         "success": "Thanks! Your message was sent. I will get back to you soon.",
+        "newMessage": "Send a new message",
         "error": "Sending failed. Please try again in a moment.",
         "errors": {
           "nameRequired": "Please enter your name.",
@@ -129,14 +131,21 @@
         }
       }
     },
+    "contactDialog": {
+      "title": "Get in touch",
+      "heading": "Send me a direct message.",
+      "copy": "Fill out the form briefly. I’ll reply to you personally by email.",
+      "closeLabel": "Close dialog",
+      "cancel": "Cancel"
+    },
     "cvDialog": {
       "title": "Request CV",
       "heading": "The CV will be ready for you shortly.",
       "copy": "Enter your name and email address briefly. I will get back to you personally and send the CV as a PDF.",
       "nameLabel": "Name",
-      "namePlaceholder": "John Doe",
+      "namePlaceholder": "Your name",
       "emailLabel": "Email",
-      "emailPlaceholder": "john@example.com",
+      "emailPlaceholder": "name@example.com",
       "messageLabel": "A short note",
       "messagePlaceholder": "I’m looking forward to the CV and more details about the project.",
       "closeLabel": "Close dialog",
