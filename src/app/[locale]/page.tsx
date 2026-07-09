@@ -10,6 +10,8 @@ import {
   LoaderCircle,
   Moon,
   Sun,
+  ArrowDownRight,
+  FileHeart,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ProtectedEmail } from "@/components/ProtectedEmail";
@@ -23,7 +25,7 @@ export default function Page() {
   if (!localeContext) throw new Error("LocaleContext not found");
   const { t, locale } = localeContext;
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const activeLocale = locale;
   const [dialogOpen, setDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
@@ -315,7 +317,7 @@ export default function Page() {
         title: t.page.projects.frontendToolkit,
         kind: t.page.projects.kindTool,
         description: t.page.projects.frontendToolkitDesc,
-        tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+        tags: ["React", "Next.js", "TypeScript", "Custom CSS"],
         link: "https://frontend-toolkit-vercel.vercel.app/",
         github: "https://github.com/julian-orth/frontend-toolkit",
       },
@@ -356,7 +358,8 @@ export default function Page() {
                 className="active"
                 aria-label={t.page.hero.navAriaWork}
               >
-                <span className="idx">01</span>work.tsx
+                <span className="idx">01</span>
+                {t.page.hero.navWorkLabel}
               </a>
             </li>
             <li>
@@ -364,7 +367,8 @@ export default function Page() {
             </li>
             <li>
               <a href="#about" aria-label={t.page.hero.navAriaAbout}>
-                <span className="idx">02</span>about.md
+                <span className="idx">02</span>
+                {t.page.hero.navAboutLabel}
               </a>
             </li>
             <li>
@@ -372,7 +376,8 @@ export default function Page() {
             </li>
             <li>
               <a href="#contact" aria-label={t.page.hero.navAriaContact}>
-                <span className="idx">03</span>contact.ts
+                <span className="idx">03</span>
+                {t.page.hero.navContactLabel}
               </a>
             </li>
           </ul>
@@ -385,7 +390,12 @@ export default function Page() {
               title="Toggle theme"
             >
               <span className="theme-icon">
-                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                <Moon
+                  className="theme-icon-light"
+                  size={16}
+                  aria-hidden="true"
+                />
+                <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
               </span>
             </button>
             <div
@@ -450,7 +460,7 @@ export default function Page() {
           <div className="cta-row">
             <a className="btn btn-primary" href="#work">
               <span>{heroProjectsCta}</span>
-              <ArrowRight size={17} strokeWidth={2.15} aria-hidden="true" />
+              <ArrowDownRight size={17} strokeWidth={2.15} aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -458,7 +468,7 @@ export default function Page() {
               onClick={openCvDialog}
             >
               <span>{t.page.hero.requestCvCta}</span>
-              <FileText size={16} strokeWidth={2} aria-hidden="true" />
+              <FileHeart size={16} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </section>
@@ -581,7 +591,7 @@ export default function Page() {
                   onClick={openCvDialog}
                 >
                   <span>{t.page.contact.cvDownload}</span>
-                  <ArrowDownToLine size={16} aria-hidden="true" />
+                  <FileHeart size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>

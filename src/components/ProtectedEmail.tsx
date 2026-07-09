@@ -1,5 +1,5 @@
 "use client";
-import { type MouseEvent, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 export function ProtectedEmail({
   className,
@@ -24,14 +24,16 @@ export function ProtectedEmail({
     ? `mailto:${email}?subject=${encodeURIComponent(subject)}`
     : `mailto:${email}`;
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!onClick) return;
-    event.preventDefault();
-    onClick();
-  };
+  if (onClick) {
+    return (
+      <button type="button" className={className} onClick={onClick}>
+        {children || email || fallbackLabel}
+      </button>
+    );
+  }
 
   return (
-    <a href={mailtoUrl || "#"} className={className} onClick={handleClick}>
+    <a href={mailtoUrl || "#"} className={className}>
       {children || email || fallbackLabel}
     </a>
   );

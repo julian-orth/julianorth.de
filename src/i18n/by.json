@@ -19,7 +19,7 @@
   },
   "footer": {
     "copyright": "© {year} Julian Orth — React Frontend Developer, Minga",
-    "tools": "Baut mit Next.js, TypeScript und Tailwind CSS.",
+    "tools": "Baut mit Next.js, TypeScript und Custom CSS.",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
   },

@@ -24,7 +24,7 @@ const skills: Skill[] = [
       "Next.js",
       "TypeScript",
       "Vite",
-      "Tailwind CSS",
+      "Custom CSS",
       "shadcn/ui",
       "Syncfusion",
     ],

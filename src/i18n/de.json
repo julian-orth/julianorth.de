@@ -14,7 +14,7 @@
   },
   "footer": {
     "copyright": "© {year} Julian Orth — Frontend Engineer, München",
-    "tools": "Erstellt mit Next.js, TypeScript und Tailwind CSS.",
+    "tools": "Erstellt mit Next.js, TypeScript und Custom CSS.",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
   },
@@ -51,10 +51,13 @@
       "requestCvCta": "Lebenslauf anfordern",
       "navAriaWork": "Zu den Projekten",
       "navAriaAbout": "Über mich",
-      "navAriaContact": "Kontakt"
+      "navAriaContact": "Kontakt",
+      "navWorkLabel": "Projekte",
+      "navAboutLabel": "Profil",
+      "navContactLabel": "Kontakt"
     },
     "about": {
-      "paragraph": "Frontend Engineer mit über 7 Jahren Berufserfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Fundierte Kenntnisse in der Entwicklung skalierbarer Webanwendungen mit React, Next.js und TypeScript sowie sicher im Umgang mit modernen Frontend-Tools wie TanStack Query, Redux, Tailwind CSS und DevOps-Workflows. Erfahrung in der Integration KI-gestützter Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
+      "paragraph": "Frontend Engineer mit über 7 Jahren Berufserfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Fundierte Kenntnisse in der Entwicklung skalierbarer Webanwendungen mit React, Next.js und TypeScript sowie sicher im Umgang mit modernen Frontend-Tools wie TanStack Query, Redux, Custom CSS und DevOps-Workflows. Erfahrung in der Integration KI-gestützter Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
       "secondary": "Ich arbeite gerne an klaren Produktideen, schnellen Iterationen und der Verbindung von Design, Entwickung und Business-Logik.",
       "skills": {
         "languages": "Sprachen",
@@ -62,7 +65,7 @@
         "frameworks": "Frameworks",
         "frameworksValue": "React, Next.js",
         "styling": "Styling",
-        "stylingValue": "Tailwind CSS, CSS Modules, Design Systems",
+        "stylingValue": "Custom CSS, CSS Modules, Design Systems",
         "tools": "Tools",
         "toolsValue": "Vite, Git, Figma, Storybook",
         "testing": "Testing",

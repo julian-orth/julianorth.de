@@ -30,7 +30,7 @@ const projects: Project[] = [
     descriptionKey: "frontendToolkitDesc",
     link: "https://frontend-toolkit-vercel.vercel.app/",
     github: "https://github.com/julian-orth/frontend-toolkit",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+    tags: ["React", "Next.js", "TypeScript", "Custom CSS"],
     detailsLink: "/projects/frontend-toolkit",
     image: "/images/projects/developertools_screenshot2.png",
   },

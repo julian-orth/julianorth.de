@@ -13,7 +13,7 @@ This is the personal portfolio of Julian Orth, a React frontend developer based 
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js (React)
-- **Styling**: Tailwind CSS
+- **Styling**: Custom CSS
 - **Language**: TypeScript
 - **Hosting**: Vercel
 

@@ -47,7 +47,7 @@ const projects: ProjectData[] = [
     descriptionKey: "frontendToolkitDesc",
     link: "https://frontend-toolkit-vercel.vercel.app/",
     github: "https://github.com/julian-orth/frontend-toolkit",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+    tags: ["React", "Next.js", "TypeScript", "Custom CSS"],
     images: [
       "/images/projects/developertools_screenshot2.png",
       "/images/projects/developertools_screenshot.png",
@@ -273,7 +273,7 @@ export default async function ProjectDetailPage({
       de: [
         "Entwickelt mit React 19 und TypeScript für Typsicherheit",
         "Vite für schnelle Entwicklung und optimierte Builds",
-        "Tailwind CSS mit Flowbite-Komponenten für UI",
+        "Custom CSS mit wiederverwendbaren UI-Komponenten",
         "Express Server für OpenAI API-Integration",
         "Firebase-Services für Authentifizierung und Datenspeicherung",
         "Framer Motion für flüssige Animationen",
@@ -283,7 +283,7 @@ export default async function ProjectDetailPage({
       en: [
         "Built with React 19 and TypeScript for type safety",
         "Vite for fast development and optimized builds",
-        "Tailwind CSS with Flowbite components for UI",
+        "Custom CSS with reusable UI components",
         "Express server for OpenAI API integration",
         "Firebase services for auth and data storage",
         "Framer Motion for smooth animations",
@@ -295,7 +295,7 @@ export default async function ProjectDetailPage({
       de: [
         "Next.js 15 App Router für optimale Performance",
         "React 19 mit TypeScript für typsichere Entwicklung",
-        "Tailwind CSS 4 mit benutzerdefinierten CSS-Variablen",
+        "Custom CSS mit benutzerdefinierten CSS-Variablen",
         "SEO-optimiert mit strukturierten Daten und Metadaten",
         "Dark Mode mit localStorage-Persistenz",
         "Vollständig responsiv und mobilfreundlich",
@@ -305,7 +305,7 @@ export default async function ProjectDetailPage({
       en: [
         "Next.js 15 App Router for optimal performance",
         "React 19 with TypeScript for type-safe development",
-        "Tailwind CSS 4 with custom CSS variables",
+        "Custom CSS with design tokens and CSS variables",
         "SEO optimized with structured data and metadata",
         "Dark mode with localStorage persistence",
         "Fully responsive and mobile-friendly",

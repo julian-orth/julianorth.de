@@ -14,7 +14,7 @@
   },
   "footer": {
     "copyright": "© {year} Julian Orth — Frontend Engineer, Munich",
-    "tools": "Built with Next.js, TypeScript, and Tailwind CSS.",
+    "tools": "Built with Next.js, TypeScript, and custom CSS.",
     "imprint": "Imprint",
     "privacy": "Privacy Policy"
   },
@@ -51,7 +51,10 @@
       "requestCvCta": "Request CV",
       "navAriaWork": "To the projects",
       "navAriaAbout": "About me",
-      "navAriaContact": "Contact"
+      "navAriaContact": "Contact",
+      "navWorkLabel": "Projects",
+      "navAboutLabel": "About",
+      "navContactLabel": "Contact"
     },
     "about": {
       "paragraph": "Frontend Engineer with over 7 years of professional experience in product and agency environments, including 4 years specializing in React. Strong expertise in developing scalable web applications with React and TypeScript, proficient with modern frontend tools like Vite, TanStack Query, Redux, Vitest, and DevOps workflows. Experienced in integrating AI-powered features and APIs, working closely with backend, UX/UI design, and product owners.",
@@ -62,7 +65,7 @@
         "frameworks": "Frameworks",
         "frameworksValue": "React, Next.js",
         "styling": "Styling",
-        "stylingValue": "Tailwind CSS, CSS Modules, Design Systems",
+        "stylingValue": "Custom CSS, CSS Modules, Design Systems",
         "tools": "Tools",
         "toolsValue": "Vite, Git, Figma, Storybook",
         "testing": "Testing",

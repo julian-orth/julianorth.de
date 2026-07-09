@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import { ProtectedEmail } from "./ProtectedEmail";
 
@@ -41,5 +41,17 @@ describe("ProtectedEmail", () => {
     const { container } = render(<ProtectedEmail className="custom-class" />);
     const link = container.querySelector("a");
     expect(link).toHaveClass("custom-class");
+  });
+
+  it("renders a button without mailto when used as a dialog trigger", () => {
+    const handleClick = vi.fn();
+    const { container } = render(<ProtectedEmail onClick={handleClick} />);
+
+    const button = screen.getByRole("button", {
+      name: "kontakt@julianorth.de",
+    });
+    expect(button).toBeInTheDocument();
+    expect(button).toHaveTextContent("kontakt@julianorth.de");
+    expect(container.querySelector("a")).toBeNull();
   });
 });
