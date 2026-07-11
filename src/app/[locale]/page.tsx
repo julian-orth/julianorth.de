@@ -1,20 +1,27 @@
 "use client";
 
-import { FormEvent, useContext, useEffect, useMemo, useState } from "react";
 import {
-  ArrowDownToLine,
-  ArrowRight,
+  FormEvent,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
   CheckCircle2,
   ArrowUpRight,
-  FileText,
   LoaderCircle,
   Moon,
   Sun,
   ArrowDownRight,
   FileHeart,
+  Menu,
+  SendHorizontal,
+  X,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { ProtectedEmail } from "@/components/ProtectedEmail";
+import { ProtectedEmail } from "../../components/ProtectedEmail";
 import { LocaleContext } from "./LocaleContext";
 import { useTheme } from "./ThemeContext";
 
@@ -27,8 +34,10 @@ export default function Page() {
   const pathname = usePathname();
   const { toggleTheme } = useTheme();
   const activeLocale = locale;
+  const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
@@ -78,14 +87,19 @@ export default function Page() {
 
   const closeCvDialog = () => setDialogOpen(false);
   const closeContactDialog = () => setContactDialogOpen(false);
+  const closeMobileMenu = () => {
+    mobileMenuToggleRef.current?.focus();
+    setMobileMenuOpen(false);
+  };
 
   useEffect(() => {
-    if (!dialogOpen && !contactDialogOpen) return;
+    if (!dialogOpen && !contactDialogOpen && !mobileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setDialogOpen(false);
         setContactDialogOpen(false);
+        setMobileMenuOpen(false);
       }
     };
 
@@ -97,7 +111,7 @@ export default function Page() {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [contactDialogOpen, dialogOpen]);
+  }, [contactDialogOpen, dialogOpen, mobileMenuOpen]);
 
   const handleCvSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -351,7 +365,7 @@ export default function Page() {
             <span className="dot"></span>
             {t.page.brand}
           </a>
-          <ul className="navlinks">
+          <ul className="navlinks" id="site-navigation">
             <li>
               <a
                 href="#work"
@@ -421,7 +435,106 @@ export default function Page() {
               </button>
             </div>
           </div>
+
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            ref={mobileMenuToggleRef}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-site-navigation"
+            aria-label={mobileMenuOpen ? "Menue schliessen" : "Menue oeffnen"}
+          >
+            {mobileMenuOpen ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <Menu size={18} aria-hidden="true" />
+            )}
+          </button>
         </nav>
+
+        <button
+          type="button"
+          className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
+          aria-hidden={!mobileMenuOpen}
+          tabIndex={mobileMenuOpen ? 0 : -1}
+          onClick={closeMobileMenu}
+        />
+
+        <div
+          id="mobile-site-navigation"
+          className={`mobile-menu-panel ${mobileMenuOpen ? "open" : ""}`}
+          aria-hidden={!mobileMenuOpen}
+        >
+          <ul className="mobile-navlinks">
+            <li>
+              <a href="#work" onClick={closeMobileMenu}>
+                <span className="idx">01</span>
+                {t.page.hero.navWorkLabel}
+              </a>
+            </li>
+            <li>
+              <a href="#about" onClick={closeMobileMenu}>
+                <span className="idx">02</span>
+                {t.page.hero.navAboutLabel}
+              </a>
+            </li>
+            <li>
+              <a href="#contact" onClick={closeMobileMenu}>
+                <span className="idx">03</span>
+                {t.page.hero.navContactLabel}
+              </a>
+            </li>
+          </ul>
+
+          <div className="mobile-menu-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              title="Toggle theme"
+            >
+              <span className="theme-icon">
+                <Moon
+                  className="theme-icon-light"
+                  size={16}
+                  aria-hidden="true"
+                />
+                <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
+              </span>
+            </button>
+
+            <div
+              className={`langtoggle locale-${activeLocale}`}
+              role="group"
+              aria-label="Sprache wählen"
+            >
+              <button
+                type="button"
+                aria-pressed={activeLocale === "de"}
+                disabled={activeLocale === "de"}
+                onClick={() => {
+                  switchLocale("de");
+                  closeMobileMenu();
+                }}
+              >
+                DE
+              </button>
+              <button
+                type="button"
+                aria-pressed={activeLocale === "en"}
+                disabled={activeLocale === "en"}
+                onClick={() => {
+                  switchLocale("en");
+                  closeMobileMenu();
+                }}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+        </div>
       </header>
 
       <main id="top">
@@ -598,16 +711,6 @@ export default function Page() {
           </div>
         </section>
       </main>
-
-      <footer>
-        <span>
-          {t.footer.copyright.replace(
-            "{year}",
-            String(new Date().getFullYear()),
-          )}
-        </span>
-        <span>{t.footer.tools}</span>
-      </footer>
 
       {dialogOpen ? (
         <div
@@ -867,21 +970,34 @@ export default function Page() {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-primary contact-submit"
+                    className={`btn btn-primary contact-submit${
+                      contactSubmitting ? " is-sending" : ""
+                    }`}
                     disabled={contactSubmitting}
                     aria-busy={contactSubmitting}
                   >
                     {contactSubmitting ? (
                       <>
+                        <span className="contact-submit-label">
+                          {t.page.contact.form.sending}
+                        </span>
                         <LoaderCircle
                           className="contact-submit-spinner"
                           size={16}
                           aria-hidden="true"
                         />
-                        <span>{t.page.contact.form.sending}</span>
                       </>
                     ) : (
-                      <span>{t.page.contact.form.submit}</span>
+                      <>
+                        <span className="contact-submit-label">
+                          {t.page.contact.form.submit}
+                        </span>
+                        <SendHorizontal
+                          className="contact-submit-icon"
+                          size={16}
+                          aria-hidden="true"
+                        />
+                      </>
                     )}
                   </button>
                 </div>
@@ -896,43 +1012,46 @@ export default function Page() {
                 ) : null}
               </form>
             ) : (
-              <div
-                className="contact-success-panel"
-                role="status"
-                aria-live="polite"
-              >
-                <div className="contact-success-icon-wrap">
-                  <CheckCircle2
-                    className="contact-success-icon"
-                    size={34}
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="contact-success-copy">
-                  <p className="contact-success-title">
-                    {t.page.contact.form.successTitle}
-                  </p>
-                  <p className="contact-success-text">
-                    {t.page.contact.form.success}
-                  </p>
-                  <div className="dialog-actions contact-dialog-actions">
-                    <button
-                      type="button"
-                      className="btn btn-ghost"
-                      onClick={closeContactDialog}
-                    >
-                      {t.page.contactDialog.closeLabel}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={restartContactForm}
-                    >
-                      {t.page.contact.form.newMessage}
-                    </button>
+              <>
+                <div
+                  className="contact-success-panel"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className="contact-success-icon-wrap">
+                    <CheckCircle2
+                      className="contact-success-icon"
+                      size={34}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="contact-success-copy">
+                    <p className="contact-success-title">
+                      {t.page.contact.form.successTitle}
+                    </p>
+                    <p className="contact-success-text">
+                      {t.page.contact.form.success}
+                    </p>
                   </div>
                 </div>
-              </div>
+
+                <div className="dialog-actions contact-dialog-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={closeContactDialog}
+                  >
+                    {locale === "de" ? "Schließen" : "Close"}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={restartContactForm}
+                  >
+                    {locale === "de" ? "Neue Nachricht" : "New message"}
+                  </button>
+                </div>
+              </>
             )}
           </div>
         </div>

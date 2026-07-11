@@ -1,8 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import Page from "./page";
 import { LocaleContext } from "./LocaleContext";
+import { getTranslations } from "../../i18n";
 
 const mockToggleTheme = vi.fn();
 
@@ -15,6 +16,8 @@ vi.mock("./ThemeContext", () => ({
 }));
 
 describe("Page header", () => {
+  const t = getTranslations("en");
+
   beforeEach(() => {
     mockToggleTheme.mockClear();
     class MockIntersectionObserver {
@@ -40,48 +43,6 @@ describe("Page header", () => {
   });
 
   it("renders a visible theme toggle in the header", () => {
-    const t = {
-      page: {
-        brand: "JO",
-        fileTags: { home: "home", projects: "projects" },
-        hero: {
-          navAriaWork: "Work",
-          navAriaAbout: "About",
-          navAriaContact: "Contact",
-          headlineLine1: "Hello",
-          headlineLine2: "I build",
-          headlineLine3: "things",
-          headlineLine4: "for the web",
-          greeting_intro: "Hi",
-          introParagraph: "Welcome",
-          basisLabel: "Basis",
-          basisValue: "React",
-          focusLabel: "Focus",
-          focusValue: "UI",
-          statusLabel: "Status",
-          statusValue: "Open",
-          viewProjectsCta: "Projects",
-          requestCvCta: "Request CV",
-        },
-        projects: {
-          movieRecommender: "Movie Recommender",
-          kindProduct: "Product",
-          movieRecommenderDesc: "Desc",
-          frontendToolkit: "Frontend Toolkit",
-          kindTool: "Tool",
-          frontendToolkitDesc: "Desc",
-          portfolioTitle: "Portfolio",
-          kindExperiment: "Experiment",
-          portfolioDescription: "Desc",
-        },
-        projectsHeading: "Projects",
-        projects: {
-          countLabel: "{current} items",
-          viewAllLabel: "View all",
-        },
-      },
-    } as any;
-
     render(
       <LocaleContext.Provider value={{ locale: "en", t }}>
         <Page />
@@ -91,5 +52,39 @@ describe("Page header", () => {
     expect(
       screen.getByRole("button", { name: /toggle theme/i }),
     ).toBeInTheDocument();
+  });
+
+  it("returns focus to the mobile menu toggle after closing the overlay", () => {
+    const { container } = render(
+      <LocaleContext.Provider value={{ locale: "en", t }}>
+        <Page />
+      </LocaleContext.Provider>,
+    );
+
+    const menuButton = container.querySelector(
+      ".mobile-menu-toggle",
+    ) as HTMLButtonElement | null;
+
+    expect(menuButton).toBeInTheDocument();
+
+    if (!menuButton) {
+      throw new Error("Expected mobile menu toggle to exist");
+    }
+
+    fireEvent.click(menuButton);
+
+    const overlay = container.querySelector(
+      ".mobile-menu-overlay",
+    ) as HTMLButtonElement | null;
+    expect(overlay).toBeInTheDocument();
+
+    if (!overlay) {
+      throw new Error("Expected mobile menu overlay to exist");
+    }
+
+    fireEvent.click(overlay);
+
+    expect(menuButton).toHaveFocus();
+    expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });
 });

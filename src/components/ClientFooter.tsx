@@ -3,11 +3,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Translations } from "../i18n";
 
-export default function ClientFooter({ t }: { t: Translations }) {
+export default function ClientFooter({
+  t,
+  locale,
+}: {
+  t: Translations;
+  locale: "de" | "en";
+}) {
   const pathname = usePathname();
-
-  // Extract locale from pathname (e.g., /de/impressum -> de)
-  const locale = pathname.split("/")[1] || "de";
+  const normalizedPath =
+    (pathname || "/").replace(/^\/(de|en)(?=\/|$)/, "") || "/";
+  const localePrefix = locale === "de" ? "" : `/${locale}`;
 
   return (
     <footer className="mt-24 border-t border-gray-200 dark:border-zinc-700/40 px-6 py-10 text-center text-xs text-gray-600 dark:text-gray-400 font-mono">
@@ -16,9 +22,9 @@ export default function ClientFooter({ t }: { t: Translations }) {
         <div>{t.footer.tools}</div>
         <div className="mt-4 flex justify-center gap-4">
           <Link
-            href={`/${locale}/impressum`}
+            href={`${localePrefix}/impressum`}
             className={`hover:underline transition-colors ${
-              pathname === `/${locale}/impressum`
+              normalizedPath === "/impressum"
                 ? "text-purple-600 dark:text-purple-400 underline"
                 : "hover:text-purple-600 dark:hover:text-purple-400"
             }`}
@@ -27,9 +33,9 @@ export default function ClientFooter({ t }: { t: Translations }) {
           </Link>
           <span>·</span>
           <Link
-            href={`/${locale}/datenschutz`}
+            href={`${localePrefix}/datenschutz`}
             className={`hover:underline transition-colors ${
-              pathname === `/${locale}/datenschutz`
+              normalizedPath === "/datenschutz"
                 ? "text-purple-600 dark:text-purple-400 underline"
                 : "hover:text-purple-600 dark:hover:text-purple-400"
             }`}

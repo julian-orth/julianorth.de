@@ -17,7 +17,7 @@ const bodyFont = Work_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
-  preload: true,
+  preload: false,
   variable: "--font-body",
 });
 

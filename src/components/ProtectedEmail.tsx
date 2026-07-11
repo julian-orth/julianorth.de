@@ -6,11 +6,13 @@ export function ProtectedEmail({
   children,
   subject,
   onClick,
+  textOnly,
 }: {
   className?: string;
   children?: ReactNode;
   subject?: string;
   onClick?: () => void;
+  textOnly?: boolean;
 }) {
   const fallbackLabel = "kontakt [at] julianorth [dot] de";
 
@@ -29,6 +31,12 @@ export function ProtectedEmail({
       <button type="button" className={className} onClick={onClick}>
         {children || email || fallbackLabel}
       </button>
+    );
+  }
+
+  if (textOnly) {
+    return (
+      <span className={className}>{children || email || fallbackLabel}</span>
     );
   }
 

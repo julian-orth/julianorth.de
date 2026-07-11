@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "../../i18n";
 import HydrationFix from "../../components/HydrationFix";
+import ClientFooter from "../../components/ClientFooter";
+import RouteEffects from "../../components/RouteEffects";
 import LocaleProvider from "./LocaleProvider";
 import { ThemeProvider } from "./ThemeContext";
 
@@ -44,7 +46,9 @@ export default async function LocaleLayout({
     <LocaleProvider locale={validLocale} t={t}>
       <ThemeProvider>
         <HydrationFix />
+        <RouteEffects />
         <main>{children}</main>
+        <ClientFooter t={t} locale={validLocale} />
       </ThemeProvider>
     </LocaleProvider>
   );

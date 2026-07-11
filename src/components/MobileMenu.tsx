@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import LocaleToggle from "./LocaleToggle";
@@ -23,12 +23,16 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ locale, t }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
   const toggleMenu = () => setIsOpen(!isOpen);
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    menuToggleRef.current?.focus();
+    setIsOpen(false);
+  };
 
   const switchLocale = (newLocale: string) => {
     if (newLocale === locale) return;
@@ -48,7 +52,13 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
   return (
     <>
       {/* Mobile Header - Visible on small screens */}
-      <div className="lg:hidden pointer-events-auto fixed top-4 left-4 right-4 z-50 flex items-center justify-between bg-white/30 dark:bg-[#232336]/30 rounded-full px-4 py-2 shadow-lg border border-gray-200/40 dark:border-zinc-700/40 backdrop-blur-xl">
+      <div
+        className={`lg:hidden pointer-events-auto fixed top-4 left-4 right-4 z-50 flex items-center justify-between rounded-2xl px-4 py-2 shadow-lg border transition-colors duration-200 ${
+          isOpen
+            ? "bg-white dark:bg-[#10131d] border-gray-300 dark:border-zinc-700"
+            : "bg-white dark:bg-[#10131d] border-gray-200 dark:border-zinc-800"
+        }`}
+      >
         <Link
           href={`/${locale}`}
           className="font-bold text-lg text-gray-900 dark:text-gray-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
@@ -58,7 +68,8 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         </Link>
         <button
           onClick={toggleMenu}
-          className="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800/50 rounded-full transition-colors"
+          ref={menuToggleRef}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-900 transition-colors hover:bg-gray-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-gray-100 dark:hover:bg-zinc-800"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -75,7 +86,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
 
       {/* Mobile Menu Panel */}
       <div
-        className={`lg:hidden fixed top-20 right-4 left-4 z-50 bg-white/40 dark:bg-[#232336]/40 rounded-2xl shadow-2xl border border-gray-200/40 dark:border-zinc-700/40 backdrop-blur-xl transition-all duration-300 ease-in-out ${
+        className={`lg:hidden fixed top-20 right-4 left-4 z-50 bg-white dark:bg-[#10131d] rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 transition-all duration-300 ease-in-out ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
