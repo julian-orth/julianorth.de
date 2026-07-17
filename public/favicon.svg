@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0a0a0f"/>
-  <text 
-    x="50" 
-    y="50" 
-    font-family="'Geist Mono', monospace" 
-    font-size="60" 
-    font-weight="700" 
-    fill="#f3f4f6" 
-    text-anchor="middle" 
-    dominant-baseline="central">JO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JO favicon">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#5b6cff" />
+  <path
+    d="M16 18h7v20c0 7-4 11-10 11-3 0-6-1-8-3l3-5c1 1 3 2 5 2 2 0 3-2 3-4V18zm27 0h-5c-6 0-11 5-11 11v10c0 6 5 11 11 11h5c6 0 11-5 11-11V29c0-6-5-11-11-11zm4 21c0 2-2 4-4 4h-5c-2 0-4-2-4-4V29c0-2 2-4 4-4h5c2 0 4 2 4 4v10z"
+    fill="#f8fafc"
+  />
 </svg>

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../app/[locale]/ThemeContext";
-import { buildLocalizedPath } from "../i18n/routing";
+import { buildLocalizedPath, getPathLocale } from "../i18n/routing";
 
 type SiteHeaderProps = {
   locale: "de" | "en";
@@ -18,12 +18,13 @@ type SiteHeaderProps = {
 };
 
 export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
+  const router = useRouter();
   const pathname = usePathname();
   const { toggleTheme } = useTheme();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeLocale = locale;
+  const activeLocale = getPathLocale(pathname || "") ?? locale;
   const homeHref = buildLocalizedPath(activeLocale, "/");
   const workHref = `${homeHref}#work`;
   const aboutHref = `${homeHref}#about`;
@@ -54,9 +55,10 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
   }, [mobileMenuOpen]);
 
   const switchLocale = (nextLocale: "de" | "en") => {
-    if (!pathname || nextLocale === activeLocale) return;
+    if (nextLocale === activeLocale) return;
 
-    window.location.assign(buildLocalizedPath(nextLocale, pathname));
+    const nextPath = buildLocalizedPath(nextLocale, pathname || "/");
+    router.push(nextPath);
   };
 
   return (

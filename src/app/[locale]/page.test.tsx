@@ -1,22 +1,32 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import Page from "./page";
-import { LocaleContext } from "./LocaleContext";
-import { getTranslations } from "../../i18n";
+import LocaleLayout from "./layout";
 
 const mockToggleTheme = vi.fn();
+const mockPush = vi.fn();
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/en",
+  useRouter: () => ({ push: mockPush }),
 }));
 
 vi.mock("./ThemeContext", () => ({
+  ThemeProvider: ({ children }: { children: ReactNode }) => children,
   useTheme: () => ({ theme: "light", toggleTheme: mockToggleTheme }),
 }));
 
 describe("Page header", () => {
-  const t = getTranslations("en");
+  async function renderWithLayout() {
+    const tree = await LocaleLayout({
+      children: <Page />,
+      params: Promise.resolve({ locale: "en" }),
+    });
+
+    return render(tree);
+  }
 
   beforeEach(() => {
     mockToggleTheme.mockClear();
@@ -42,24 +52,16 @@ describe("Page header", () => {
     });
   });
 
-  it("renders a visible theme toggle in the header", () => {
-    render(
-      <LocaleContext.Provider value={{ locale: "en", t }}>
-        <Page />
-      </LocaleContext.Provider>,
-    );
+  it("renders a visible theme toggle in the header", async () => {
+    await renderWithLayout();
 
     expect(
       screen.getByRole("button", { name: /toggle theme/i }),
     ).toBeInTheDocument();
   });
 
-  it("returns focus to the mobile menu toggle after closing the overlay", () => {
-    const { container } = render(
-      <LocaleContext.Provider value={{ locale: "en", t }}>
-        <Page />
-      </LocaleContext.Provider>,
-    );
+  it("returns focus to the mobile menu toggle after closing the overlay", async () => {
+    const { container } = await renderWithLayout();
 
     const menuButton = container.querySelector(
       ".mobile-menu-toggle",

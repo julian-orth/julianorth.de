@@ -44,7 +44,7 @@ html.dark {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 120px;
 }
 

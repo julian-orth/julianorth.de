@@ -1,40 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { buildLocalizedPath, getPathLocale } from "./i18n/routing";
 
-const locales = ["de", "en"];
-const defaultLocale = "de";
-
-function getLocale(request: NextRequest): string {
-  // Check if locale is in URL
-  const pathname = request.nextUrl.pathname;
-  const pathnameLocale = locales.find(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
-  );
-
-  if (pathnameLocale) return pathnameLocale;
-
-  // Check cookie
-  const cookieLocale = request.cookies.get("locale")?.value;
-  if (cookieLocale && locales.includes(cookieLocale)) {
-    return cookieLocale;
-  }
-
-  // Check Accept-Language header
-  const acceptLanguage = request.headers.get("accept-language");
-  if (acceptLanguage) {
-    const preferredLocale = acceptLanguage.split(",")[0]?.split("-")[0];
-    if (preferredLocale && locales.includes(preferredLocale)) {
-      return preferredLocale;
-    }
-  }
-
-  return defaultLocale;
-}
+const DEFAULT_LOCALE = "de";
 
 export function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
+  const { nextUrl } = request;
+  const { pathname } = nextUrl;
 
-  // Skip middleware for static files and API routes
+  // Skip Next internals and static files.
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
@@ -43,26 +17,29 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check if pathname already has a locale
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
-  );
+  const pathLocale = getPathLocale(pathname);
 
-  if (pathnameHasLocale) {
+  // Canonicalize German URLs to the unprefixed variant.
+  if (pathLocale === "de") {
+    const destination = new URL(
+      buildLocalizedPath("de", pathname),
+      request.url,
+    );
+    destination.search = nextUrl.search;
+    return NextResponse.redirect(destination, 308);
+  }
+
+  // Keep English URLs prefixed with /en.
+  if (pathLocale === "en") {
     return NextResponse.next();
   }
 
-  // Redirect to URL with locale
-  const locale = getLocale(request);
-  const newUrl = new URL(`/${locale}${pathname}`, request.url);
-  newUrl.search = request.nextUrl.search;
+  // Internally resolve unprefixed URLs to the default locale route.
+  const destination = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
 
-  return NextResponse.redirect(newUrl);
+  return NextResponse.rewrite(new URL(destination, request.url));
 }
 
 export const config = {
-  matcher: [
-    // Skip all internal paths (_next, assets, api)
-    "/((?!_next|api|.*\\.).*)",
-  ],
+  matcher: ["/((?!_next|api|static).*)"],
 };

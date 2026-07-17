@@ -39,20 +39,28 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
     >
       <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.svg" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="de" />
         <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                const theme = localStorage.getItem('theme') || 'light';
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (e) {}
+              (() => {
+                try {
+                  const storedTheme = localStorage.getItem('theme');
+                  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  const theme = storedTheme === 'dark' || storedTheme === 'light'
+                    ? storedTheme
+                    : systemPrefersDark
+                      ? 'dark'
+                      : 'light';
+
+                  document.documentElement.classList.toggle('dark', theme === 'dark');
+                  document.documentElement.style.colorScheme = theme;
+                } catch (error) {}
+              })();
             `,
           }}
         />

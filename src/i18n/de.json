@@ -13,13 +13,13 @@
     "toggleTheme": "Theme wechseln"
   },
   "footer": {
-    "copyright": "© {year} Julian Orth — Frontend Engineer, München",
+    "copyright": "© {year} Julian Orth - Frontend Engineer, München",
     "tools": "Erstellt mit Next.js, TypeScript und Custom CSS.",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
   },
   "page": {
-    "roleLine": "Frontend Engineer (React/TypeScript) — München",
+    "roleLine": "Frontend Engineer (React/TypeScript) - München",
     "aboutHeading": "Profil",
     "skillsHeading": "Tech Stack",
     "skillsDescription": "Moderne Tools und Technologien für skalierbare Webanwendungen",

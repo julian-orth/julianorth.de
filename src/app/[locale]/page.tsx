@@ -10,7 +10,6 @@ import {
   SendHorizontal,
 } from "lucide-react";
 import { ProtectedEmail } from "../../components/ProtectedEmail";
-import SiteHeader from "../../components/SiteHeader";
 import { LocaleContext } from "./LocaleContext";
 
 const CONTACT_CLICK_INTERVAL_MS = 8000;
@@ -19,7 +18,6 @@ export default function Page() {
   const localeContext = useContext(LocaleContext);
   if (!localeContext) throw new Error("LocaleContext not found");
   const { t, locale } = localeContext;
-  const currentLocale = locale === "en" ? "en" : "de";
   const [dialogOpen, setDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
@@ -284,16 +282,6 @@ export default function Page() {
 
   return (
     <>
-      <SiteHeader
-        locale={currentLocale}
-        brand={t.page.brand}
-        labels={{
-          work: t.page.hero.navWorkLabel,
-          about: t.page.hero.navAboutLabel,
-          contact: t.page.hero.navContactLabel,
-        }}
-      />
-
       <main id="top">
         <section className="hero">
           <div className="filetag">

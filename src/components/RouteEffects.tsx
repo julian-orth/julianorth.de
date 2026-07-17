@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { stripLocalePrefix } from "../i18n/routing";
 
 const LOADER_SHOW_DELAY_MS = 120;
 const LOADER_MIN_VISIBLE_MS = 420;
@@ -17,6 +18,19 @@ export default function RouteEffects() {
   const loaderVisibleSinceRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!("scrollRestoration" in window.history)) {
+      return;
+    }
+
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  useEffect(() => {
     const hash = window.location.hash;
 
     if (hash.length > 1) {
@@ -30,6 +44,9 @@ export default function RouteEffects() {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    });
   }, [pathname]);
 
   useEffect(() => {
@@ -114,7 +131,27 @@ export default function RouteEffects() {
         nextUrl.hash &&
         nextUrl.hash !== window.location.hash;
 
-      if (onlyHashChanged || currentPath === targetPath) return;
+      if (onlyHashChanged) {
+        const isHomePath = stripLocalePrefix(nextUrl.pathname) === "/";
+
+        if (!isHomePath) {
+          return;
+        }
+
+        const targetId = decodeURIComponent(nextUrl.hash.slice(1));
+        const targetElement = document.getElementById(targetId);
+
+        if (!targetElement) {
+          return;
+        }
+
+        event.preventDefault();
+        targetElement.scrollIntoView({ block: "start", behavior: "smooth" });
+        window.history.pushState({}, "", nextUrl);
+        return;
+      }
+
+      if (currentPath === targetPath) return;
 
       clearPendingTimers();
       setPendingPath(nextUrl.pathname);

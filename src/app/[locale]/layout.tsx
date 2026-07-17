@@ -3,6 +3,7 @@ import { getTranslations } from "../../i18n";
 import HydrationFix from "../../components/HydrationFix";
 import ClientFooter from "../../components/ClientFooter";
 import RouteEffects from "../../components/RouteEffects";
+import SiteHeader from "../../components/SiteHeader";
 import LocaleProvider from "./LocaleProvider";
 import { ThemeProvider } from "./ThemeContext";
 
@@ -47,7 +48,16 @@ export default async function LocaleLayout({
       <ThemeProvider>
         <HydrationFix />
         <RouteEffects />
-        <main>{children}</main>
+        <SiteHeader
+          locale={validLocale}
+          brand={t.page.brand}
+          labels={{
+            work: t.page.hero.navWorkLabel,
+            about: t.page.hero.navAboutLabel,
+            contact: t.page.hero.navContactLabel,
+          }}
+        />
+        <div>{children}</div>
         <ClientFooter t={t} locale={validLocale} />
       </ThemeProvider>
     </LocaleProvider>
