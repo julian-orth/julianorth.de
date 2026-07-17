@@ -3,6 +3,7 @@ import { useLocaleContext } from "../app/[locale]/LocaleContext";
 import { useState, useRef, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { GermanFlag, BritishFlag } from "./FlagIcons";
+import { buildLocalizedPath } from "../i18n/routing";
 
 const LOCALES = ["de", "en"] as const;
 type Locale = (typeof LOCALES)[number];
@@ -56,16 +57,7 @@ export default function LocaleToggle() {
       return;
     }
 
-    // Save locale preference in cookie
-    document.cookie = `locale=${newLocale}; path=/; max-age=31536000`;
-
-    // Replace current locale in pathname with new locale
-    const segments = pathname.split("/");
-    segments[1] = newLocale; // Replace locale segment
-    const newPath = segments.join("/");
-
-    // Navigate to new URL
-    router.push(newPath);
+    router.push(buildLocalizedPath(newLocale, pathname || "/"));
     setIsOpen(false);
   }
 

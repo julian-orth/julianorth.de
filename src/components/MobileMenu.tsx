@@ -7,6 +7,7 @@ import LocaleToggle from "./LocaleToggle";
 import { useRouter, usePathname } from "next/navigation";
 import { GermanFlag, BritishFlag } from "./FlagIcons";
 import { useTheme } from "../app/[locale]/ThemeContext";
+import { buildLocalizedPath } from "../i18n/routing";
 
 interface MobileMenuProps {
   locale: string;
@@ -27,6 +28,12 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const activeLocale = locale === "en" ? "en" : "de";
+  const homeHref = buildLocalizedPath(activeLocale, "/");
+  const aboutHref = `${homeHref}#about`;
+  const experienceHref = `${homeHref}#experience`;
+  const projectsHref = `${homeHref}#projects`;
+  const contactHref = `${homeHref}#contact`;
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => {
@@ -37,15 +44,8 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
   const switchLocale = (newLocale: string) => {
     if (newLocale === locale) return;
 
-    // Save locale preference in cookie
     document.cookie = `locale=${newLocale}; path=/; max-age=31536000`;
-
-    // Replace current locale in pathname with new locale
-    const segments = pathname.split("/");
-    segments[1] = newLocale;
-    const newPath = segments.join("/");
-
-    router.push(newPath);
+    router.push(buildLocalizedPath(newLocale === "en" ? "en" : "de", pathname || "/"));
     closeMenu();
   };
 
@@ -60,7 +60,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         }`}
       >
         <Link
-          href={`/${locale}`}
+          href={homeHref}
           className="font-bold text-lg text-gray-900 dark:text-gray-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
           aria-label="Home"
         >
@@ -94,28 +94,28 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
       >
         <nav className="flex flex-col p-4 gap-2">
           <Link
-            href={`/${locale}#about`}
+            href={aboutHref}
             className="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800/50 focus:outline-none focus:ring-2 focus:ring-purple-500/50 active:scale-95 transition-all text-gray-900 dark:text-gray-100 font-mono"
             onClick={closeMenu}
           >
             {t.nav.about}
           </Link>
           <Link
-            href={`/${locale}#experience`}
+            href={experienceHref}
             className="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800/50 focus:outline-none focus:ring-2 focus:ring-purple-500/50 active:scale-95 transition-all text-gray-900 dark:text-gray-100 font-mono"
             onClick={closeMenu}
           >
             {t.nav.experience}
           </Link>
           <Link
-            href={`/${locale}#projects`}
+            href={projectsHref}
             className="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800/50 focus:outline-none focus:ring-2 focus:ring-purple-500/50 active:scale-95 transition-all text-gray-900 dark:text-gray-100 font-mono"
             onClick={closeMenu}
           >
             {t.nav.projects}
           </Link>
           <Link
-            href={`/${locale}#contact`}
+            href={contactHref}
             className="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800/50 focus:outline-none focus:ring-2 focus:ring-purple-500/50 active:scale-95 transition-all text-gray-900 dark:text-gray-100 font-mono"
             onClick={closeMenu}
           >
@@ -185,7 +185,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
       {/* Desktop Navigation - Hidden on small screens */}
       <nav className="hidden lg:flex pointer-events-auto items-center gap-6 bg-white/30 dark:bg-[#232336]/30 rounded-full px-6 py-2 shadow-lg border border-gray-200/40 dark:border-zinc-700/40 text-sm font-mono text-gray-900 dark:text-gray-100 backdrop-blur-xl">
         <Link
-          href={`/${locale}`}
+          href={homeHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all font-bold text-lg"
           aria-label="Home"
         >
@@ -193,25 +193,25 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         </Link>
         <div className="w-px h-6 bg-gray-200 dark:bg-zinc-700/60"></div>
         <Link
-          href={`/${locale}#about`}
+          href={aboutHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all"
         >
           {t.nav.about}
         </Link>
         <Link
-          href={`/${locale}#experience`}
+          href={experienceHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all"
         >
           {t.nav.experience}
         </Link>
         <Link
-          href={`/${locale}#projects`}
+          href={projectsHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all"
         >
           {t.nav.projects}
         </Link>
         <Link
-          href={`/${locale}#contact`}
+          href={contactHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all ml-0"
         >
           {t.nav.contact}

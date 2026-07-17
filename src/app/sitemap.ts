@@ -6,39 +6,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectSlugs = ["ai-movie-recommender", "frontend-toolkit"];
   const lastModified = new Date();
 
+  const localizedUrl = (locale: "de" | "en", path: string) => {
+    const normalizedPath = path === "/" ? "" : path;
+    return locale === "en"
+      ? `${baseUrl}/en${normalizedPath}`
+      : `${baseUrl}${normalizedPath}`;
+  };
+
   // Generate URLs for all locales
   const localeUrls = locales.flatMap((locale) => [
     {
-      url: `${baseUrl}/${locale}`,
+      url: localizedUrl(locale as "de" | "en", "/"),
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 1,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${baseUrl}/${l}`]),
-        ),
+        languages: {
+          de: localizedUrl("de", "/"),
+          en: localizedUrl("en", "/"),
+        },
       },
     },
     {
-      url: `${baseUrl}/${locale}/impressum`,
+      url: localizedUrl(locale as "de" | "en", "/impressum"),
       lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.3,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${baseUrl}/${l}/impressum`]),
-        ),
+        languages: {
+          de: localizedUrl("de", "/impressum"),
+          en: localizedUrl("en", "/impressum"),
+        },
       },
     },
     {
-      url: `${baseUrl}/${locale}/datenschutz`,
+      url: localizedUrl(locale as "de" | "en", "/datenschutz"),
       lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.3,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${baseUrl}/${l}/datenschutz`]),
-        ),
+        languages: {
+          de: localizedUrl("de", "/datenschutz"),
+          en: localizedUrl("en", "/datenschutz"),
+        },
       },
     },
   ]);
@@ -46,14 +56,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Generate URLs for all project pages
   const projectUrls = locales.flatMap((locale) =>
     projectSlugs.map((slug) => ({
-      url: `${baseUrl}/${locale}/projects/${slug}`,
+      url: localizedUrl(locale as "de" | "en", `/projects/${slug}`),
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${baseUrl}/${l}/projects/${slug}`]),
-        ),
+        languages: {
+          de: localizedUrl("de", `/projects/${slug}`),
+          en: localizedUrl("en", `/projects/${slug}`),
+        },
       },
     })),
   );

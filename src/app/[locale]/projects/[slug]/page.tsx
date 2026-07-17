@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import ProjectImages from "@/components/ProjectImages";
+import { buildLocalizedPath } from "@/i18n/routing";
 
 interface ProjectData {
   slug: string;
@@ -23,6 +24,19 @@ interface ProjectData {
   year: string;
   roleKey: string;
 }
+
+type ProjectDetailTranslations = {
+  backToProjects: string;
+  liveDemo: string;
+  viewCode: string;
+  projectDetails: string;
+  year: string;
+  role: string;
+  technologies: string;
+  keyFeatures: string;
+  technicalImplementation: string;
+  projectImages: string;
+};
 
 const projects: ProjectData[] = [
   {
@@ -129,13 +143,14 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string; locale: string }>;
 }) {
   const { slug, locale } = await params;
+  const currentLocale = locale === "en" ? "en" : "de";
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const translations: Record<string, any> = {
+  const translations: Record<"de" | "en", ProjectDetailTranslations> = {
     de: {
       backToProjects: "Zurück zu Projekten",
       liveDemo: "Live Demo",
@@ -162,7 +177,7 @@ export default async function ProjectDetailPage({
     },
   };
 
-  const t = translations[locale] || translations.en;
+  const t = translations[currentLocale] || translations.en;
 
   const projectTitles: Record<string, Record<string, string>> = {
     movieRecommender: {
@@ -315,21 +330,22 @@ export default async function ProjectDetailPage({
     },
   };
 
-  const title = projectTitles[project.titleKey]?.[locale] || project.titleKey;
+  const title =
+    projectTitles[project.titleKey]?.[currentLocale] || project.titleKey;
   const description =
-    projectDescriptions[project.descriptionKey]?.[locale] ||
+    projectDescriptions[project.descriptionKey]?.[currentLocale] ||
     project.descriptionKey;
-  const role = projectRoles[project.roleKey]?.[locale] || project.roleKey;
-  const features = projectFeatures[project.featuresKey]?.[locale] || [];
+  const role = projectRoles[project.roleKey]?.[currentLocale] || project.roleKey;
+  const features = projectFeatures[project.featuresKey]?.[currentLocale] || [];
   const technicalDetails =
-    projectTechnicalDetails[project.technicalDetailsKey]?.[locale] || [];
+    projectTechnicalDetails[project.technicalDetailsKey]?.[currentLocale] || [];
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 pt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16">
         {/* Back Button */}
         <Link
-          href={`/${locale}#projects`}
+          href={`${buildLocalizedPath(currentLocale, "/")}#projects`}
           className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors mb-8 group"
         >
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />

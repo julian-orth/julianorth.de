@@ -1,29 +1,17 @@
 "use client";
 
-import {
-  FormEvent,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { FormEvent, useContext, useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
   ArrowUpRight,
   LoaderCircle,
-  Moon,
-  Sun,
   ArrowDownRight,
   FileHeart,
-  Menu,
   SendHorizontal,
-  X,
 } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { ProtectedEmail } from "../../components/ProtectedEmail";
+import SiteHeader from "../../components/SiteHeader";
 import { LocaleContext } from "./LocaleContext";
-import { useTheme } from "./ThemeContext";
 
 const CONTACT_CLICK_INTERVAL_MS = 8000;
 
@@ -31,13 +19,9 @@ export default function Page() {
   const localeContext = useContext(LocaleContext);
   if (!localeContext) throw new Error("LocaleContext not found");
   const { t, locale } = localeContext;
-  const pathname = usePathname();
-  const { toggleTheme } = useTheme();
-  const activeLocale = locale;
-  const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+  const currentLocale = locale === "en" ? "en" : "de";
   const [dialogOpen, setDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
@@ -87,19 +71,14 @@ export default function Page() {
 
   const closeCvDialog = () => setDialogOpen(false);
   const closeContactDialog = () => setContactDialogOpen(false);
-  const closeMobileMenu = () => {
-    mobileMenuToggleRef.current?.focus();
-    setMobileMenuOpen(false);
-  };
 
   useEffect(() => {
-    if (!dialogOpen && !contactDialogOpen && !mobileMenuOpen) return;
+    if (!dialogOpen && !contactDialogOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setDialogOpen(false);
         setContactDialogOpen(false);
-        setMobileMenuOpen(false);
       }
     };
 
@@ -111,7 +90,7 @@ export default function Page() {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [contactDialogOpen, dialogOpen, mobileMenuOpen]);
+  }, [contactDialogOpen, dialogOpen]);
 
   const handleCvSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -228,42 +207,6 @@ export default function Page() {
   };
 
   useEffect(() => {
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal"),
-    );
-    if (!elements.length) return;
-
-    let timeoutId: number | undefined;
-
-    const revealElements = () => {
-      elements.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        const isVisible =
-          rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
-
-        if (isVisible) {
-          element.classList.add("in");
-        }
-      });
-    };
-
-    const handleScroll = () => {
-      window.clearTimeout(timeoutId);
-      timeoutId = window.setTimeout(revealElements, 40);
-    };
-
-    revealElements();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
     const navLinks = Array.from(
       document.querySelectorAll<HTMLElement>(".navlinks a"),
     );
@@ -278,7 +221,7 @@ export default function Page() {
       (entries) => {
         entries.forEach((entry) => {
           const link = document.querySelector<HTMLElement>(
-            `.navlinks a[href="#${entry.target.id}"]`,
+            `.navlinks a[href$="#${entry.target.id}"]`,
           );
           if (!link) return;
           if (entry.isIntersecting) {
@@ -293,24 +236,6 @@ export default function Page() {
     sectionElements.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
-
-  const switchLocale = (nextLocale: string) => {
-    if (!pathname || nextLocale === activeLocale) return;
-
-    // strip any leading locale segment (de, en)
-    const stripped = pathname.replace(/^\/(de|en)(?=\/|$)/, "") || "/";
-
-    const targetPath =
-      nextLocale === "de"
-        ? // default locale served at root without /de prefix
-          stripped === "/"
-          ? "/"
-          : stripped
-        : // other locales should be prefixed
-          `/${nextLocale}${stripped === "/" ? "" : stripped}`;
-
-    window.location.assign(targetPath);
-  };
 
   const heroProjectsCta = t.page.hero.viewProjectsCta.replace(
     /\s*[→›»]\s*$/,
@@ -359,183 +284,15 @@ export default function Page() {
 
   return (
     <>
-      <header className="site">
-        <nav className="navbar">
-          <a href="#top" className="brand">
-            <span className="dot"></span>
-            {t.page.brand}
-          </a>
-          <ul className="navlinks" id="site-navigation">
-            <li>
-              <a
-                href="#work"
-                className="active"
-                aria-label={t.page.hero.navAriaWork}
-              >
-                <span className="idx">01</span>
-                {t.page.hero.navWorkLabel}
-              </a>
-            </li>
-            <li>
-              <span className="sep">/</span>
-            </li>
-            <li>
-              <a href="#about" aria-label={t.page.hero.navAriaAbout}>
-                <span className="idx">02</span>
-                {t.page.hero.navAboutLabel}
-              </a>
-            </li>
-            <li>
-              <span className="sep">/</span>
-            </li>
-            <li>
-              <a href="#contact" aria-label={t.page.hero.navAriaContact}>
-                <span className="idx">03</span>
-                {t.page.hero.navContactLabel}
-              </a>
-            </li>
-          </ul>
-          <div className="header-actions">
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              title="Toggle theme"
-            >
-              <span className="theme-icon">
-                <Moon
-                  className="theme-icon-light"
-                  size={16}
-                  aria-hidden="true"
-                />
-                <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
-              </span>
-            </button>
-            <div
-              className={`langtoggle locale-${activeLocale}`}
-              role="group"
-              aria-label="Sprache wählen"
-            >
-              <button
-                type="button"
-                aria-pressed={activeLocale === "de"}
-                disabled={activeLocale === "de"}
-                onClick={() => switchLocale("de")}
-              >
-                DE
-              </button>
-              <button
-                type="button"
-                aria-pressed={activeLocale === "en"}
-                disabled={activeLocale === "en"}
-                onClick={() => switchLocale("en")}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="mobile-menu-toggle"
-            ref={mobileMenuToggleRef}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-site-navigation"
-            aria-label={mobileMenuOpen ? "Menue schliessen" : "Menue oeffnen"}
-          >
-            {mobileMenuOpen ? (
-              <X size={18} aria-hidden="true" />
-            ) : (
-              <Menu size={18} aria-hidden="true" />
-            )}
-          </button>
-        </nav>
-
-        <button
-          type="button"
-          className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
-          aria-hidden={!mobileMenuOpen}
-          tabIndex={mobileMenuOpen ? 0 : -1}
-          onClick={closeMobileMenu}
-        />
-
-        <div
-          id="mobile-site-navigation"
-          className={`mobile-menu-panel ${mobileMenuOpen ? "open" : ""}`}
-          aria-hidden={!mobileMenuOpen}
-        >
-          <ul className="mobile-navlinks">
-            <li>
-              <a href="#work" onClick={closeMobileMenu}>
-                <span className="idx">01</span>
-                {t.page.hero.navWorkLabel}
-              </a>
-            </li>
-            <li>
-              <a href="#about" onClick={closeMobileMenu}>
-                <span className="idx">02</span>
-                {t.page.hero.navAboutLabel}
-              </a>
-            </li>
-            <li>
-              <a href="#contact" onClick={closeMobileMenu}>
-                <span className="idx">03</span>
-                {t.page.hero.navContactLabel}
-              </a>
-            </li>
-          </ul>
-
-          <div className="mobile-menu-actions">
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              title="Toggle theme"
-            >
-              <span className="theme-icon">
-                <Moon
-                  className="theme-icon-light"
-                  size={16}
-                  aria-hidden="true"
-                />
-                <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
-              </span>
-            </button>
-
-            <div
-              className={`langtoggle locale-${activeLocale}`}
-              role="group"
-              aria-label="Sprache wählen"
-            >
-              <button
-                type="button"
-                aria-pressed={activeLocale === "de"}
-                disabled={activeLocale === "de"}
-                onClick={() => {
-                  switchLocale("de");
-                  closeMobileMenu();
-                }}
-              >
-                DE
-              </button>
-              <button
-                type="button"
-                aria-pressed={activeLocale === "en"}
-                disabled={activeLocale === "en"}
-                onClick={() => {
-                  switchLocale("en");
-                  closeMobileMenu();
-                }}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        locale={currentLocale}
+        brand={t.page.brand}
+        labels={{
+          work: t.page.hero.navWorkLabel,
+          about: t.page.hero.navAboutLabel,
+          contact: t.page.hero.navContactLabel,
+        }}
+      />
 
       <main id="top">
         <section className="hero">
@@ -587,7 +344,7 @@ export default function Page() {
         </section>
 
         <section id="work">
-          <div className="section-head reveal">
+          <div className="section-head">
             <div>
               <div className="filetag">
                 <span className="dot"></span>
@@ -603,7 +360,7 @@ export default function Page() {
           </div>
 
           {projects.map((project, index) => (
-            <div className="project reveal" key={project.title}>
+            <div className="project" key={project.title}>
               <div className="project-media">
                 <span className="glyph">
                   &lt;{project.title.replace(/\s+/g, "")} /&gt;
@@ -636,7 +393,7 @@ export default function Page() {
         </section>
 
         <section id="about">
-          <div className="section-head reveal">
+          <div className="section-head">
             <div>
               <div className="filetag">
                 <span className="dot"></span>
@@ -645,7 +402,7 @@ export default function Page() {
               <h2>{t.page.aboutHeading}</h2>
             </div>
           </div>
-          <div className="about-grid reveal">
+          <div className="about-grid">
             <div className="about-text">
               <p>{t.page.about.paragraph}</p>
               <p className="muted">{t.page.about.secondary}</p>
@@ -668,11 +425,11 @@ export default function Page() {
         </section>
 
         <section id="contact" className="contact">
-          <div className="filetag reveal">
+          <div className="filetag">
             <span className="dot"></span>
             {t.page.fileTags.contact}
           </div>
-          <div className="contact-inner reveal">
+          <div className="contact-inner">
             <div className="contact-lead">
               <h2>{t.page.contact.heading}</h2>
               <div className="contact-direct-mail">

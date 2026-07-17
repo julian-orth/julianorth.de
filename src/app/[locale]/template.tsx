@@ -3,5 +3,5 @@ export default function LocaleTemplate({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="route-transition">{children}</div>;
+  return <div className="route-transition-scope">{children}</div>;
 }

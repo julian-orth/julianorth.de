@@ -1,17 +1,90 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+
+const LOADER_SHOW_DELAY_MS = 120;
+const LOADER_MIN_VISIBLE_MS = 420;
+const LOADER_FORCE_RESET_MS = 8000;
 
 export default function RouteEffects() {
   const pathname = usePathname();
   const [pendingPath, setPendingPath] = useState<string | null>(null);
+  const [showLoader, setShowLoader] = useState(false);
+  const showLoaderTimerRef = useRef<number | null>(null);
+  const hideLoaderTimerRef = useRef<number | null>(null);
+  const forceResetTimerRef = useRef<number | null>(null);
+  const loaderVisibleSinceRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const hash = window.location.hash;
+
+    if (hash.length > 1) {
+      const targetId = decodeURIComponent(hash.slice(1));
+      const targetElement = document.getElementById(targetId);
+
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname]);
 
   useEffect(() => {
+    const clearPendingTimers = () => {
+      if (showLoaderTimerRef.current !== null) {
+        window.clearTimeout(showLoaderTimerRef.current);
+        showLoaderTimerRef.current = null;
+      }
+
+      if (hideLoaderTimerRef.current !== null) {
+        window.clearTimeout(hideLoaderTimerRef.current);
+        hideLoaderTimerRef.current = null;
+      }
+
+      if (forceResetTimerRef.current !== null) {
+        window.clearTimeout(forceResetTimerRef.current);
+        forceResetTimerRef.current = null;
+      }
+    };
+
+    const finishPendingTransition = () => {
+      const visibleSince = loaderVisibleSinceRef.current;
+
+      if (!showLoader || visibleSince === null) {
+        setPendingPath(null);
+        setShowLoader(false);
+        loaderVisibleSinceRef.current = null;
+        return;
+      }
+
+      const elapsed = Date.now() - visibleSince;
+      const remaining = Math.max(0, LOADER_MIN_VISIBLE_MS - elapsed);
+
+      if (remaining === 0) {
+        setPendingPath(null);
+        setShowLoader(false);
+        loaderVisibleSinceRef.current = null;
+        return;
+      }
+
+      hideLoaderTimerRef.current = window.setTimeout(() => {
+        setPendingPath(null);
+        setShowLoader(false);
+        loaderVisibleSinceRef.current = null;
+      }, remaining);
+    };
+
+    const onPathSettled = () => {
+      if (!pendingPath) return;
+      if (window.location.pathname !== pendingPath) return;
+
+      clearPendingTimers();
+      finishPendingTransition();
+    };
+
     const onDocumentClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a[href]") as HTMLAnchorElement | null;
@@ -43,18 +116,42 @@ export default function RouteEffects() {
 
       if (onlyHashChanged || currentPath === targetPath) return;
 
-      setPendingPath(targetPath);
+      clearPendingTimers();
+      setPendingPath(nextUrl.pathname);
+      setShowLoader(false);
+      loaderVisibleSinceRef.current = null;
 
-      window.setTimeout(() => {
-        setPendingPath((current) => (current === targetPath ? null : current));
-      }, 5000);
+      showLoaderTimerRef.current = window.setTimeout(() => {
+        loaderVisibleSinceRef.current = Date.now();
+        setShowLoader(true);
+      }, LOADER_SHOW_DELAY_MS);
+
+      forceResetTimerRef.current = window.setTimeout(() => {
+        setPendingPath(null);
+        setShowLoader(false);
+        loaderVisibleSinceRef.current = null;
+      }, LOADER_FORCE_RESET_MS);
+
+      // Resolve very fast client-side navigations where pathname is already updated
+      // by the time this click handler runs.
+      window.requestAnimationFrame(onPathSettled);
     };
 
     document.addEventListener("click", onDocumentClick, true);
-    return () => document.removeEventListener("click", onDocumentClick, true);
-  }, []);
+    window.addEventListener("popstate", onPathSettled);
 
-  const isLoading = Boolean(pendingPath && pendingPath !== pathname);
+    onPathSettled();
+
+    return () => {
+      document.removeEventListener("click", onDocumentClick, true);
+      window.removeEventListener("popstate", onPathSettled);
+      clearPendingTimers();
+    };
+  }, [pathname, pendingPath, showLoader]);
+
+  const isLoading = Boolean(
+    pendingPath && pendingPath !== pathname && showLoader,
+  );
 
   return (
     <div

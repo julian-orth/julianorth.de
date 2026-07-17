@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { buildLocalizedPath, getPathLocale } from "./src/i18n/routing";
 
-const LOCALES = ["de", "en"];
+const DEFAULT_LOCALE = "de";
 
 export function middleware(request: NextRequest) {
   const { nextUrl } = request;
@@ -16,14 +17,22 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // if the path already starts with a locale, do nothing
-  const firstSegment = pathname.split("/")[1];
-  if (LOCALES.includes(firstSegment)) {
+  const pathLocale = getPathLocale(pathname);
+
+  // Canonicalize German URLs to the unprefixed variant.
+  if (pathLocale === "de") {
+    const destination = new URL(buildLocalizedPath("de", pathname), request.url);
+    destination.search = nextUrl.search;
+    return NextResponse.redirect(destination, 308);
+  }
+
+  // Keep English URLs prefixed with /en.
+  if (pathLocale === "en") {
     return NextResponse.next();
   }
 
-  // rewrite root and other non-locale paths to the default locale (de)
-  const destination = `/de${pathname === "/" ? "" : pathname}`;
+  // Internally resolve unprefixed URLs to the default locale route.
+  const destination = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
   return NextResponse.rewrite(new URL(destination, request.url));
 }
 

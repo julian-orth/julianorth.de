@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProtectedEmail } from "../../../components/ProtectedEmail";
-import LegalHeader from "../../../components/LegalHeader";
+import SiteHeader from "../../../components/SiteHeader";
 
 type LocaleParams = {
   locale: string;
@@ -97,7 +97,15 @@ export default async function ImpressumPage({
 
   return (
     <>
-      <LegalHeader locale={currentLocale} />
+      <SiteHeader
+        locale={currentLocale}
+        brand="julian.orth"
+        labels={{
+          work: currentLocale === "de" ? "Projekte" : "Projects",
+          about: currentLocale === "de" ? "Über mich" : "About",
+          contact: currentLocale === "de" ? "Kontakt" : "Contact",
+        }}
+      />
       <div className="legal-page">
         <div className="legal-container">
           <h1>{t.title}</h1>

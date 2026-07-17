@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
+import { buildLocalizedPath } from "../../i18n/routing";
 
 interface Project {
   titleKey: string;
@@ -55,7 +56,11 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ t }: ProjectsSectionProps) {
   const params = useParams();
-  const locale = params?.locale || "de";
+  const localeParam = params?.locale;
+  const locale =
+    (Array.isArray(localeParam) ? localeParam[0] : localeParam) === "en"
+      ? "en"
+      : "de";
 
   return (
     <section id="projects" className="mb-20 sm:mb-32">
@@ -70,14 +75,14 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <article
               key={project.titleKey}
               className="group bg-gray-100 dark:bg-gray-900 rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-all duration-300"
             >
               {/* Project screenshot */}
               <Link
-                href={`/${locale}${project.detailsLink}`}
+                href={buildLocalizedPath(locale, project.detailsLink || "/")}
                 className="block relative bg-gray-200 dark:bg-gray-800 overflow-hidden"
               >
                 <Image
@@ -96,7 +101,7 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
               <div className="p-6">
                 {/* Title */}
                 <Link
-                  href={`/${locale}${project.detailsLink}`}
+                  href={buildLocalizedPath(locale, project.detailsLink || "/")}
                   className="block mb-3"
                 >
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
@@ -135,7 +140,7 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   {/* Details link */}
                   <Link
-                    href={`/${locale}${project.detailsLink}`}
+                    href={buildLocalizedPath(locale, project.detailsLink || "/")}
                     className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm sm:text-base rounded-lg font-medium transition-colors"
                   >
                     <span>{t.page.viewDetails}</span>
