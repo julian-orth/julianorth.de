@@ -9,6 +9,11 @@
   border-bottom: 1px solid var(--line);
 }
 
+.main section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
 .main section:last-of-type {
   border-bottom: none;
 }
@@ -38,6 +43,50 @@
   max-width: var(--wrap);
   margin: 0 auto;
   border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(53, 104, 255, 0.12), transparent 36%),
+    radial-gradient(
+      circle at 86% 10%,
+      rgba(27, 157, 122, 0.09),
+      transparent 30%
+    );
+  opacity: 0.9;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(19, 24, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 24, 38, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22),
+    transparent 72%
+  );
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 72%);
 }
 
 :global(html.dark) .hero {
@@ -48,7 +97,7 @@
   font-family: var(--font-display), var(--display);
   font-weight: 500;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
-  line-height: 1.05;
+  line-height: 1.01;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   margin: 0 0 28px;
@@ -195,6 +244,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition:
+    border-color 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 .glyph {
@@ -216,6 +269,8 @@
 
 .project:hover .projectMedia {
   border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 20, 32, 0.12);
 }
 
 .ptag {
@@ -277,6 +332,11 @@
 }
 
 .projectLinks a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.projectLinks a:focus-visible {
   color: var(--accent);
   border-color: var(--accent);
 }

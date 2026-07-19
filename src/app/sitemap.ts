@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://julianorth.de";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
   const locales = ["de", "en"];
   const projectSlugs = ["ai-movie-recommender", "frontend-toolkit"];
-  const lastModified = new Date();
+  const lastModified = new Date().toISOString();
 
   const localizedUrl = (locale: "de" | "en", path: string) => {
     const normalizedPath = path === "/" ? "" : path;

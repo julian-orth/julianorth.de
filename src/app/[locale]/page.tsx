@@ -47,15 +47,22 @@ export default function Page() {
     const sectionElements = sections
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
+    const linkBySectionId = new Map<string, HTMLElement>();
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      const anchor = href.split("#")[1];
+      if (anchor) {
+        linkBySectionId.set(anchor, link);
+      }
+    });
 
     if (!navLinks.length || !sectionElements.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const link = document.querySelector<HTMLElement>(
-            `#site-navigation a[href$="#${entry.target.id}"]`,
-          );
+          const link = linkBySectionId.get(entry.target.id);
           if (!link) return;
           if (entry.isIntersecting) {
             navLinks.forEach((item) => item.removeAttribute("data-active"));
@@ -120,16 +127,12 @@ export default function Page() {
         onOpenCvDialog={openCvDialog}
         onOpenContactDialog={openContactDialog}
       />
-      <CvDialog
-        page={pageTranslations}
-        open={dialogOpen}
-        onClose={closeCvDialog}
-      />
-      <ContactDialog
-        page={pageTranslations}
-        open={contactDialogOpen}
-        onClose={closeContactDialog}
-      />
+      {dialogOpen ? (
+        <CvDialog page={pageTranslations} onClose={closeCvDialog} />
+      ) : null}
+      {contactDialogOpen ? (
+        <ContactDialog page={pageTranslations} onClose={closeContactDialog} />
+      ) : null}
     </>
   );
 }

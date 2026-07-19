@@ -8,7 +8,7 @@ const displayFont = Fraunces({
   weight: "variable",
   axes: ["opsz"],
   display: "swap",
-  preload: false,
+  preload: true,
   variable: "--font-display",
   fallback: ["Times New Roman", "Georgia", "serif"],
 });
@@ -17,7 +17,7 @@ const bodyFont = Work_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
-  preload: false,
+  preload: true,
   variable: "--font-body",
 });
 
@@ -25,7 +25,7 @@ const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
-  preload: false,
+  preload: true,
   variable: "--font-mono",
 });
 

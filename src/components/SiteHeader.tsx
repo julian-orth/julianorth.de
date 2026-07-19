@@ -62,6 +62,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
     const nextPath = buildLocalizedPath(nextLocale, pathname || "/");
     router.push(nextPath);
+    setMobileMenuOpen(false);
   };
 
   const cn = (...tokens: Array<string | false | null | undefined>) =>
@@ -69,7 +70,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
   return (
     <header className={styles.site} data-site-header="true">
-      <nav className={styles.navbar}>
+      <nav className={styles.navbar} aria-label={`${brand} navigation`}>
         <Link href={homeHref} className={styles.brand}>
           <span className={styles.dot} />
           {brand}

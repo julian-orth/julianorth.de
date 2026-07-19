@@ -47,6 +47,9 @@ export default function ProjectImages({
                   alt={`${title} screenshot ${index + 1}`}
                   width={800}
                   height={600}
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  priority={index === 0}
                   className="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300"
                 />
               </div>

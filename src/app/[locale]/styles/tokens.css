@@ -6,10 +6,10 @@
   --muted: #5f6572;
   --line: #e2e6ee;
 
-  --accent: #5b6cff;
-  --accent-strong: #3d4fe0;
-  --accent-soft: #e8ebff;
-  --accent-glow: rgba(91, 108, 255, 0.16);
+  --accent: #3568ff;
+  --accent-strong: #2448ba;
+  --accent-soft: #dce6ff;
+  --accent-glow: rgba(53, 104, 255, 0.18);
 
   --success: #2f8f63;
   --danger: #c7424d;
@@ -37,9 +37,19 @@
 
   --page-background:
     radial-gradient(
-      circle at bottom right,
-      rgba(91, 108, 255, 0.12),
-      transparent 38%
+      circle at 12% 16%,
+      rgba(53, 104, 255, 0.09),
+      transparent 26%
     ),
-    var(--paper);
+    radial-gradient(
+      circle at 90% 9%,
+      rgba(27, 157, 122, 0.08),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      rgba(36, 72, 186, 0.08),
+      transparent 32%
+    ),
+    linear-gradient(180deg, #f8f9fc 0%, var(--paper) 60%);
 }

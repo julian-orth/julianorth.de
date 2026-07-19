@@ -1,26 +1,19 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import styles from "../HomePage.module.css";
 import { cn } from "./utils";
 import type { CvFormErrors, HomePageTranslations } from "./types";
 
 type CvDialogProps = {
   page: HomePageTranslations;
-  open: boolean;
   onClose: () => void;
 };
 
-export function CvDialog({ page, open, onClose }: CvDialogProps) {
+export function CvDialog({ page, onClose }: CvDialogProps) {
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
   const [requestErrors, setRequestErrors] = useState<CvFormErrors>({});
   const [requestSent, setRequestSent] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    setRequestErrors({});
-    setRequestSent(false);
-  }, [open]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -47,8 +40,6 @@ export function CvDialog({ page, open, onClose }: CvDialogProps) {
     setRequestErrors({});
     setRequestSent(true);
   };
-
-  if (!open) return null;
 
   return (
     <div

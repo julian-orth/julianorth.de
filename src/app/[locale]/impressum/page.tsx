@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProtectedEmail } from "../../../components/ProtectedEmail";
 import { getTranslations } from "@/i18n";
+import { buildLocalizedPath } from "@/i18n/routing";
 import styles from "../LegalPage.module.css";
 
 type LocaleParams = {
@@ -15,10 +16,21 @@ export async function generateMetadata({
   const { locale } = await params;
   const currentLocale = locale === "en" ? "en" : "de";
   const t = getTranslations(currentLocale).page.imprint;
+  const canonicalPath = buildLocalizedPath(currentLocale, "/impressum");
+  const dePath = buildLocalizedPath("de", "/impressum");
+  const enPath = buildLocalizedPath("en", "/impressum");
 
   return {
     title: t.meta.title,
     description: t.meta.description,
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        de: dePath,
+        en: enPath,
+        "x-default": dePath,
+      },
+    },
   };
 }
 
@@ -64,7 +76,7 @@ export default async function ImpressumPage({
               <a
                 href="https://ec.europa.eu/consumers/odr/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className={styles.legalLink}
               >
                 https://ec.europa.eu/consumers/odr/

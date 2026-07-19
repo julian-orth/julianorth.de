@@ -104,11 +104,19 @@ export function HomeSections({
                 ))}
               </div>
               <div className={styles.projectLinks}>
-                <a href={project.link} target="_blank" rel="noreferrer">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <span>{page.projects.liveView}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <a href={project.github} target="_blank" rel="noreferrer">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <span>{page.projects.codeView}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
@@ -171,7 +179,7 @@ export function HomeSections({
               <a
                 href="https://github.com/julian-orth"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span>{page.contact.github}</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
@@ -179,7 +187,7 @@ export function HomeSections({
               <a
                 href="https://www.linkedin.com/in/julian-orth/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span>{page.contact.linkedin}</span>
                 <ArrowUpRight size={16} aria-hidden="true" />

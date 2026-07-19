@@ -43,10 +43,11 @@ describe("ImageLightbox", () => {
   });
 
   it("restores body scroll on unmount", () => {
+    document.body.style.overflow = "auto";
     const { unmount } = render(<ImageLightbox {...defaultProps} />);
     expect(document.body.style.overflow).toBe("hidden");
     unmount();
-    expect(document.body.style.overflow).toBe("unset");
+    expect(document.body.style.overflow).toBe("auto");
   });
 
   describe("Keyboard Navigation", () => {
@@ -143,7 +144,7 @@ describe("ImageLightbox", () => {
 
       fireEvent.click(closeButton);
 
-      expect(mockOnClose).toHaveBeenCalled();
+      expect(mockOnClose).toHaveBeenCalledTimes(1);
     });
 
     it("closes when clicking backdrop", () => {
@@ -168,6 +169,14 @@ describe("ImageLightbox", () => {
       render(<ImageLightbox {...defaultProps} images={["/single.jpg"]} />);
 
       expect(screen.queryByText(/\/ 1/)).not.toBeInTheDocument();
+    });
+
+    it("renders nothing when image list is empty", () => {
+      const { container } = render(
+        <ImageLightbox {...defaultProps} images={[]} />,
+      );
+
+      expect(container.firstChild).toBeNull();
     });
   });
 

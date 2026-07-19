@@ -11,6 +11,7 @@ import {
 import ProjectImages from "@/components/ProjectImages";
 import { getTranslations } from "@/i18n";
 import { buildLocalizedPath } from "@/i18n/routing";
+import styles from "./ProjectDetailPage.module.css";
 
 interface ProjectData {
   slug: string;
@@ -80,18 +81,61 @@ export async function generateMetadata({
   const { slug, locale } = await params;
   const currentLocale = locale === "en" ? "en" : "de";
   const t = getTranslations(currentLocale);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
   const projectTexts = t.page.projects as Record<string, string>;
   const project = projects.find((entry) => entry.slug === slug);
 
   if (!project) {
     return {
       title: t.page.projectDetail.notFound,
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
+  const title = projectTexts[project.titleKey] || project.titleKey;
+  const description =
+    projectTexts[project.descriptionKey] || project.descriptionKey;
+  const dePath = buildLocalizedPath("de", `/projects/${slug}`);
+  const enPath = buildLocalizedPath("en", `/projects/${slug}`);
+  const canonicalPath = buildLocalizedPath(currentLocale, `/projects/${slug}`);
+  const canonicalUrl = `${siteUrl}${canonicalPath}`;
+  const ogImage = `${siteUrl}${project.images[0]}`;
+
   return {
-    title: `${projectTexts[project.titleKey] || project.titleKey} – ${t.page.projectDetail.projectDetails} | Julian Orth`,
-    description: projectTexts[project.descriptionKey] || project.descriptionKey,
+    title: `${title} - ${t.page.projectDetail.projectDetails} | Julian Orth`,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        de: dePath,
+        en: enPath,
+        "x-default": dePath,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      locale: currentLocale,
+      url: canonicalUrl,
+      images: [
+        {
+          url: ogImage,
+          width: 1600,
+          height: 900,
+          alt: `${title} preview image`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 
@@ -125,93 +169,76 @@ export default async function ProjectDetailPage({
   const technicalDetails = technicalTexts[project.technicalDetailsKey] || [];
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 pt-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16">
+    <main className={styles.page}>
+      <div className={styles.container}>
         <Link
           href={`${buildLocalizedPath(currentLocale, "/")}#projects`}
-          className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors mb-8 group"
+          className={styles.backLink}
         >
-          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft size={18} aria-hidden="true" />
           {detailTexts.backToProjects}
         </Link>
 
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-12 bg-gradient-to-b from-purple-500 to-blue-500 rounded-full" />
-            <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 dark:from-purple-400 dark:via-blue-400 dark:to-pink-400">
-              {title}
-            </h1>
-          </div>
-          <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-3xl">
-            {description}
-          </p>
+        <div className={styles.hero}>
+          <h1 className={styles.heroTitle}>{title}</h1>
+          <p className={styles.heroLead}>{description}</p>
 
-          <div className="flex flex-wrap gap-4 mt-8">
+          <div className={styles.heroActions}>
             <a
               href={project.link}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl font-medium transition-all hover:scale-105 shadow-lg shadow-purple-500/25"
+              rel="noopener noreferrer"
+              className={styles.heroAction}
             >
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight size={16} aria-hidden="true" />
               {detailTexts.liveDemo}
             </a>
             <a
               href={project.github}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
+              rel="noopener noreferrer"
+              className={styles.heroActionGhost}
             >
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight size={16} aria-hidden="true" />
               {detailTexts.viewCode}
             </a>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <Calendar className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-              <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {detailTexts.year}
-              </h3>
+        <div className={styles.metaGrid}>
+          <section className={styles.metaCard} aria-label={detailTexts.year}>
+            <div className={styles.metaCardHead}>
+              <Calendar size={16} aria-hidden="true" />
+              <h2>{detailTexts.year}</h2>
             </div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-white">
-              {project.year}
-            </p>
-          </div>
-          <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <Code2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {detailTexts.role}
-              </h3>
+            <p className={styles.metaCardValue}>{project.year}</p>
+          </section>
+          <section className={styles.metaCard} aria-label={detailTexts.role}>
+            <div className={styles.metaCardHead}>
+              <Code2 size={16} aria-hidden="true" />
+              <h2>{detailTexts.role}</h2>
             </div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-white">
-              {role}
-            </p>
-          </div>
-          <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <Sparkles className="w-5 h-5 text-pink-600 dark:text-pink-400" />
-              <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {detailTexts.technologies}
-              </h3>
+            <p className={styles.metaCardValue}>{role}</p>
+          </section>
+          <section
+            className={styles.metaCard}
+            aria-label={detailTexts.technologies}
+          >
+            <div className={styles.metaCardHead}>
+              <Sparkles size={16} aria-hidden="true" />
+              <h2>{detailTexts.technologies}</h2>
             </div>
-            <div className="flex flex-wrap gap-2 mt-3">
+            <div className={styles.tagList}>
               {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 text-sm bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 rounded-full border border-purple-200 dark:border-purple-500/20"
-                >
+                <span key={tag} className={styles.tag}>
                   {tag}
                 </span>
               ))}
             </div>
-          </div>
+          </section>
         </div>
 
-        <div className="border-t border-gray-200 dark:border-gray-800 mb-12" />
+        <hr className={styles.divider} />
 
         <ProjectImages
           images={project.images}
@@ -219,75 +246,58 @@ export default async function ProjectDetailPage({
           sectionTitle={detailTexts.projectImages}
         />
 
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-            {detailTexts.keyFeatures}
-          </h2>
-          <div className="grid md:grid-cols-2 gap-4">
+        <section className={styles.section}>
+          <h2 className={styles.sectionHeading}>{detailTexts.keyFeatures}</h2>
+          <div className={styles.featureGrid}>
             {features.map((feature, index) => (
-              <div
-                key={index}
-                className="flex items-start gap-3 bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-xl p-4 hover:border-purple-400 dark:hover:border-purple-500/50 transition-colors"
-              >
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-white text-xs font-bold">
-                    {index + 1}
-                  </span>
-                </div>
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {feature}
-                </p>
-              </div>
+              <article key={feature} className={styles.featureItem}>
+                <span className={styles.featureIndex}>{index + 1}</span>
+                <p className={styles.featureText}>{feature}</p>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
+        <section className={styles.section}>
+          <h2 className={styles.sectionHeading}>
             {detailTexts.technicalImplementation}
           </h2>
-          <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-8">
-            <ul className="space-y-4">
-              {technicalDetails.map((detail, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-blue-500 dark:bg-blue-400 mt-2 flex-shrink-0" />
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                    {detail}
-                  </p>
+          <div className={styles.technicalPanel}>
+            <ul className={styles.technicalList}>
+              {technicalDetails.map((detail) => (
+                <li key={detail} className={styles.technicalItem}>
+                  <span className={styles.bullet} aria-hidden="true" />
+                  <p className={styles.technicalText}>{detail}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <div className="bg-gradient-to-r from-purple-100 via-blue-100 to-pink-100 dark:from-purple-900/20 dark:via-blue-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-500/30 rounded-2xl p-8 text-center">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            {detailTexts.bottomHeading}
-          </h3>
-          <p className="text-gray-700 dark:text-gray-400 mb-6">
-            {detailTexts.bottomCopy}
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
+        <section className={styles.callout}>
+          <h2 className={styles.calloutTitle}>{detailTexts.bottomHeading}</h2>
+          <p className={styles.calloutCopy}>{detailTexts.bottomCopy}</p>
+          <div className={styles.calloutActions}>
             <a
               href={project.link}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl font-medium transition-all hover:scale-105"
+              rel="noopener noreferrer"
+              className={styles.heroAction}
             >
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight size={16} aria-hidden="true" />
               {detailTexts.visitLiveSite}
             </a>
             <a
               href={project.github}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
+              rel="noopener noreferrer"
+              className={styles.heroActionGhost}
             >
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight size={16} aria-hidden="true" />
               {detailTexts.viewOnGitHub}
             </a>
           </div>
-        </div>
+        </section>
       </div>
     </main>
   );

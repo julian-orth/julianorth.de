@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "../../i18n";
-import { LOCALES } from "../../i18n/routing";
+import { buildLocalizedPath, LOCALES } from "../../i18n/routing";
 import HydrationFix from "../../components/HydrationFix";
 import ClientFooter from "../../components/ClientFooter";
 import RouteEffects from "../../components/RouteEffects";
@@ -16,15 +16,35 @@ export async function generateMetadata({
   const { locale } = await params;
   const validLocale = locale === "de" || locale === "en" ? locale : "de";
   const t = getTranslations(validLocale);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
+  const canonicalPath = buildLocalizedPath(validLocale, "/");
+  const dePath = buildLocalizedPath("de", "/");
+  const enPath = buildLocalizedPath("en", "/");
 
   return {
+    metadataBase: new URL(siteUrl),
     title: t.meta.title,
     description: t.meta.description,
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        de: dePath,
+        en: enPath,
+        "x-default": dePath,
+      },
+    },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
       type: "website",
       locale: validLocale,
+      url: `${siteUrl}${canonicalPath}`,
+      siteName: "Julian Orth",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
     },
   };
 }

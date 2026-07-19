@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { CheckCircle2, LoaderCircle, SendHorizontal } from "lucide-react";
 import styles from "../HomePage.module.css";
 import { cn } from "./utils";
@@ -8,11 +8,10 @@ const CONTACT_CLICK_INTERVAL_MS = 8000;
 
 type ContactDialogProps = {
   page: HomePageTranslations;
-  open: boolean;
   onClose: () => void;
 };
 
-export function ContactDialog({ page, open, onClose }: ContactDialogProps) {
+export function ContactDialog({ page, onClose }: ContactDialogProps) {
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
@@ -24,12 +23,6 @@ export function ContactDialog({ page, open, onClose }: ContactDialogProps) {
   const [lastContactSubmitAt, setLastContactSubmitAt] = useState<number | null>(
     null,
   );
-
-  useEffect(() => {
-    if (!open) return;
-    setContactErrors({});
-    setContactSent(false);
-  }, [open]);
 
   const restartContactForm = () => {
     setContactName("");
@@ -121,8 +114,6 @@ export function ContactDialog({ page, open, onClose }: ContactDialogProps) {
       setContactSubmitting(false);
     }
   };
-
-  if (!open) return null;
 
   return (
     <div
