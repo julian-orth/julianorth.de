@@ -11,6 +11,8 @@ export default function Page() {
   const localeContext = useContext(LocaleContext);
   if (!localeContext) throw new Error("LocaleContext not found");
   const { t } = localeContext;
+  const { locale } = localeContext;
+  const validLocale = locale === "en" ? "en" : "de";
   const [dialogOpen, setDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
 
@@ -39,47 +41,10 @@ export default function Page() {
     };
   }, [contactDialogOpen, dialogOpen]);
 
-  useEffect(() => {
-    const navLinks = Array.from(
-      document.querySelectorAll<HTMLElement>("#site-navigation a"),
-    );
-    const sections = ["work", "about", "contact"];
-    const sectionElements = sections
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    const linkBySectionId = new Map<string, HTMLElement>();
-
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href") || "";
-      const anchor = href.split("#")[1];
-      if (anchor) {
-        linkBySectionId.set(anchor, link);
-      }
-    });
-
-    if (!navLinks.length || !sectionElements.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const link = linkBySectionId.get(entry.target.id);
-          if (!link) return;
-          if (entry.isIntersecting) {
-            navLinks.forEach((item) => item.removeAttribute("data-active"));
-            link.setAttribute("data-active", "true");
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-
-    sectionElements.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   const projects = useMemo(
     (): HomeProject[] => [
       {
+        slug: "ai-movie-recommender",
         title: t.page.projects.movieRecommender,
         kind: t.page.projects.kindProduct,
         description: t.page.projects.movieRecommenderDesc,
@@ -88,6 +53,7 @@ export default function Page() {
         github: "https://github.com/julian-orth/ai-movie-recommender",
       },
       {
+        slug: "frontend-toolkit",
         title: t.page.projects.frontendToolkit,
         kind: t.page.projects.kindTool,
         description: t.page.projects.frontendToolkitDesc,
@@ -122,6 +88,7 @@ export default function Page() {
   return (
     <>
       <HomeSections
+        locale={validLocale}
         page={pageTranslations}
         projects={projects}
         onOpenCvDialog={openCvDialog}

@@ -102,8 +102,11 @@
       "countLabel": "{current} of {total}"
     },
     "header": {
+      "skipToContent": "Skip to content",
       "themeToggle": "Toggle theme",
+      "themeTooltip": "Switch between light and dark theme",
       "languageSelector": "Choose language",
+      "languageTooltip": "Switch between German and English",
       "languageLabels": {
         "de": "German",
         "en": "English"

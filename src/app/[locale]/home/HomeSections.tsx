@@ -1,10 +1,13 @@
 import { ArrowDownRight, ArrowUpRight, FileHeart } from "lucide-react";
+import Link from "next/link";
 import { ProtectedEmail } from "../../../components/ProtectedEmail";
 import styles from "../HomePage.module.css";
+import { buildLocalizedPath } from "../../../i18n/routing";
 import { cn } from "./utils";
 import type { HomePageTranslations, HomeProject } from "./types";
 
 type HomeSectionsProps = {
+  locale: "de" | "en";
   page: HomePageTranslations;
   projects: HomeProject[];
   onOpenCvDialog: () => void;
@@ -12,6 +15,7 @@ type HomeSectionsProps = {
 };
 
 export function HomeSections({
+  locale,
   page,
   projects,
   onOpenCvDialog,
@@ -104,10 +108,22 @@ export function HomeSections({
                 ))}
               </div>
               <div className={styles.projectLinks}>
+                {project.slug ? (
+                  <Link
+                    href={buildLocalizedPath(
+                      locale,
+                      `/projects/${project.slug}`,
+                    )}
+                  >
+                    <span>{page.viewDetails}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                ) : null}
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${page.projects.liveView}: ${project.title}`}
                 >
                   <span>{page.projects.liveView}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -116,6 +132,7 @@ export function HomeSections({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${page.projects.codeView}: ${project.title}`}
                 >
                   <span>{page.projects.codeView}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />

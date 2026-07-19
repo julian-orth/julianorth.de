@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({
     <main className={styles.page}>
       <div className={styles.container}>
         <Link
-          href={`${buildLocalizedPath(currentLocale, "/")}#projects`}
+          href={`${buildLocalizedPath(currentLocale, "/")}#work`}
           className={styles.backLink}
         >
           <ArrowLeft size={18} aria-hidden="true" />

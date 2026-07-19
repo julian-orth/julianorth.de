@@ -3,6 +3,7 @@ import type { Translations } from "@/i18n";
 export type HomePageTranslations = Translations["page"];
 
 export type HomeProject = {
+  slug?: string;
   title: string;
   kind: string;
   description: string;

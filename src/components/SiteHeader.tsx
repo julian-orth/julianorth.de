@@ -19,19 +19,26 @@ type SiteHeaderProps = {
   };
 };
 
+type HeaderSection = "work" | "about" | "contact";
+
 export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useLocaleContext();
   const { toggleTheme } = useTheme();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuPanelRef = useRef<HTMLElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeNavSection, setActiveNavSection] =
+    useState<HeaderSection | null>(null);
 
   const activeLocale = getPathLocale(pathname || "") ?? locale;
   const homeHref = buildLocalizedPath(activeLocale, "/");
   const workHref = `${homeHref}#work`;
   const aboutHref = `${homeHref}#about`;
   const contactHref = `${homeHref}#contact`;
+  const themeTooltip = t.page.header.themeTooltip;
+  const languageTooltip = t.page.header.languageTooltip;
 
   const closeMobileMenu = () => {
     mobileMenuToggleRef.current?.focus();
@@ -49,11 +56,17 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusId = window.requestAnimationFrame(() => {
+      const focusTarget =
+        mobileMenuPanelRef.current?.querySelector<HTMLElement>("a, button");
+      focusTarget?.focus();
+    });
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(focusId);
     };
   }, [mobileMenuOpen]);
 
@@ -65,13 +78,24 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
     setMobileMenuOpen(false);
   };
 
+  const handleNavClick = (section: HeaderSection) => {
+    setActiveNavSection(section);
+  };
+
   const cn = (...tokens: Array<string | false | null | undefined>) =>
     tokens.filter(Boolean).join(" ");
 
   return (
     <header className={styles.site} data-site-header="true">
+      <a href="#top" className={styles.skipLink}>
+        {t.page.header.skipToContent}
+      </a>
       <nav className={styles.navbar} aria-label={`${brand} navigation`}>
-        <Link href={homeHref} className={styles.brand}>
+        <Link
+          href={homeHref}
+          className={styles.brand}
+          onClick={() => setActiveNavSection(null)}
+        >
           <span className={styles.dot} />
           {brand}
         </Link>
@@ -81,27 +105,55 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
               href={workHref}
               className={cn(
                 styles.navlink,
-                pathname === homeHref && styles.active,
+                activeNavSection === "work" && styles.active,
               )}
+              onClick={() => handleNavClick("work")}
+              aria-current={
+                activeNavSection === "work" ? "location" : undefined
+              }
             >
               <span className={styles.idx}>01</span>
               {labels.work}
             </Link>
           </li>
           <li>
-            <span className={styles.sep}>/</span>
+            <span className={styles.sep} aria-hidden="true">
+              /
+            </span>
           </li>
           <li>
-            <Link href={aboutHref} className={styles.navlink}>
+            <Link
+              href={aboutHref}
+              className={cn(
+                styles.navlink,
+                activeNavSection === "about" && styles.active,
+              )}
+              onClick={() => handleNavClick("about")}
+              aria-current={
+                activeNavSection === "about" ? "location" : undefined
+              }
+            >
               <span className={styles.idx}>02</span>
               {labels.about}
             </Link>
           </li>
           <li>
-            <span className={styles.sep}>/</span>
+            <span className={styles.sep} aria-hidden="true">
+              /
+            </span>
           </li>
           <li>
-            <Link href={contactHref} className={styles.navlink}>
+            <Link
+              href={contactHref}
+              className={cn(
+                styles.navlink,
+                activeNavSection === "contact" && styles.active,
+              )}
+              onClick={() => handleNavClick("contact")}
+              aria-current={
+                activeNavSection === "contact" ? "location" : undefined
+              }
+            >
               <span className={styles.idx}>03</span>
               {labels.contact}
             </Link>
@@ -113,17 +165,17 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             className={styles.themeToggle}
             onClick={toggleTheme}
             aria-label={t.page.header.themeToggle}
-            title={t.page.header.themeToggle}
+            title={themeTooltip}
           >
             <span className={styles.themeIcon}>
               <Moon
                 className={styles.themeIconLight}
-                size={16}
+                size={14}
                 aria-hidden="true"
               />
               <Sun
                 className={styles.themeIconDark}
-                size={16}
+                size={14}
                 aria-hidden="true"
               />
             </span>
@@ -133,12 +185,14 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             data-locale={activeLocale}
             role="group"
             aria-label={t.page.header.languageSelector}
+            title={languageTooltip}
           >
             <button
               type="button"
               aria-pressed={activeLocale === "de"}
               disabled={activeLocale === "de"}
               onClick={() => switchLocale("de")}
+              title={t.page.header.languageLabels.de}
             >
               DE
             </button>
@@ -147,6 +201,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
               aria-pressed={activeLocale === "en"}
               disabled={activeLocale === "en"}
               onClick={() => switchLocale("en")}
+              title={t.page.header.languageLabels.en}
             >
               EN
             </button>
@@ -183,17 +238,23 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
         onClick={closeMobileMenu}
       />
 
-      <div
+      <nav
         id="mobile-site-navigation"
+        ref={mobileMenuPanelRef}
         className={cn(styles.mobileMenuPanel, mobileMenuOpen && styles.open)}
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
+        aria-label={`${brand} mobile navigation`}
       >
         <ul className={styles.mobileNavlinks}>
           <li>
             <Link
               href={workHref}
               className={styles.mobileNavlink}
-              onClick={closeMobileMenu}
+              onClick={() => {
+                handleNavClick("work");
+                closeMobileMenu();
+              }}
             >
               <span className={styles.idx}>01</span>
               {labels.work}
@@ -203,7 +264,10 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             <Link
               href={aboutHref}
               className={styles.mobileNavlink}
-              onClick={closeMobileMenu}
+              onClick={() => {
+                handleNavClick("about");
+                closeMobileMenu();
+              }}
             >
               <span className={styles.idx}>02</span>
               {labels.about}
@@ -213,7 +277,10 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             <Link
               href={contactHref}
               className={styles.mobileNavlink}
-              onClick={closeMobileMenu}
+              onClick={() => {
+                handleNavClick("contact");
+                closeMobileMenu();
+              }}
             >
               <span className={styles.idx}>03</span>
               {labels.contact}
@@ -227,17 +294,17 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             className={styles.themeToggle}
             onClick={toggleTheme}
             aria-label={t.page.header.themeToggle}
-            title={t.page.header.themeToggle}
+            title={themeTooltip}
           >
             <span className={styles.themeIcon}>
               <Moon
                 className={styles.themeIconLight}
-                size={16}
+                size={14}
                 aria-hidden="true"
               />
               <Sun
                 className={styles.themeIconDark}
-                size={16}
+                size={14}
                 aria-hidden="true"
               />
             </span>
@@ -248,12 +315,14 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             data-locale={activeLocale}
             role="group"
             aria-label={t.page.header.languageSelector}
+            title={languageTooltip}
           >
             <button
               type="button"
               aria-pressed={activeLocale === "de"}
               disabled={activeLocale === "de"}
               onClick={() => switchLocale("de")}
+              title={t.page.header.languageLabels.de}
             >
               DE
             </button>
@@ -262,12 +331,13 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
               aria-pressed={activeLocale === "en"}
               disabled={activeLocale === "en"}
               onClick={() => switchLocale("en")}
+              title={t.page.header.languageLabels.en}
             >
               EN
             </button>
           </div>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
