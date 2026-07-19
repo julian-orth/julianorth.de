@@ -18,6 +18,29 @@ vi.mock("../app/[locale]/ThemeContext", () => ({
   useTheme: () => ({ theme: "light", toggleTheme: mockToggleTheme }),
 }));
 
+const mockLocaleText = {
+  page: {
+    header: {
+      themeToggle: "Toggle theme",
+      languageSelector: "Choose language",
+      languageLabels: {
+        de: "German",
+        en: "English",
+      },
+      switchToLanguage: "Switch to {language}",
+      homeLink: "Home",
+      mobileMenu: {
+        open: "Open menu",
+        close: "Close menu",
+      },
+    },
+  },
+};
+
+vi.mock("../app/[locale]/LocaleContext", () => ({
+  useLocaleContext: () => ({ locale: "en", t: mockLocaleText }),
+}));
+
 // Mock LocaleToggle component
 vi.mock("./LocaleToggle", () => ({
   default: () => <div data-testid="locale-toggle">LocaleToggle</div>,
@@ -54,7 +77,7 @@ describe("MobileMenu", () => {
   it("renders menu toggle button", () => {
     const { container } = render(<MobileMenu {...defaultProps} />);
 
-    const menuButton = screen.getByLabelText("Toggle menu");
+    const menuButton = screen.getByLabelText("Open menu");
     expect(menuButton).toBeInTheDocument();
 
     // Check menu is closed - panel should have opacity-0 class
@@ -65,7 +88,7 @@ describe("MobileMenu", () => {
   it("opens menu when toggle button is clicked", () => {
     const { container } = render(<MobileMenu {...defaultProps} />);
 
-    const menuButton = screen.getByLabelText("Toggle menu");
+    const menuButton = screen.getByLabelText("Open menu");
     fireEvent.click(menuButton);
 
     // Check menu is open - panel should have opacity-100 class
@@ -80,7 +103,7 @@ describe("MobileMenu", () => {
   it("toggles theme when theme button is clicked", () => {
     render(<MobileMenu {...defaultProps} />);
 
-    const menuButton = screen.getByLabelText("Toggle menu");
+    const menuButton = screen.getByLabelText("Open menu");
     fireEvent.click(menuButton);
 
     const themeButtons = screen.getAllByLabelText("Toggle theme");
@@ -100,10 +123,10 @@ describe("MobileMenu", () => {
     it("switches locale and sets cookie", () => {
       render(<MobileMenu {...defaultProps} locale="en" />);
 
-      const menuButton = screen.getByLabelText("Toggle menu");
+      const menuButton = screen.getByLabelText("Open menu");
       fireEvent.click(menuButton);
 
-      const germanFlag = screen.getByLabelText("Deutsch");
+      const germanFlag = screen.getByLabelText("German");
       fireEvent.click(germanFlag);
 
       // Check cookie was set
@@ -116,7 +139,7 @@ describe("MobileMenu", () => {
     it("does not switch locale when clicking current locale", () => {
       render(<MobileMenu {...defaultProps} locale="en" />);
 
-      const menuButton = screen.getByLabelText("Toggle menu");
+      const menuButton = screen.getByLabelText("Open menu");
       fireEvent.click(menuButton);
 
       const englishFlag = screen.getByLabelText("English");
@@ -130,10 +153,10 @@ describe("MobileMenu", () => {
         <MobileMenu {...defaultProps} locale="en" />,
       );
 
-      const menuButton = screen.getByLabelText("Toggle menu");
+      const menuButton = screen.getByLabelText("Open menu");
       fireEvent.click(menuButton);
 
-      const germanFlag = screen.getByLabelText("Deutsch");
+      const germanFlag = screen.getByLabelText("German");
       fireEvent.click(germanFlag);
 
       // Check menu is closed
@@ -152,7 +175,7 @@ describe("MobileMenu", () => {
   it("includes LocaleToggle component", () => {
     render(<MobileMenu {...defaultProps} />);
 
-    const menuButton = screen.getByLabelText("Toggle menu");
+    const menuButton = screen.getByLabelText("Open menu");
     fireEvent.click(menuButton);
 
     expect(screen.getByTestId("locale-toggle")).toBeInTheDocument();

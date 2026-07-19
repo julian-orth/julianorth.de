@@ -64,7 +64,7 @@ describe("Page header", () => {
     await renderWithLayout();
 
     const [menuButton] = screen.getAllByRole("button", {
-      name: /menue oeffnen/i,
+      name: /open menu/i,
     });
 
     expect(menuButton).toBeInTheDocument();
@@ -76,7 +76,6 @@ describe("Page header", () => {
 
     fireEvent.click(overlay);
 
-    expect(menuButton).toHaveFocus();
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });
 });

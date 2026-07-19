@@ -5,6 +5,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../app/[locale]/ThemeContext";
+import { useLocaleContext } from "../app/[locale]/LocaleContext";
 import { buildLocalizedPath, getPathLocale } from "../i18n/routing";
 import styles from "./SiteHeader.module.css";
 
@@ -21,6 +22,7 @@ type SiteHeaderProps = {
 export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useLocaleContext();
   const { toggleTheme } = useTheme();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -109,8 +111,8 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             type="button"
             className={styles.themeToggle}
             onClick={toggleTheme}
-            aria-label="Toggle theme"
-            title="Toggle theme"
+            aria-label={t.page.header.themeToggle}
+            title={t.page.header.themeToggle}
           >
             <span className={styles.themeIcon}>
               <Moon
@@ -129,7 +131,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             className={styles.langtoggle}
             data-locale={activeLocale}
             role="group"
-            aria-label="Sprache wählen"
+            aria-label={t.page.header.languageSelector}
           >
             <button
               type="button"
@@ -157,7 +159,11 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-site-navigation"
-          aria-label={mobileMenuOpen ? "Menue schliessen" : "Menue oeffnen"}
+          aria-label={
+            mobileMenuOpen
+              ? t.page.header.mobileMenu.close
+              : t.page.header.mobileMenu.open
+          }
         >
           {mobileMenuOpen ? (
             <X size={18} aria-hidden="true" />
@@ -170,7 +176,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
       <button
         type="button"
         className={cn(styles.mobileMenuOverlay, mobileMenuOpen && styles.open)}
-        aria-label="Close menu"
+        aria-label={t.page.header.mobileMenu.close}
         aria-hidden={!mobileMenuOpen}
         tabIndex={mobileMenuOpen ? 0 : -1}
         onClick={closeMobileMenu}
@@ -219,8 +225,8 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             type="button"
             className={styles.themeToggle}
             onClick={toggleTheme}
-            aria-label="Toggle theme"
-            title="Toggle theme"
+            aria-label={t.page.header.themeToggle}
+            title={t.page.header.themeToggle}
           >
             <span className={styles.themeIcon}>
               <Moon
@@ -240,7 +246,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
             className={styles.langtoggle}
             data-locale={activeLocale}
             role="group"
-            aria-label="Sprache wählen"
+            aria-label={t.page.header.languageSelector}
           >
             <button
               type="button"

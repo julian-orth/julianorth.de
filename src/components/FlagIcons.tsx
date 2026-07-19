@@ -15,7 +15,7 @@ export function GermanFlag({ size = 20 }: { size?: number }) {
     >
       <Image
         src="/flags/de.svg"
-        alt="German flag"
+        alt=""
         fill
         sizes="20px"
         style={{ objectFit: "cover" }}
@@ -39,7 +39,7 @@ export function BritishFlag({ size = 20 }: { size?: number }) {
     >
       <Image
         src="/flags/en.svg"
-        alt="British flag"
+        alt=""
         fill
         sizes="20px"
         style={{ objectFit: "cover" }}

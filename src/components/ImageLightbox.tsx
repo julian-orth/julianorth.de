@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocaleContext } from "../app/[locale]/LocaleContext";
 
 interface ImageLightboxProps {
   images: string[];
@@ -17,6 +18,7 @@ export default function ImageLightbox({
   onClose,
   title,
 }: ImageLightboxProps) {
+  const { t } = useLocaleContext();
   const [activeIndex, setActiveIndex] = useState(currentIndex);
 
   // Close on Escape key
@@ -63,7 +65,7 @@ export default function ImageLightbox({
       <button
         onClick={onClose}
         className="absolute top-4 right-4 p-2 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-        aria-label="Close lightbox"
+        aria-label={t.page.lightbox.close}
       >
         <X className="w-6 h-6 text-gray-900 dark:text-white" />
       </button>
@@ -77,7 +79,7 @@ export default function ImageLightbox({
               goToPrevious();
             }}
             className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-            aria-label="Previous image"
+            aria-label={t.page.lightbox.previous}
           >
             <ChevronLeft className="w-6 h-6 text-gray-900 dark:text-white" />
           </button>
@@ -87,7 +89,7 @@ export default function ImageLightbox({
               goToNext();
             }}
             className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-            aria-label="Next image"
+            aria-label={t.page.lightbox.next}
           >
             <ChevronRight className="w-6 h-6 text-gray-900 dark:text-white" />
           </button>

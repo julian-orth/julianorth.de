@@ -7,6 +7,7 @@ import LocaleToggle from "./LocaleToggle";
 import { useRouter, usePathname } from "next/navigation";
 import { GermanFlag, BritishFlag } from "./FlagIcons";
 import { useTheme } from "../app/[locale]/ThemeContext";
+import { useLocaleContext } from "../app/[locale]/LocaleContext";
 import { buildLocalizedPath } from "../i18n/routing";
 
 interface MobileMenuProps {
@@ -28,6 +29,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { t: localeText } = useLocaleContext();
   const activeLocale = locale === "en" ? "en" : "de";
   const homeHref = buildLocalizedPath(activeLocale, "/");
   const aboutHref = `${homeHref}#about`;
@@ -45,7 +47,9 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
     if (newLocale === locale) return;
 
     document.cookie = `locale=${newLocale}; path=/; max-age=31536000`;
-    router.push(buildLocalizedPath(newLocale === "en" ? "en" : "de", pathname || "/"));
+    router.push(
+      buildLocalizedPath(newLocale === "en" ? "en" : "de", pathname || "/"),
+    );
     closeMenu();
   };
 
@@ -62,7 +66,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         <Link
           href={homeHref}
           className="font-bold text-lg text-gray-900 dark:text-gray-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
-          aria-label="Home"
+          aria-label={localeText.page.header.homeLink}
         >
           JO
         </Link>
@@ -70,7 +74,11 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
           onClick={toggleMenu}
           ref={menuToggleRef}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-900 transition-colors hover:bg-gray-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-gray-100 dark:hover:bg-zinc-800"
-          aria-label="Toggle menu"
+          aria-label={
+            isOpen
+              ? localeText.page.header.mobileMenu.close
+              : localeText.page.header.mobileMenu.open
+          }
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -128,7 +136,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={localeText.page.header.themeToggle}
                 data-theme={theme}
                 className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/70 bg-white/80 text-gray-700 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:text-gray-100 dark:hover:bg-zinc-800/60"
               >
@@ -161,7 +169,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
                       ? "border-purple-500/60 bg-purple-500/10"
                       : "border-gray-200 dark:border-zinc-700/60 hover:bg-gray-100 dark:hover:bg-zinc-800/50"
                   }`}
-                  aria-label="Deutsch"
+                  aria-label={localeText.page.header.languageLabels.de}
                 >
                   <GermanFlag />
                 </button>
@@ -172,7 +180,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
                       ? "border-purple-500/60 bg-purple-500/10"
                       : "border-gray-200 dark:border-zinc-700/60 hover:bg-gray-100 dark:hover:bg-zinc-800/50"
                   }`}
-                  aria-label="English"
+                  aria-label={localeText.page.header.languageLabels.en}
                 >
                   <BritishFlag />
                 </button>
@@ -187,7 +195,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         <Link
           href={homeHref}
           className="hover:text-purple-600 dark:hover:text-purple-400 focus:outline-none focus:text-purple-600 dark:focus:text-purple-400 active:scale-95 transition-all font-bold text-lg"
-          aria-label="Home"
+          aria-label={localeText.page.header.homeLink}
         >
           JO
         </Link>
@@ -219,7 +227,7 @@ export default function MobileMenu({ locale, t }: MobileMenuProps) {
         <div className="w-px h-6 bg-gray-200 dark:bg-zinc-700/60"></div>
         <button
           onClick={toggleTheme}
-          aria-label="Toggle theme"
+          aria-label={localeText.page.header.themeToggle}
           data-theme={theme}
           className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/70 bg-white/80 text-gray-700 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:text-gray-100 dark:hover:bg-zinc-800/60"
         >

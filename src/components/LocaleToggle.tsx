@@ -8,11 +8,6 @@ import { buildLocalizedPath } from "../i18n/routing";
 const LOCALES = ["de", "en"] as const;
 type Locale = (typeof LOCALES)[number];
 
-const localeLabels: Record<Locale, string> = {
-  de: "Deutsch",
-  en: "English",
-};
-
 const LocaleFlag = ({
   locale,
   size = 22,
@@ -29,7 +24,7 @@ const LocaleFlag = ({
 };
 
 export default function LocaleToggle() {
-  const { locale } = useLocaleContext();
+  const { locale, t } = useLocaleContext();
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +68,7 @@ export default function LocaleToggle() {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        aria-label="Toggle language"
+        aria-label={t.page.header.languageSelector}
         onClick={() => setIsOpen(!isOpen)}
         className="group flex h-11 w-11 items-center justify-center rounded-full border border-gray-200/80 bg-white/80 p-2 shadow-sm backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-gray-100 dark:border-zinc-700/60 dark:bg-[#232336]/80 dark:hover:bg-zinc-800/60"
         style={{ transformOrigin: "center" }}
@@ -81,7 +76,7 @@ export default function LocaleToggle() {
         <LocaleFlag locale={locale as Locale} size={22} />
         {/* Hover label for current locale */}
         <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
-          {localeLabels[locale as Locale]}
+          {t.page.header.languageLabels[locale as Locale]}
         </span>
       </button>
 
@@ -105,7 +100,10 @@ export default function LocaleToggle() {
           >
             <button
               onClick={() => switchLocale(loc)}
-              aria-label={`Switch to ${localeLabels[loc]}`}
+              aria-label={t.page.header.switchToLanguage.replace(
+                "{language}",
+                t.page.header.languageLabels[loc],
+              )}
               className="group flex h-11 w-11 items-center justify-center rounded-full border border-gray-200/60 bg-white/85 p-2 shadow-lg backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-110 hover:bg-gray-100 active:scale-95 dark:border-zinc-700/50 dark:bg-[#232336]/85 dark:hover:bg-zinc-800/60"
               style={{
                 transformOrigin: "center",
@@ -115,7 +113,7 @@ export default function LocaleToggle() {
               <LocaleFlag locale={loc} size={22} />
               {/* Hover label */}
               <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-white/80 dark:bg-[#232336]/80 backdrop-blur-xl border border-gray-200/40 dark:border-zinc-700/40 rounded-md text-xs font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                {localeLabels[loc]}
+                {t.page.header.languageLabels[loc]}
               </span>
             </button>
           </div>

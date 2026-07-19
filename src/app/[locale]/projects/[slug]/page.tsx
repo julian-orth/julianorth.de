@@ -1,5 +1,6 @@
-import { notFound } from "next/navigation";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -7,8 +8,8 @@ import {
   Code2,
   Sparkles,
 } from "lucide-react";
-import type { Metadata } from "next";
 import ProjectImages from "@/components/ProjectImages";
+import { getTranslations } from "@/i18n";
 import { buildLocalizedPath } from "@/i18n/routing";
 
 interface ProjectData {
@@ -24,19 +25,6 @@ interface ProjectData {
   year: string;
   roleKey: string;
 }
-
-type ProjectDetailTranslations = {
-  backToProjects: string;
-  liveDemo: string;
-  viewCode: string;
-  projectDetails: string;
-  year: string;
-  role: string;
-  technologies: string;
-  keyFeatures: string;
-  technicalImplementation: string;
-  projectImages: string;
-};
 
 const projects: ProjectData[] = [
   {
@@ -90,50 +78,20 @@ export async function generateMetadata({
   params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
   const { slug, locale } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const currentLocale = locale === "en" ? "en" : "de";
+  const t = getTranslations(currentLocale);
+  const projectTexts = t.page.projects as Record<string, string>;
+  const project = projects.find((entry) => entry.slug === slug);
 
   if (!project) {
     return {
-      title: "Project Not Found",
+      title: t.page.projectDetail.notFound,
     };
   }
 
-  const projectTitles: Record<string, Record<string, string>> = {
-    movieRecommender: {
-      de: "AI Movie Recommender",
-      en: "AI Movie Recommender",
-    },
-    frontendToolkit: {
-      de: "Frontend Toolkit",
-      en: "Frontend Toolkit",
-    },
-  };
-
-  const projectDescriptions: Record<string, Record<string, string>> = {
-    movieRecommenderDesc: {
-      de: "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
-      en: "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-    },
-    frontendToolkitDesc: {
-      de: "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig.",
-      en: "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
-    },
-  };
-
-  const metaTitles: Record<string, string> = {
-    de: "Projektdetails",
-    en: "Project Details",
-  };
-
-  const title = projectTitles[project.titleKey]?.[locale] || project.titleKey;
-  const description =
-    projectDescriptions[project.descriptionKey]?.[locale] ||
-    project.descriptionKey;
-  const suffix = metaTitles[locale] || metaTitles.en;
-
   return {
-    title: `${title} – ${suffix} | Julian Orth`,
-    description: description,
+    title: `${projectTexts[project.titleKey] || project.titleKey} – ${t.page.projectDetail.projectDetails} | Julian Orth`,
+    description: projectTexts[project.descriptionKey] || project.descriptionKey,
   };
 }
 
@@ -144,215 +102,39 @@ export default async function ProjectDetailPage({
 }) {
   const { slug, locale } = await params;
   const currentLocale = locale === "en" ? "en" : "de";
-  const project = projects.find((p) => p.slug === slug);
+  const t = getTranslations(currentLocale);
+  const projectTexts = t.page.projects as Record<string, string>;
+  const detailTexts = t.page.projectDetail;
+  const roleTexts = detailTexts.roles as Record<string, string>;
+  const featureTexts = detailTexts.features as Record<string, string[]>;
+  const technicalTexts = detailTexts.technicalDetails as Record<
+    string,
+    string[]
+  >;
+  const project = projects.find((entry) => entry.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const translations: Record<"de" | "en", ProjectDetailTranslations> = {
-    de: {
-      backToProjects: "Zurück zu Projekten",
-      liveDemo: "Live Demo",
-      viewCode: "Code ansehen",
-      projectDetails: "Projektdetails",
-      year: "Jahr",
-      role: "Rolle",
-      technologies: "Technologien",
-      keyFeatures: "Hauptmerkmale",
-      technicalImplementation: "Technische Umsetzung",
-      projectImages: "Screenshots",
-    },
-    en: {
-      backToProjects: "Back to Projects",
-      liveDemo: "Live Demo",
-      viewCode: "View Code",
-      projectDetails: "Project Details",
-      year: "Year",
-      role: "Role",
-      technologies: "Technologies",
-      keyFeatures: "Key Features",
-      technicalImplementation: "Technical Implementation",
-      projectImages: "Screenshots",
-    },
-  };
-
-  const t = translations[currentLocale] || translations.en;
-
-  const projectTitles: Record<string, Record<string, string>> = {
-    movieRecommender: {
-      de: "AI Movie Recommender",
-      en: "AI Movie Recommender",
-    },
-    frontendToolkit: {
-      de: "Frontend Toolkit",
-      en: "Frontend Toolkit",
-    },
-  };
-
-  const projectDescriptions: Record<string, Record<string, string>> = {
-    movieRecommenderDesc: {
-      de: "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
-      en: "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-    },
-    frontendToolkitDesc: {
-      de: "Datenschutzfreundliche Sammlung von über 21 Entwickler-Tools inkl. JSON-Formatter, UUID-Generator, Base64-Encoder – alles clientseitig.",
-      en: "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
-    },
-  };
-
-  const projectRoles: Record<string, Record<string, string>> = {
-    fullStackDev: {
-      de: "Full-Stack Entwicklung",
-      en: "Full-Stack Development",
-    },
-    fullStackDevDesign: {
-      de: "Full-Stack Entwicklung & Design",
-      en: "Full-Stack Development & Design",
-    },
-  };
-
-  const projectFeatures: Record<string, Record<string, string[]>> = {
-    movieRecommenderFeatures: {
-      de: [
-        "KI-gestützte Filmempfehlungen mit OpenAI API",
-        "Stimmungsbasierte Suche mit 8 verschiedenen emotionalen Zuständen",
-        "Firebase-Authentifizierung für Benutzerverwaltung",
-        "Favoritenverwaltung mit Firestore-Datenbank",
-        "Mehrsprachige Unterstützung (Englisch & Deutsch)",
-        "Dark/Light Theme mit persistenter Speicherung",
-        "Responsives Design für alle Geräte",
-        "TMDB API-Integration für Filmdaten",
-      ],
-      en: [
-        "AI-powered movie recommendations using OpenAI API",
-        "Mood-based search with 8 different emotional states",
-        "Firebase Authentication for user management",
-        "Favorites management with Firestore database",
-        "Multi-language support (English & German)",
-        "Dark/Light theme with persistent storage",
-        "Responsive design for all devices",
-        "TMDB API integration for movie data",
-      ],
-    },
-    frontendToolkitFeatures: {
-      de: [
-        "JSON Formatter - JSON validieren, verschönern und formatieren mit Syntax-Hervorhebung",
-        "UUID Generator - Eindeutige Kennungen mit Unterstützung für v1, v4 und v7 erstellen",
-        "Base64 Encoder/Decoder - Base64-Strings mit MIME-Unterstützung kodieren und dekodieren",
-        "Timestamp Converter - Zwischen Unix-Timestamps und lesbaren Daten konvertieren",
-        "QR Code Generator - Anpassbare QR-Codes für Text oder URLs erstellen",
-        "Text Diff Checker - Texte mit zeilenweiser Differenzvisualisierung vergleichen",
-        "Hash Generator - MD5-, SHA-1-, SHA-256- und SHA-512-Hashes generieren",
-        "URL Encoder/Decoder - URL-Parameter sicher kodieren und dekodieren",
-        "Color Converter - Zwischen HEX-, RGB-, HSL-Farbformaten konvertieren",
-        "Lorem Ipsum Generator - Platzhaltertext für Designs generieren",
-        "Markdown Preview - Live-Vorschau von Markdown mit Syntax-Hervorhebung",
-        "CSS Minifier - CSS-Code komprimieren, um Dateigröße zu reduzieren",
-        "JavaScript Minifier - JavaScript-Code für Produktion minimieren",
-        "Password Generator - Sichere Passwörter mit benutzerdefinierten Optionen erstellen",
-        "Image Compressor - Bildgrößen reduzieren bei gleichbleibender Qualität",
-        "CSS Unit Converter - Zwischen px, rem, em und anderen CSS-Einheiten konvertieren",
-        "Regex Tester - Reguläre Ausdrücke mit Live-Matching testen und debuggen",
-        "JWT Decoder - JSON Web Tokens dekodieren und inspizieren",
-        "HTML Entity Encoder - Sonderzeichen in HTML-Entitäten umwandeln",
-        "Case Converter - Text zwischen verschiedenen Schreibweisen transformieren",
-      ],
-      en: [
-        "JSON Formatter - Validate, beautify, and format JSON with syntax highlighting",
-        "UUID Generator - Create unique identifiers with support for v1, v4, and v7",
-        "Base64 Encoder/Decoder - Encode and decode Base64 strings with MIME support",
-        "Timestamp Converter - Convert between Unix timestamps and human-readable dates",
-        "QR Code Generator - Create customizable QR codes for any text or URL",
-        "Text Diff Checker - Compare text with line-by-line difference visualization",
-        "Hash Generator - Generate MD5, SHA-1, SHA-256, and SHA-512 hashes",
-        "URL Encoder/Decoder - Encode and decode URL parameters safely",
-        "Color Converter - Convert between HEX, RGB, HSL color formats",
-        "Lorem Ipsum Generator - Generate placeholder text for designs",
-        "Markdown Preview - Live preview Markdown with syntax highlighting",
-        "CSS Minifier - Compress CSS code to reduce file size",
-        "JavaScript Minifier - Minify JavaScript code for production",
-        "Password Generator - Create secure passwords with custom options",
-        "Image Compressor - Reduce image file sizes while maintaining quality",
-        "CSS Unit Converter - Convert between px, rem, em, and other CSS units",
-        "Regex Tester - Test and debug regular expressions with live matching",
-        "JWT Decoder - Decode and inspect JSON Web Tokens",
-        "HTML Entity Encoder - Convert special characters to HTML entities",
-        "Case Converter - Transform text between different case styles",
-      ],
-    },
-  };
-
-  const projectTechnicalDetails: Record<string, Record<string, string[]>> = {
-    movieRecommenderTech: {
-      de: [
-        "Entwickelt mit React 19 und TypeScript für Typsicherheit",
-        "Vite für schnelle Entwicklung und optimierte Builds",
-        "Custom CSS mit wiederverwendbaren UI-Komponenten",
-        "Express Server für OpenAI API-Integration",
-        "Firebase-Services für Authentifizierung und Datenspeicherung",
-        "Framer Motion für flüssige Animationen",
-        "Umfassende Tests mit Vitest",
-        "Vercel-Deployment mit Serverless-Funktionen",
-      ],
-      en: [
-        "Built with React 19 and TypeScript for type safety",
-        "Vite for fast development and optimized builds",
-        "Custom CSS with reusable UI components",
-        "Express server for OpenAI API integration",
-        "Firebase services for auth and data storage",
-        "Framer Motion for smooth animations",
-        "Comprehensive testing with Vitest",
-        "Vercel deployment with serverless functions",
-      ],
-    },
-    frontendToolkitTech: {
-      de: [
-        "Next.js 15 App Router für optimale Performance",
-        "React 19 mit TypeScript für typsichere Entwicklung",
-        "Custom CSS mit benutzerdefinierten CSS-Variablen",
-        "SEO-optimiert mit strukturierten Daten und Metadaten",
-        "Dark Mode mit localStorage-Persistenz",
-        "Vollständig responsiv und mobilfreundlich",
-        "Kein Backend - alle Tools laufen im Browser",
-        "WCAG AA-konform für Barrierefreiheit",
-      ],
-      en: [
-        "Next.js 15 App Router for optimal performance",
-        "React 19 with TypeScript for type-safe development",
-        "Custom CSS with design tokens and CSS variables",
-        "SEO optimized with structured data and metadata",
-        "Dark mode with localStorage persistence",
-        "Fully responsive and mobile-friendly",
-        "Zero backend - all tools run in browser",
-        "WCAG AA compliant for accessibility",
-      ],
-    },
-  };
-
-  const title =
-    projectTitles[project.titleKey]?.[currentLocale] || project.titleKey;
+  const title = projectTexts[project.titleKey] || project.titleKey;
   const description =
-    projectDescriptions[project.descriptionKey]?.[currentLocale] ||
-    project.descriptionKey;
-  const role = projectRoles[project.roleKey]?.[currentLocale] || project.roleKey;
-  const features = projectFeatures[project.featuresKey]?.[currentLocale] || [];
-  const technicalDetails =
-    projectTechnicalDetails[project.technicalDetailsKey]?.[currentLocale] || [];
+    projectTexts[project.descriptionKey] || project.descriptionKey;
+  const role = roleTexts[project.roleKey] || project.roleKey;
+  const features = featureTexts[project.featuresKey] || [];
+  const technicalDetails = technicalTexts[project.technicalDetailsKey] || [];
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 pt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16">
-        {/* Back Button */}
         <Link
           href={`${buildLocalizedPath(currentLocale, "/")}#projects`}
           className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors mb-8 group"
         >
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          {t.backToProjects}
+          {detailTexts.backToProjects}
         </Link>
 
-        {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-12 bg-gradient-to-b from-purple-500 to-blue-500 rounded-full" />
@@ -364,7 +146,6 @@ export default async function ProjectDetailPage({
             {description}
           </p>
 
-          {/* Action Buttons */}
           <div className="flex flex-wrap gap-4 mt-8">
             <a
               href={project.link}
@@ -373,7 +154,7 @@ export default async function ProjectDetailPage({
               className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl font-medium transition-all hover:scale-105 shadow-lg shadow-purple-500/25"
             >
               <ArrowUpRight className="w-5 h-5" />
-              {t.liveDemo}
+              {detailTexts.liveDemo}
             </a>
             <a
               href={project.github}
@@ -382,18 +163,17 @@ export default async function ProjectDetailPage({
               className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
             >
               <ArrowUpRight className="w-5 h-5" />
-              {t.viewCode}
+              {detailTexts.viewCode}
             </a>
           </div>
         </div>
 
-        {/* Project Info Cards */}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
           <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-2">
               <Calendar className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {t.year}
+                {detailTexts.year}
               </h3>
             </div>
             <p className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -404,7 +184,7 @@ export default async function ProjectDetailPage({
             <div className="flex items-center gap-3 mb-2">
               <Code2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {t.role}
+                {detailTexts.role}
               </h3>
             </div>
             <p className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -415,7 +195,7 @@ export default async function ProjectDetailPage({
             <div className="flex items-center gap-3 mb-2">
               <Sparkles className="w-5 h-5 text-pink-600 dark:text-pink-400" />
               <h3 className="font-semibold text-gray-700 dark:text-gray-300">
-                {t.technologies}
+                {detailTexts.technologies}
               </h3>
             </div>
             <div className="flex flex-wrap gap-2 mt-3">
@@ -431,20 +211,17 @@ export default async function ProjectDetailPage({
           </div>
         </div>
 
-        {/* Divider */}
         <div className="border-t border-gray-200 dark:border-gray-800 mb-12" />
 
-        {/* Project Images Section */}
         <ProjectImages
           images={project.images}
           title={title}
-          sectionTitle={t.projectImages}
+          sectionTitle={detailTexts.projectImages}
         />
 
-        {/* Features */}
         <section className="mb-12">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-            {t.keyFeatures}
+            {detailTexts.keyFeatures}
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {features.map((feature, index) => (
@@ -465,10 +242,9 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
-        {/* Technical Implementation */}
         <section className="mb-12">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-            {t.technicalImplementation}
+            {detailTexts.technicalImplementation}
           </h2>
           <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-200 dark:border-gray-800 rounded-2xl p-8">
             <ul className="space-y-4">
@@ -484,13 +260,12 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
-        {/* Bottom CTA */}
         <div className="bg-gradient-to-r from-purple-100 via-blue-100 to-pink-100 dark:from-purple-900/20 dark:via-blue-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-500/30 rounded-2xl p-8 text-center">
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            Interested in this project?
+            {detailTexts.bottomHeading}
           </h3>
           <p className="text-gray-700 dark:text-gray-400 mb-6">
-            Check out the live demo or explore the source code
+            {detailTexts.bottomCopy}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -500,7 +275,7 @@ export default async function ProjectDetailPage({
               className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl font-medium transition-all hover:scale-105"
             >
               <ArrowUpRight className="w-5 h-5" />
-              Visit Live Site
+              {detailTexts.visitLiveSite}
             </a>
             <a
               href={project.github}
@@ -509,7 +284,7 @@ export default async function ProjectDetailPage({
               className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-medium transition-all hover:scale-105"
             >
               <ArrowUpRight className="w-5 h-5" />
-              View on GitHub
+              {detailTexts.viewOnGitHub}
             </a>
           </div>
         </div>

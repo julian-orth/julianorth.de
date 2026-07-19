@@ -3,6 +3,21 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import ImageLightbox from "./ImageLightbox";
 
+const mockLocaleText = {
+  page: {
+    lightbox: {
+      openImage: "Open screenshot",
+      close: "Close lightbox",
+      previous: "Previous image",
+      next: "Next image",
+    },
+  },
+};
+
+vi.mock("../app/[locale]/LocaleContext", () => ({
+  useLocaleContext: () => ({ locale: "en", t: mockLocaleText }),
+}));
+
 describe("ImageLightbox", () => {
   const mockImages = ["/image1.jpg", "/image2.jpg", "/image3.jpg"];
   const mockOnClose = vi.fn();

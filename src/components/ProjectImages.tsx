@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ZoomIn } from "lucide-react";
 import ImageLightbox from "./ImageLightbox";
+import { useLocaleContext } from "../app/[locale]/LocaleContext";
 
 interface ProjectImagesProps {
   images: string[];
@@ -16,6 +17,7 @@ export default function ProjectImages({
   title,
   sectionTitle,
 }: ProjectImagesProps) {
+  const { t } = useLocaleContext();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -34,7 +36,9 @@ export default function ProjectImages({
           {images.map((image, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => openLightbox(index)}
+              aria-label={`${t.page.lightbox.openImage} ${index + 1}`}
               className="relative bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 group hover:border-purple-400 dark:hover:border-purple-500/50 transition-all cursor-zoom-in"
             >
               <div className="relative w-full">

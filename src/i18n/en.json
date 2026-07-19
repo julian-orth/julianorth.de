@@ -101,6 +101,111 @@
       "codeView": "Code",
       "countLabel": "{current} of {total}"
     },
+    "header": {
+      "themeToggle": "Toggle theme",
+      "languageSelector": "Choose language",
+      "languageLabels": {
+        "de": "German",
+        "en": "English"
+      },
+      "switchToLanguage": "Switch to {language}",
+      "homeLink": "Home",
+      "mobileMenu": {
+        "open": "Open menu",
+        "close": "Close menu"
+      }
+    },
+    "lightbox": {
+      "openImage": "Open screenshot",
+      "close": "Close lightbox",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
+    "projectDetail": {
+      "notFound": "Project not found",
+      "backToProjects": "Back to Projects",
+      "liveDemo": "Live Demo",
+      "viewCode": "View Code",
+      "projectDetails": "Project Details",
+      "year": "Year",
+      "role": "Role",
+      "technologies": "Technologies",
+      "keyFeatures": "Key Features",
+      "technicalImplementation": "Technical Implementation",
+      "projectImages": "Screenshots",
+      "bottomHeading": "Interested in this project?",
+      "bottomCopy": "Check out the live demo or explore the source code",
+      "visitLiveSite": "Visit Live Site",
+      "viewOnGitHub": "View on GitHub",
+      "titles": {
+        "movieRecommender": "AI Movie Recommender",
+        "frontendToolkit": "Frontend Toolkit"
+      },
+      "descriptions": {
+        "movieRecommender": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
+        "frontendToolkit": "Privacy-first collection of 21+ developer utilities including a JSON formatter, UUID generator, and Base64 encoder - all client-side."
+      },
+      "roles": {
+        "fullStackDev": "Full-Stack Development",
+        "fullStackDevDesign": "Full-Stack Development & Design"
+      },
+      "features": {
+        "movieRecommender": [
+          "AI-powered movie recommendations using OpenAI API",
+          "Mood-based search with 8 different emotional states",
+          "Firebase Authentication for user management",
+          "Favorites management with Firestore database",
+          "Multi-language support (English & German)",
+          "Dark/Light theme with persistent storage",
+          "Responsive design for all devices",
+          "TMDB API integration for movie data"
+        ],
+        "frontendToolkit": [
+          "JSON Formatter - Validate, beautify, and format JSON with syntax highlighting",
+          "UUID Generator - Create unique identifiers with support for v1, v4, and v7",
+          "Base64 Encoder/Decoder - Encode and decode Base64 strings with MIME support",
+          "Timestamp Converter - Convert between Unix timestamps and human-readable dates",
+          "QR Code Generator - Create customizable QR codes for any text or URL",
+          "Text Diff Checker - Compare text with line-by-line difference visualization",
+          "Hash Generator - Generate MD5, SHA-1, SHA-256, and SHA-512 hashes",
+          "URL Encoder/Decoder - Encode and decode URL parameters safely",
+          "Color Converter - Convert between HEX, RGB, HSL color formats",
+          "Lorem Ipsum Generator - Generate placeholder text for designs",
+          "Markdown Preview - Live preview Markdown with syntax highlighting",
+          "CSS Minifier - Compress CSS code to reduce file size",
+          "JavaScript Minifier - Minify JavaScript code for production",
+          "Password Generator - Create secure passwords with custom options",
+          "Image Compressor - Reduce image file sizes while maintaining quality",
+          "CSS Unit Converter - Convert between px, rem, em, and other CSS units",
+          "Regex Tester - Test and debug regular expressions with live matching",
+          "JWT Decoder - Decode and inspect JSON Web Tokens",
+          "HTML Entity Encoder - Convert special characters to HTML entities",
+          "Case Converter - Transform text between different case styles"
+        ]
+      },
+      "technicalDetails": {
+        "movieRecommender": [
+          "Built with React 19 and TypeScript for type safety",
+          "Vite for fast development and optimized builds",
+          "Custom CSS with reusable UI components",
+          "Express server for OpenAI API integration",
+          "Firebase services for auth and data storage",
+          "Framer Motion for smooth animations",
+          "Comprehensive testing with Vitest",
+          "Vercel deployment with serverless functions"
+        ],
+        "frontendToolkit": [
+          "Next.js 15 App Router for optimal performance",
+          "React 19 with TypeScript for type-safe development",
+          "Custom CSS with design tokens and CSS variables",
+          "SEO optimized with structured data and metadata",
+          "Dark mode with localStorage persistence",
+          "Fully responsive and mobile-friendly",
+          "Zero backend - all tools run in browser",
+          "WCAG AA compliant for accessibility"
+        ]
+      }
+    },
     "contact": {
       "heading": "Let’s talk.",
       "github": "GitHub",
@@ -161,6 +266,83 @@
         "emailRequired": "Please enter your email address.",
         "invalidEmail": "Please enter a valid email address."
       }
+    },
+    "privacy": {
+      "meta": {
+        "title": "Privacy Policy | Julian Orth",
+        "description": "Privacy policy and information on data processing"
+      },
+      "title": "Privacy Policy",
+      "section1": "1. Data protection at a glance",
+      "section1a": "General information",
+      "section1aBody": "The following notes provide a simple overview of what happens to your personal data when you visit this website. Personal data is any data that can identify you personally. Detailed information can be found in this privacy policy.",
+      "section1b": "Data collection on this website",
+      "q1": "Who is responsible for data collection on this website?",
+      "a1": "Data processing on this website is carried out by the website operator. You can find the operator's contact details in the section 'Information about the responsible party'.",
+      "q2": "How do we collect your data?",
+      "a2": "Your data is collected when you provide it to us, for example by entering data in a contact form. Other data is collected automatically, or after your consent, by our IT systems when you visit the website. This mainly includes technical data such as browser, operating system, or time of page access.",
+      "q3": "What do we use your data for?",
+      "a3": "Some data is collected to ensure the error-free provision of the website. Other data may be used to analyze user behavior.",
+      "q4": "What rights do you have regarding your data?",
+      "a4": "You have the right at any time to receive information free of charge about the origin, recipient, and purpose of your stored personal data. You also have a right to request correction or deletion of this data, to revoke consent, and under certain conditions to request restriction of processing. You also have the right to lodge a complaint with the competent supervisory authority.",
+      "section2": "2. Hosting",
+      "section2b": "External hosting",
+      "section2p1": "This website is hosted externally. Personal data collected on this website may be stored on the servers of the hosting provider. This may include IP addresses, contact requests, and meta and communication data.",
+      "section2p2": "External hosting is carried out for the purpose of fulfilling contracts with potential and existing customers (Art. 6 para. 1 lit. b GDPR) and in the interest of secure, fast, and efficient provision of our online offering (Art. 6 para. 1 lit. f GDPR). If consent was requested, processing takes place on the basis of Art. 6 para. 1 lit. a GDPR and section 25 para. 1 TTDSG.",
+      "section2p3": "The host will process your data only to the extent required to fulfill its service obligations and will follow our instructions.",
+      "section3": "3. General notes and mandatory information",
+      "section3a": "Data protection",
+      "section3aP1": "The operators of this website take the protection of your personal data very seriously. We treat your personal data confidentially and in accordance with legal data protection regulations and this privacy policy.",
+      "section3aP2": "When you use this website, various personal data is collected. Please note that data transmission on the Internet can have security gaps. Complete protection from third-party access is not possible.",
+      "section3b": "Information about the responsible party",
+      "section3bP1": "The responsible party for data processing on this website is:",
+      "section3bP2": "The responsible party is the natural or legal person who alone or jointly with others decides on the purposes and means of processing personal data.",
+      "section3c": "Storage duration",
+      "section3cBody": "Unless a more specific storage period has been stated in this privacy policy, your personal data remains with us until the purpose for data processing no longer applies. If you assert a justified request for deletion or revoke your consent, your data will be deleted unless other legally permissible reasons for storage exist.",
+      "section3d": "Revocation of your consent to data processing",
+      "section3dBody": "Many data processing operations are only possible with your express consent. You can revoke consent already given at any time with effect for the future.",
+      "section3e": "SSL or TLS encryption",
+      "section3eBody": "For security reasons and to protect confidential content, this site uses SSL or TLS encryption. You can recognize an encrypted connection by 'https://' and the lock icon in your browser bar.",
+      "section4": "4. Data collection on this website",
+      "section4a": "Server log files",
+      "section4aP1": "The provider of the pages automatically collects and stores information in server log files that your browser automatically transmits.",
+      "logItems": [
+        "Browser type and browser version",
+        "Operating system used",
+        "Referrer URL",
+        "Host name of the accessing computer",
+        "Time of the server request",
+        "IP address"
+      ],
+      "section4aP2": "This data is not merged with other data sources. Collection is based on Art. 6 para. 1 lit. f GDPR.",
+      "subject": "Privacy",
+      "emailLabel": "Email:"
+    },
+    "imprint": {
+      "meta": {
+        "title": "Imprint | Julian Orth",
+        "description": "Imprint and legal information"
+      },
+      "title": "Imprint",
+      "infoTitle": "Information according to § 5 TMG",
+      "contactTitle": "Contact",
+      "responsibleTitle": "Responsible for content according to § 55 Abs. 2 RStV",
+      "euTitle": "EU Dispute Resolution",
+      "euBody": "The European Commission provides a platform for online dispute resolution (ODR):",
+      "euFoot": "You can find our email address at the top of this imprint.",
+      "arbitrationTitle": "Consumer Dispute Resolution / Universal Arbitration Board",
+      "arbitrationBody": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+      "liabilityContentTitle": "Liability for Content",
+      "liabilityContentP1": "As a service provider, we are responsible for our own content on these pages in accordance with § 7 Abs.1 TMG under general law. However, according to §§ 8 to 10 TMG, we are not obliged as a service provider to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.",
+      "liabilityContentP2": "Obligations to remove or block the use of information under general law remain unaffected. However, liability in this regard is only possible from the point in time at which a concrete infringement of law becomes known. If we become aware of any such infringements, we will remove this content immediately.",
+      "liabilityLinksTitle": "Liability for Links",
+      "liabilityLinksP1": "Our website contains links to external third-party websites, over whose contents we have no control. Therefore, we cannot assume any liability for such external contents. The respective provider or operator of the linked pages is always responsible for the contents of those pages. The linked pages were checked for possible legal violations at the time of linking. Illegal contents were not recognizable at the time of linking.",
+      "liabilityLinksP2": "Permanent monitoring of the contents of linked pages is not reasonable without concrete evidence of a violation. If we become aware of any infringements, we will remove such links immediately.",
+      "copyrightTitle": "Copyright",
+      "copyrightP1": "The contents and works created by the site operators on these pages are subject to German copyright law. Duplication, processing, distribution, and any type of exploitation outside the limits of copyright require the written consent of the respective author or creator. Downloads and copies of this site are only permitted for private, non-commercial use.",
+      "copyrightP2": "Insofar as the contents on this site were not created by the operator, third-party copyrights are respected. In particular, third-party contents are marked as such. Should you nevertheless become aware of a copyright infringement, please notify us accordingly. If we become aware of any infringements, we will remove such contents immediately.",
+      "subject": "Imprint",
+      "emailLabel": "Email:"
     },
     "fileTags": {
       "home": "app/[locale]/page.tsx",
