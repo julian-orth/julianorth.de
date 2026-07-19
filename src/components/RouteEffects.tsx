@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { stripLocalePrefix } from "../i18n/routing";
+import styles from "./RouteEffects.module.css";
 
 const LOADER_SHOW_DELAY_MS = 120;
 const LOADER_MIN_VISIBLE_MS = 420;
@@ -193,9 +194,9 @@ export default function RouteEffects() {
   return (
     <div
       aria-hidden="true"
-      className={`route-loader ${isLoading ? "is-active" : ""}`}
+      className={`${styles.routeLoader} ${isLoading ? styles.isActive : ""}`}
     >
-      <span className="route-loader-bar" />
+      <span className={styles.routeLoaderBar} />
     </div>
   );
 }

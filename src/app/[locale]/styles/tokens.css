@@ -1,0 +1,45 @@
+:root {
+  --paper: #f6f7fb;
+  --paper-elevated: #ffffff;
+  --ink: #11131a;
+  --ink-soft: #252a35;
+  --muted: #5f6572;
+  --line: #e2e6ee;
+
+  --accent: #5b6cff;
+  --accent-strong: #3d4fe0;
+  --accent-soft: #e8ebff;
+  --accent-glow: rgba(91, 108, 255, 0.16);
+
+  --success: #2f8f63;
+  --danger: #c7424d;
+  --shadow: rgba(17, 19, 26, 0.08);
+
+  --display: "Fraunces", "Times New Roman", serif;
+  --body: "Work Sans", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", monospace;
+
+  --wrap: 1120px;
+  --gutter: clamp(24px, 6vw, 96px);
+
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+
+  --duration-fast: 0.18s;
+  --duration-base: 0.24s;
+  --duration-slow: 0.3s;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --surface-frost: rgba(255, 255, 255, 0.88);
+  --surface-frost-border: rgba(226, 230, 238, 0.8);
+  --surface-frost-blur: blur(18px);
+
+  --page-background:
+    radial-gradient(
+      circle at bottom right,
+      rgba(91, 108, 255, 0.12),
+      transparent 38%
+    ),
+    var(--paper);
+}

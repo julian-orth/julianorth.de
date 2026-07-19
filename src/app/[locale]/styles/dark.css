@@ -1,0 +1,35 @@
+html.dark {
+  --paper: #06070b;
+  --paper-elevated: #10131d;
+  --ink: #f4f6ff;
+  --ink-soft: #d6deff;
+  --muted: #96a0bc;
+  --line: rgba(255, 255, 255, 0.12);
+
+  --accent: #8da0ff;
+  --accent-strong: #b6c2ff;
+  --accent-soft: rgba(141, 160, 255, 0.16);
+  --accent-glow: rgba(141, 160, 255, 0.22);
+
+  --success: #58c792;
+  --danger: #ff7b8a;
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  --surface-frost: rgba(10, 12, 19, 0.88);
+  --surface-frost-border: rgba(255, 255, 255, 0.08);
+
+  --page-background:
+    radial-gradient(
+      circle at top left,
+      rgba(141, 160, 255, 0.12),
+      transparent 36%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(141, 160, 255, 0.1),
+      transparent 38%
+    ),
+    var(--paper);
+
+  color-scheme: dark;
+}

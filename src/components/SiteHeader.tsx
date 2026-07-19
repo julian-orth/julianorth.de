@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../app/[locale]/ThemeContext";
 import { buildLocalizedPath, getPathLocale } from "../i18n/routing";
+import styles from "./SiteHeader.module.css";
 
 type SiteHeaderProps = {
   locale: "de" | "en";
@@ -61,57 +62,72 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
     router.push(nextPath);
   };
 
+  const cn = (...tokens: Array<string | false | null | undefined>) =>
+    tokens.filter(Boolean).join(" ");
+
   return (
-    <header className="site">
-      <nav className="navbar">
-        <Link href={homeHref} className="brand">
-          <span className="dot" />
+    <header className={styles.site} data-site-header="true">
+      <nav className={styles.navbar}>
+        <Link href={homeHref} className={styles.brand}>
+          <span className={styles.dot} />
           {brand}
         </Link>
-        <ul className="navlinks" id="site-navigation">
+        <ul className={styles.navlinks} id="site-navigation">
           <li>
             <Link
               href={workHref}
-              className={pathname === homeHref ? "active" : ""}
+              className={cn(
+                styles.navlink,
+                pathname === homeHref && styles.active,
+              )}
             >
-              <span className="idx">01</span>
+              <span className={styles.idx}>01</span>
               {labels.work}
             </Link>
           </li>
           <li>
-            <span className="sep">/</span>
+            <span className={styles.sep}>/</span>
           </li>
           <li>
-            <Link href={aboutHref}>
-              <span className="idx">02</span>
+            <Link href={aboutHref} className={styles.navlink}>
+              <span className={styles.idx}>02</span>
               {labels.about}
             </Link>
           </li>
           <li>
-            <span className="sep">/</span>
+            <span className={styles.sep}>/</span>
           </li>
           <li>
-            <Link href={contactHref}>
-              <span className="idx">03</span>
+            <Link href={contactHref} className={styles.navlink}>
+              <span className={styles.idx}>03</span>
               {labels.contact}
             </Link>
           </li>
         </ul>
-        <div className="header-actions">
+        <div className={styles.headerActions}>
           <button
             type="button"
-            className="theme-toggle"
+            className={styles.themeToggle}
             onClick={toggleTheme}
             aria-label="Toggle theme"
             title="Toggle theme"
           >
-            <span className="theme-icon">
-              <Moon className="theme-icon-light" size={16} aria-hidden="true" />
-              <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
+            <span className={styles.themeIcon}>
+              <Moon
+                className={styles.themeIconLight}
+                size={16}
+                aria-hidden="true"
+              />
+              <Sun
+                className={styles.themeIconDark}
+                size={16}
+                aria-hidden="true"
+              />
             </span>
           </button>
           <div
-            className={`langtoggle locale-${activeLocale}`}
+            className={styles.langtoggle}
+            data-locale={activeLocale}
             role="group"
             aria-label="Sprache wählen"
           >
@@ -136,7 +152,7 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
         <button
           type="button"
-          className="mobile-menu-toggle"
+          className={styles.mobileMenuToggle}
           ref={mobileMenuToggleRef}
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
@@ -153,7 +169,8 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
       <button
         type="button"
-        className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
+        className={cn(styles.mobileMenuOverlay, mobileMenuOpen && styles.open)}
+        aria-label="Close menu"
         aria-hidden={!mobileMenuOpen}
         tabIndex={mobileMenuOpen ? 0 : -1}
         onClick={closeMobileMenu}
@@ -161,46 +178,67 @@ export default function SiteHeader({ locale, brand, labels }: SiteHeaderProps) {
 
       <div
         id="mobile-site-navigation"
-        className={`mobile-menu-panel ${mobileMenuOpen ? "open" : ""}`}
+        className={cn(styles.mobileMenuPanel, mobileMenuOpen && styles.open)}
         aria-hidden={!mobileMenuOpen}
       >
-        <ul className="mobile-navlinks">
+        <ul className={styles.mobileNavlinks}>
           <li>
-            <Link href={workHref} onClick={closeMobileMenu}>
-              <span className="idx">01</span>
+            <Link
+              href={workHref}
+              className={styles.mobileNavlink}
+              onClick={closeMobileMenu}
+            >
+              <span className={styles.idx}>01</span>
               {labels.work}
             </Link>
           </li>
           <li>
-            <Link href={aboutHref} onClick={closeMobileMenu}>
-              <span className="idx">02</span>
+            <Link
+              href={aboutHref}
+              className={styles.mobileNavlink}
+              onClick={closeMobileMenu}
+            >
+              <span className={styles.idx}>02</span>
               {labels.about}
             </Link>
           </li>
           <li>
-            <Link href={contactHref} onClick={closeMobileMenu}>
-              <span className="idx">03</span>
+            <Link
+              href={contactHref}
+              className={styles.mobileNavlink}
+              onClick={closeMobileMenu}
+            >
+              <span className={styles.idx}>03</span>
               {labels.contact}
             </Link>
           </li>
         </ul>
 
-        <div className="mobile-menu-actions">
+        <div className={styles.mobileMenuActions}>
           <button
             type="button"
-            className="theme-toggle"
+            className={styles.themeToggle}
             onClick={toggleTheme}
             aria-label="Toggle theme"
             title="Toggle theme"
           >
-            <span className="theme-icon">
-              <Moon className="theme-icon-light" size={16} aria-hidden="true" />
-              <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
+            <span className={styles.themeIcon}>
+              <Moon
+                className={styles.themeIconLight}
+                size={16}
+                aria-hidden="true"
+              />
+              <Sun
+                className={styles.themeIconDark}
+                size={16}
+                aria-hidden="true"
+              />
             </span>
           </button>
 
           <div
-            className={`langtoggle locale-${activeLocale}`}
+            className={styles.langtoggle}
+            data-locale={activeLocale}
             role="group"
             aria-label="Sprache wählen"
           >

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ProtectedEmail } from "../../components/ProtectedEmail";
 import { LocaleContext } from "./LocaleContext";
+import styles from "./HomePage.module.css";
 
 const CONTACT_CLICK_INTERVAL_MS = 8000;
 
@@ -206,7 +207,7 @@ export default function Page() {
 
   useEffect(() => {
     const navLinks = Array.from(
-      document.querySelectorAll<HTMLElement>(".navlinks a"),
+      document.querySelectorAll<HTMLElement>("#site-navigation a"),
     );
     const sections = ["work", "about", "contact"];
     const sectionElements = sections
@@ -219,12 +220,12 @@ export default function Page() {
       (entries) => {
         entries.forEach((entry) => {
           const link = document.querySelector<HTMLElement>(
-            `.navlinks a[href$="#${entry.target.id}"]`,
+            `#site-navigation a[href$="#${entry.target.id}"]`,
           );
           if (!link) return;
           if (entry.isIntersecting) {
-            navLinks.forEach((item) => item.classList.remove("active"));
-            link.classList.add("active");
+            navLinks.forEach((item) => item.removeAttribute("data-active"));
+            link.setAttribute("data-active", "true");
           }
         });
       },
@@ -239,6 +240,9 @@ export default function Page() {
     /\s*[→›»]\s*$/,
     "",
   );
+
+  const cn = (...tokens: Array<string | false | null | undefined>) =>
+    tokens.filter(Boolean).join(" ");
 
   const projects = useMemo(
     () => [
@@ -282,10 +286,10 @@ export default function Page() {
 
   return (
     <>
-      <main id="top">
-        <section className="hero">
-          <div className="filetag">
-            <span className="dot"></span>
+      <main id="top" className={styles.main}>
+        <section className={styles.hero}>
+          <div className={styles.filetag}>
+            <span className={styles.dot}></span>
             {t.page.fileTags.home}
           </div>
           <h1>
@@ -295,34 +299,34 @@ export default function Page() {
             <br />
             {t.page.hero.headlineLine4}
           </h1>
-          <div className="lede">
+          <div className={styles.lede}>
             <p>
               <strong>{t.page.hero.greeting_intro}</strong> —{" "}
               {t.page.hero.introParagraph}
             </p>
-            <div className="stack">
+            <div className={styles.stack}>
               <div>
-                <span className="k">{t.page.hero.basisLabel}</span> -{" "}
+                <span className={styles.k}>{t.page.hero.basisLabel}</span> -{" "}
                 {t.page.hero.basisValue}
               </div>
               <div>
-                <span className="k">{t.page.hero.focusLabel}</span> -{" "}
+                <span className={styles.k}>{t.page.hero.focusLabel}</span> -{" "}
                 {t.page.hero.focusValue}
               </div>
               <div>
-                <span className="k">{t.page.hero.statusLabel}</span> -{" "}
+                <span className={styles.k}>{t.page.hero.statusLabel}</span> -{" "}
                 {t.page.hero.statusValue}
               </div>
             </div>
           </div>
-          <div className="cta-row">
-            <a className="btn btn-primary" href="#work">
+          <div className={styles.ctaRow}>
+            <a className={cn(styles.btn, styles.btnPrimary)} href="#work">
               <span>{heroProjectsCta}</span>
               <ArrowDownRight size={17} strokeWidth={2.15} aria-hidden="true" />
             </a>
             <button
               type="button"
-              className="btn btn-ghost"
+              className={cn(styles.btn, styles.btnGhost)}
               onClick={openCvDialog}
             >
               <span>{t.page.hero.requestCvCta}</span>
@@ -332,15 +336,15 @@ export default function Page() {
         </section>
 
         <section id="work">
-          <div className="section-head">
+          <div className={styles.sectionHead}>
             <div>
-              <div className="filetag">
-                <span className="dot"></span>
+              <div className={styles.filetag}>
+                <span className={styles.dot}></span>
                 {t.page.fileTags.projects}
               </div>
               <h2>{t.page.projectsHeading}</h2>
             </div>
-            <span className="count">
+            <span className={styles.count}>
               {t.page.projects.countLabel
                 .replace("{current}", String(projects.length))
                 .replace("{total}", String(projects.length))}
@@ -348,24 +352,24 @@ export default function Page() {
           </div>
 
           {projects.map((project, index) => (
-            <div className="project" key={project.title}>
-              <div className="project-media">
-                <span className="glyph">
+            <div className={styles.project} key={project.title}>
+              <div className={styles.projectMedia}>
+                <span className={styles.glyph}>
                   &lt;{project.title.replace(/\s+/g, "")} /&gt;
                 </span>
               </div>
-              <div className="project-body">
-                <span className="ptag">
+              <div className={styles.projectBody}>
+                <span className={styles.ptag}>
                   {String(index + 1).padStart(2, "0")} · {project.kind}
                 </span>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <div className="project-tools">
+                <div className={styles.projectTools}>
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <div className="project-links">
+                <div className={styles.projectLinks}>
                   <a href={project.link} target="_blank" rel="noreferrer">
                     <span>{t.page.projects.liveView}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
@@ -381,21 +385,21 @@ export default function Page() {
         </section>
 
         <section id="about">
-          <div className="section-head">
+          <div className={styles.sectionHead}>
             <div>
-              <div className="filetag">
-                <span className="dot"></span>
+              <div className={styles.filetag}>
+                <span className={styles.dot}></span>
                 {t.page.fileTags.about}
               </div>
               <h2>{t.page.aboutHeading}</h2>
             </div>
           </div>
-          <div className="about-grid">
-            <div className="about-text">
+          <div className={styles.aboutGrid}>
+            <div className={styles.aboutText}>
               <p>{t.page.about.paragraph}</p>
-              <p className="muted">{t.page.about.secondary}</p>
+              <p className={styles.muted}>{t.page.about.secondary}</p>
             </div>
-            <div className="skills">
+            <div className={styles.skills}>
               <dl>
                 <dt>{t.page.about.skills.languages}</dt>
                 <dd>{t.page.about.skills.languagesValue}</dd>
@@ -412,21 +416,24 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="contact" className="contact">
-          <div className="filetag">
-            <span className="dot"></span>
+        <section id="contact" className={styles.contact}>
+          <div className={styles.filetag}>
+            <span className={styles.dot}></span>
             {t.page.fileTags.contact}
           </div>
-          <div className="contact-inner">
-            <div className="contact-lead">
+          <div className={styles.contactInner}>
+            <div className={styles.contactLead}>
               <h2>{t.page.contact.heading}</h2>
-              <div className="contact-direct-mail">
+              <div className={styles.contactDirectMail}>
                 <span>{t.page.contact.form.directEmailLabel}</span>
-                <ProtectedEmail className="email" onClick={openContactDialog} />
+                <ProtectedEmail
+                  className={styles.email}
+                  onClick={openContactDialog}
+                />
               </div>
             </div>
-            <div className="contact-actions">
-              <div className="social">
+            <div className={styles.contactActions}>
+              <div className={styles.social}>
                 <a
                   href="https://github.com/julian-orth"
                   target="_blank"
@@ -445,7 +452,7 @@ export default function Page() {
                 </a>
                 <button
                   type="button"
-                  className="social-button"
+                  className={styles.socialButton}
                   onClick={openCvDialog}
                 >
                   <span>{t.page.contact.cvDownload}</span>
@@ -459,7 +466,7 @@ export default function Page() {
 
       {dialogOpen ? (
         <div
-          className="cv-dialog-backdrop"
+          className={styles.cvDialogBackdrop}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cv-dialog-title"
@@ -467,30 +474,34 @@ export default function Page() {
           onClick={closeCvDialog}
         >
           <div
-            className="cv-dialog"
+            className={styles.cvDialog}
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
-              className="dialog-close"
+              className={styles.dialogClose}
               onClick={closeCvDialog}
               aria-label="Dialog schließen"
             >
               ×
             </button>
-            <div className="dialog-header">
-              <div className="dialog-header-meta">
-                <span className="dot"></span>
-                <p className="eyebrow">{t.page.cvDialog.title}</p>
+            <div className={styles.dialogHeader}>
+              <div className={styles.dialogHeaderMeta}>
+                <span className={styles.dot}></span>
+                <p className={styles.eyebrow}>{t.page.cvDialog.title}</p>
               </div>
               <h2 id="cv-dialog-title">{t.page.cvDialog.heading}</h2>
             </div>
-            <p className="dialog-copy" id="cv-dialog-copy">
+            <p className={styles.dialogCopy} id="cv-dialog-copy">
               {t.page.cvDialog.copy}
             </p>
 
-            <form className="cv-form" onSubmit={handleCvSubmit} noValidate>
-              <div className="field">
+            <form
+              className={styles.cvForm}
+              onSubmit={handleCvSubmit}
+              noValidate
+            >
+              <div className={styles.field}>
                 <label htmlFor="cv-name">{t.page.cvDialog.nameLabel}</label>
                 <input
                   id="cv-name"
@@ -507,13 +518,13 @@ export default function Page() {
                   }
                 />
                 {requestErrors.name ? (
-                  <span className="field-error" id="name-error">
+                  <span className={styles.fieldError} id="name-error">
                     {requestErrors.name}
                   </span>
                 ) : null}
               </div>
 
-              <div className="field">
+              <div className={styles.field}>
                 <label htmlFor="cv-email">{t.page.cvDialog.emailLabel}</label>
                 <input
                   id="cv-email"
@@ -530,13 +541,13 @@ export default function Page() {
                   }
                 />
                 {requestErrors.email ? (
-                  <span className="field-error" id="email-error">
+                  <span className={styles.fieldError} id="email-error">
                     {requestErrors.email}
                   </span>
                 ) : null}
               </div>
 
-              <div className="field">
+              <div className={styles.field}>
                 <label htmlFor="cv-message">
                   {t.page.cvDialog.messageLabel}
                 </label>
@@ -551,15 +562,18 @@ export default function Page() {
                 />
               </div>
 
-              <div className="dialog-actions">
+              <div className={styles.dialogActions}>
                 <button
                   type="button"
-                  className="btn btn-ghost"
+                  className={cn(styles.btn, styles.btnGhost)}
                   onClick={closeCvDialog}
                 >
                   {t.page.cvDialog.cancel}
                 </button>
-                <button type="submit" className="btn btn-primary">
+                <button
+                  type="submit"
+                  className={cn(styles.btn, styles.btnPrimary)}
+                >
                   {requestSent
                     ? t.page.cvDialog.submittedState
                     : t.page.cvDialog.submit}
@@ -567,7 +581,11 @@ export default function Page() {
               </div>
 
               {requestSent ? (
-                <p className="dialog-success" role="status" aria-live="polite">
+                <p
+                  className={styles.dialogSuccess}
+                  role="status"
+                  aria-live="polite"
+                >
                   {t.page.cvDialog.success}
                 </p>
               ) : null}
@@ -578,7 +596,7 @@ export default function Page() {
 
       {contactDialogOpen ? (
         <div
-          className="cv-dialog-backdrop"
+          className={styles.cvDialogBackdrop}
           role="dialog"
           aria-modal="true"
           aria-labelledby="contact-dialog-title"
@@ -586,35 +604,35 @@ export default function Page() {
           onClick={closeContactDialog}
         >
           <div
-            className="cv-dialog"
+            className={styles.cvDialog}
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
-              className="dialog-close"
+              className={styles.dialogClose}
               onClick={closeContactDialog}
               aria-label={t.page.contactDialog.closeLabel}
             >
               ×
             </button>
-            <div className="dialog-header">
-              <div className="dialog-header-meta">
-                <span className="dot"></span>
-                <p className="eyebrow">{t.page.contactDialog.title}</p>
+            <div className={styles.dialogHeader}>
+              <div className={styles.dialogHeaderMeta}>
+                <span className={styles.dot}></span>
+                <p className={styles.eyebrow}>{t.page.contactDialog.title}</p>
               </div>
               <h2 id="contact-dialog-title">{t.page.contactDialog.heading}</h2>
             </div>
-            <p className="dialog-copy" id="contact-dialog-copy">
+            <p className={styles.dialogCopy} id="contact-dialog-copy">
               {t.page.contactDialog.copy}
             </p>
 
             {!contactSent ? (
               <form
-                className="cv-form"
+                className={styles.cvForm}
                 onSubmit={handleContactSubmit}
                 noValidate
               >
-                <div className="field">
+                <div className={styles.field}>
                   <label htmlFor="contact-name">
                     {t.page.contact.form.nameLabel}
                   </label>
@@ -633,13 +651,13 @@ export default function Page() {
                     }
                   />
                   {contactErrors.name ? (
-                    <span className="field-error" id="contact-name-error">
+                    <span className={styles.fieldError} id="contact-name-error">
                       {contactErrors.name}
                     </span>
                   ) : null}
                 </div>
 
-                <div className="field">
+                <div className={styles.field}>
                   <label htmlFor="contact-email">
                     {t.page.contact.form.emailLabel}
                   </label>
@@ -658,13 +676,19 @@ export default function Page() {
                     }
                   />
                   {contactErrors.email ? (
-                    <span className="field-error" id="contact-email-error">
+                    <span
+                      className={styles.fieldError}
+                      id="contact-email-error"
+                    >
                       {contactErrors.email}
                     </span>
                   ) : null}
                 </div>
 
-                <div className="field field-honeypot" aria-hidden="true">
+                <div
+                  className={cn(styles.field, styles.fieldHoneypot)}
+                  aria-hidden="true"
+                >
                   <label htmlFor="contact-website">
                     {t.page.contact.form.honeypotLabel}
                   </label>
@@ -679,7 +703,7 @@ export default function Page() {
                   />
                 </div>
 
-                <div className="field">
+                <div className={styles.field}>
                   <label htmlFor="contact-message">
                     {t.page.contact.form.messageLabel}
                   </label>
@@ -699,46 +723,57 @@ export default function Page() {
                     }
                   />
                   {contactErrors.message ? (
-                    <span className="field-error" id="contact-message-error">
+                    <span
+                      className={styles.fieldError}
+                      id="contact-message-error"
+                    >
                       {contactErrors.message}
                     </span>
                   ) : null}
                 </div>
 
-                <div className="dialog-actions contact-dialog-actions">
+                <div
+                  className={cn(
+                    styles.dialogActions,
+                    styles.contactDialogActions,
+                  )}
+                >
                   <button
                     type="button"
-                    className="btn btn-ghost"
+                    className={cn(styles.btn, styles.btnGhost)}
                     onClick={closeContactDialog}
                   >
                     {t.page.contactDialog.cancel}
                   </button>
                   <button
                     type="submit"
-                    className={`btn btn-primary contact-submit${
-                      contactSubmitting ? " is-sending" : ""
-                    }`}
+                    className={cn(
+                      styles.btn,
+                      styles.btnPrimary,
+                      styles.contactSubmit,
+                      contactSubmitting && styles.isSending,
+                    )}
                     disabled={contactSubmitting}
                     aria-busy={contactSubmitting}
                   >
                     {contactSubmitting ? (
                       <>
-                        <span className="contact-submit-label">
+                        <span className={styles.contactSubmitLabel}>
                           {t.page.contact.form.sending}
                         </span>
                         <LoaderCircle
-                          className="contact-submit-spinner"
+                          className={styles.contactSubmitSpinner}
                           size={16}
                           aria-hidden="true"
                         />
                       </>
                     ) : (
                       <>
-                        <span className="contact-submit-label">
+                        <span className={styles.contactSubmitLabel}>
                           {t.page.contact.form.submit}
                         </span>
                         <SendHorizontal
-                          className="contact-submit-icon"
+                          className={styles.contactSubmitIcon}
                           size={16}
                           aria-hidden="true"
                         />
@@ -749,7 +784,10 @@ export default function Page() {
 
                 {contactErrors.form ? (
                   <p
-                    className="contact-status contact-status-error"
+                    className={cn(
+                      styles.contactStatus,
+                      styles.contactStatusError,
+                    )}
                     role="alert"
                   >
                     {contactErrors.form}
@@ -759,38 +797,43 @@ export default function Page() {
             ) : (
               <>
                 <div
-                  className="contact-success-panel"
+                  className={styles.contactSuccessPanel}
                   role="status"
                   aria-live="polite"
                 >
-                  <div className="contact-success-icon-wrap">
+                  <div className={styles.contactSuccessIconWrap}>
                     <CheckCircle2
-                      className="contact-success-icon"
+                      className={styles.contactSuccessIcon}
                       size={34}
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="contact-success-copy">
-                    <p className="contact-success-title">
+                  <div className={styles.contactSuccessCopy}>
+                    <p className={styles.contactSuccessTitle}>
                       {t.page.contact.form.successTitle}
                     </p>
-                    <p className="contact-success-text">
+                    <p className={styles.contactSuccessText}>
                       {t.page.contact.form.success}
                     </p>
                   </div>
                 </div>
 
-                <div className="dialog-actions contact-dialog-actions">
+                <div
+                  className={cn(
+                    styles.dialogActions,
+                    styles.contactDialogActions,
+                  )}
+                >
                   <button
                     type="button"
-                    className="btn btn-ghost"
+                    className={cn(styles.btn, styles.btnGhost)}
                     onClick={closeContactDialog}
                   >
                     {locale === "de" ? "Schließen" : "Close"}
                   </button>
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className={cn(styles.btn, styles.btnPrimary)}
                     onClick={restartContactForm}
                   >
                     {locale === "de" ? "Neue Nachricht" : "New message"}

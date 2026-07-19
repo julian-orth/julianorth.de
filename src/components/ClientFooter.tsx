@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Translations } from "../i18n";
+import styles from "./ClientFooter.module.css";
 
 export default function ClientFooter({
   t,
@@ -14,31 +15,31 @@ export default function ClientFooter({
   const normalizedPath =
     (pathname || "/").replace(/^\/(de|en)(?=\/|$)/, "") || "/";
   const localePrefix = locale === "de" ? "" : `/${locale}`;
+  const cn = (...tokens: Array<string | false | null | undefined>) =>
+    tokens.filter(Boolean).join(" ");
 
   return (
-    <footer className="mt-24 border-t border-gray-200 dark:border-zinc-700/40 px-6 py-10 text-center text-xs text-gray-600 dark:text-gray-400 font-mono">
-      <div className="mx-auto max-w-6xl">
+    <footer className={styles.footer}>
+      <div className={styles.footerInner}>
         {t.footer.copyright.replace("{year}", String(new Date().getFullYear()))}
         <div>{t.footer.tools}</div>
-        <div className="mt-4 flex justify-center gap-4">
+        <div className={styles.links}>
           <Link
             href={`${localePrefix}/impressum`}
-            className={`hover:underline transition-colors ${
-              normalizedPath === "/impressum"
-                ? "text-purple-600 dark:text-purple-400 underline"
-                : "hover:text-purple-600 dark:hover:text-purple-400"
-            }`}
+            className={cn(
+              styles.link,
+              normalizedPath === "/impressum" && styles.activeLink,
+            )}
           >
             {t.footer.imprint}
           </Link>
           <span>·</span>
           <Link
             href={`${localePrefix}/datenschutz`}
-            className={`hover:underline transition-colors ${
-              normalizedPath === "/datenschutz"
-                ? "text-purple-600 dark:text-purple-400 underline"
-                : "hover:text-purple-600 dark:hover:text-purple-400"
-            }`}
+            className={cn(
+              styles.link,
+              normalizedPath === "/datenschutz" && styles.activeLink,
+            )}
           >
             {t.footer.privacy}
           </Link>

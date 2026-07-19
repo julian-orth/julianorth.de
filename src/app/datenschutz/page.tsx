@@ -40,8 +40,8 @@ export default function Datenschutz() {
           <p className="mb-4">
             Die Datenverarbeitung auf dieser Website erfolgt durch den
             Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt
-            „Hinweis zur Verantwortlichen Stelle&quot; in dieser Datenschutzerklärung
-            entnehmen.
+            „Hinweis zur Verantwortlichen Stelle&quot; in dieser
+            Datenschutzerklärung entnehmen.
           </p>
 
           <p className="mb-2">
@@ -203,7 +203,8 @@ export default function Datenschutz() {
             oder Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL-
             bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen
             Sie daran, dass die Adresszeile des Browsers von „http://&quot; auf
-            „https://&quot; wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
+            „https://&quot; wechselt und an dem Schloss-Symbol in Ihrer
+            Browserzeile.
           </p>
           <p className="mb-4">
             Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die

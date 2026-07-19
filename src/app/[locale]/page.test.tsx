@@ -61,28 +61,18 @@ describe("Page header", () => {
   });
 
   it("returns focus to the mobile menu toggle after closing the overlay", async () => {
-    const { container } = await renderWithLayout();
+    await renderWithLayout();
 
-    const menuButton = container.querySelector(
-      ".mobile-menu-toggle",
-    ) as HTMLButtonElement | null;
+    const [menuButton] = screen.getAllByRole("button", {
+      name: /menue oeffnen/i,
+    });
 
     expect(menuButton).toBeInTheDocument();
 
-    if (!menuButton) {
-      throw new Error("Expected mobile menu toggle to exist");
-    }
-
     fireEvent.click(menuButton);
 
-    const overlay = container.querySelector(
-      ".mobile-menu-overlay",
-    ) as HTMLButtonElement | null;
+    const [overlay] = screen.getAllByRole("button", { name: /close menu/i });
     expect(overlay).toBeInTheDocument();
-
-    if (!overlay) {
-      throw new Error("Expected mobile menu overlay to exist");
-    }
 
     fireEvent.click(overlay);
 

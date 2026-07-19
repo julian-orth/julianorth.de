@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProtectedEmail } from "../../../components/ProtectedEmail";
+import styles from "../LegalPage.module.css";
 
 type LocaleParams = {
   locale: string;
@@ -154,11 +155,11 @@ export default async function DatenschutzPage({
 
   return (
     <>
-      <div className="legal-page">
-        <div className="legal-container">
+      <div className={styles.legalPage}>
+        <div className={styles.legalContainer}>
           <h1>{t.title}</h1>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.section1}</h2>
             <h3>{t.section1a}</h3>
             <p>{t.section1aBody}</p>
@@ -173,7 +174,7 @@ export default async function DatenschutzPage({
             <p>{t.a4}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.section2}</h2>
             <h3>{t.section2b}</h3>
             <p>{t.section2p1}</p>
@@ -181,7 +182,7 @@ export default async function DatenschutzPage({
             <p>{t.section2p3}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.section3}</h2>
             <h3>{t.section3a}</h3>
             <p>{t.section3aP1}</p>
@@ -192,7 +193,7 @@ export default async function DatenschutzPage({
             <p>
               Julian Orth
               <br />
-              E-Mail: <ProtectedEmail className="legal-link" textOnly />
+              E-Mail: <ProtectedEmail className={styles.legalLink} textOnly />
             </p>
             <p>{t.section3bP2}</p>
 
@@ -206,7 +207,7 @@ export default async function DatenschutzPage({
             <p>{t.section3eBody}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.section4}</h2>
             <h3>{t.section4a}</h3>
             <p>{t.section4aP1}</p>

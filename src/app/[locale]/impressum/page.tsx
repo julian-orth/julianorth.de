@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProtectedEmail } from "../../../components/ProtectedEmail";
+import styles from "../LegalPage.module.css";
 
 type LocaleParams = {
   locale: string;
@@ -96,30 +97,30 @@ export default async function ImpressumPage({
 
   return (
     <>
-      <div className="legal-page">
-        <div className="legal-container">
+      <div className={styles.legalPage}>
+        <div className={styles.legalContainer}>
           <h1>{t.title}</h1>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.infoTitle}</h2>
             <p>
               <strong>Julian Orth</strong>
             </p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.contactTitle}</h2>
             <p>
-              E-Mail: <ProtectedEmail className="legal-link" textOnly />
+              E-Mail: <ProtectedEmail className={styles.legalLink} textOnly />
             </p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.responsibleTitle}</h2>
             <p>Julian Orth</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.euTitle}</h2>
             <p>
               {t.euBody}{" "}
@@ -127,7 +128,7 @@ export default async function ImpressumPage({
                 href="https://ec.europa.eu/consumers/odr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="legal-link"
+                className={styles.legalLink}
               >
                 https://ec.europa.eu/consumers/odr
               </a>
@@ -135,24 +136,24 @@ export default async function ImpressumPage({
             <p>{t.euFoot}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.arbitrationTitle}</h2>
             <p>{t.arbitrationBody}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.liabilityContentTitle}</h2>
             <p>{t.liabilityContentP1}</p>
             <p>{t.liabilityContentP2}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.liabilityLinksTitle}</h2>
             <p>{t.liabilityLinksP1}</p>
             <p>{t.liabilityLinksP2}</p>
           </section>
 
-          <section className="legal-section">
+          <section className={styles.legalSection}>
             <h2>{t.copyrightTitle}</h2>
             <p>{t.copyrightP1}</p>
             <p>{t.copyrightP2}</p>

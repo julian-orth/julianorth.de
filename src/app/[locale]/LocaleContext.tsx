@@ -9,7 +9,7 @@ export type LocaleContextType = {
 };
 
 export const LocaleContext = createContext<LocaleContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export function useLocaleContext() {

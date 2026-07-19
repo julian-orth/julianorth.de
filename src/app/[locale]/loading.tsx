@@ -1,7 +1,13 @@
+import styles from "./Loading.module.css";
+
 export default function LocaleLoading() {
   return (
-    <div className="route-loading-fallback" role="status" aria-live="polite">
-      <span className="route-loading-fallback-dot" />
+    <div
+      className={styles.routeLoadingFallback}
+      role="status"
+      aria-live="polite"
+    >
+      <span className={styles.routeLoadingFallbackDot} />
     </div>
   );
 }
