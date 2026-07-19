@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Julian Orth — Frontend Engineer (React/TypeScript)",
-    "description": "Portfolio of Julian Orth — Frontend Engineer with over 7 years of experience in React and TypeScript."
+    "description": "Portfolio of Julian Orth, a frontend engineer based in Munich with a focus on React, Next.js, and TypeScript."
   },
   "site": {},
   "nav": {
@@ -13,40 +13,40 @@
     "toggleTheme": "Toggle theme"
   },
   "footer": {
-    "copyright": "© {year} Julian Orth - Frontend Engineer, Munich",
+    "copyright": "© {year} Julian Orth · Frontend Engineer, Munich",
     "tools": "Built with Next.js, TypeScript, and custom CSS.",
     "imprint": "Imprint",
     "privacy": "Privacy Policy"
   },
   "page": {
-    "roleLine": "Frontend Engineer (React/TypeScript) - Munich",
+    "roleLine": "Frontend Engineer (React/TypeScript) · Munich",
     "aboutHeading": "About",
     "skillsHeading": "Tech Stack",
     "skillsDescription": "Modern tools and technologies for scalable web applications",
     "experienceHeading": "Work Experience",
     "projectsHeading": "Selected Projects",
-    "projectsSubheading": "Insight into my recent work",
+    "projectsSubheading": "A look at projects I have worked on recently",
     "demo": "Demo",
     "viewDetails": "View Details",
     "contactHeading": "Contact",
     "hero": {
       "greeting": "Hello, I’m",
-      "greeting_intro": "Hey, my name is Julian.",
+      "greeting_intro": "Hi, I’m Julian.",
       "cta": "Get in touch",
       "cta_button": "Contact me",
       "projects_cta": "Projects",
-      "intro": "I build scalable web applications with React and TypeScript with over 7 years of professional experience in product and agency environments.",
+      "intro": "I build scalable web applications with React and TypeScript and bring more than 7 years of experience across product teams and agencies.",
       "headlineLine1": "I build interfaces,",
       "headlineLine2": "that feel",
       "headlineLine3": "right.",
       "headlineLine4": "",
-      "introParagraph": "Frontend Engineer with a focus on React, Next.js, and TypeScript. I combine clear UX with robust architecture and build digital products that feel fast and scale well over time.",
+      "introParagraph": "My focus is on React, Next.js, and TypeScript. I combine clear UX with sound architecture and build products that feel fast and stay maintainable over time.",
       "basisLabel": "Base",
       "basisValue": "Munich, DE",
       "focusLabel": "Focus",
       "focusValue": "React · Next.js · TypeScript",
       "statusLabel": "Status",
-      "statusValue": "Currently in permanent employment",
+      "statusValue": "Currently in a full-time role",
       "viewProjectsCta": "View projects",
       "requestCvCta": "Request CV",
       "navAriaWork": "To the projects",
@@ -57,8 +57,8 @@
       "navContactLabel": "Contact"
     },
     "about": {
-      "paragraph": "Frontend Engineer with over 7 years of professional experience in product and agency environments, including 4 years specializing in React. Strong expertise in developing scalable web applications with React and TypeScript, proficient with modern frontend tools like Vite, TanStack Query, Redux, Vitest, and DevOps workflows. Experienced in integrating AI-powered features and APIs, working closely with backend, UX/UI design, and product owners.",
-      "secondary": "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
+      "paragraph": "Frontend Engineer with more than 7 years of experience across product and agency environments, including 4 years with a clear focus on React. I build scalable web applications with React, Next.js, and TypeScript and work confidently with modern frontend tools such as TanStack Query, Redux, Vitest, and DevOps workflows. I also have experience integrating AI-powered features and APIs and working closely with backend teams, UX/UI design, and product owners.",
+      "secondary": "I enjoy working on clear product ideas, fast iteration, and the space where design, development, and business logic meet.",
       "skills": {
         "languages": "Languages",
         "languagesValue": "TypeScript, JavaScript (ES2023)",
@@ -86,17 +86,17 @@
       "years_experience": "Years of Experience",
       "frontend_development": "Frontend Development"
     },
-    "aboutSecondary": "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
+    "aboutSecondary": "I enjoy working on clear product ideas, fast iteration, and the space where design, development, and business logic meet.",
     "projects": {
       "movieRecommender": "AI Movie Recommender",
       "movieRecommenderDesc": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
       "frontendToolkit": "Frontend Toolkit",
-      "frontendToolkitDesc": "Privacy-first collection of 21+ developer utilities including JSON formatter, UUID generator, Base64 encoder – all client-side.",
+      "frontendToolkitDesc": "Privacy-first collection of 21+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder - all client-side.",
       "kindProduct": "Product",
       "kindTool": "Tool",
       "kindExperiment": "Experiment",
       "portfolioTitle": "Portfolio 2026",
-      "portfolioDescription": "A high-performance, editorial-style portfolio focused on storytelling, typography, and clear interface design.",
+      "portfolioDescription": "A high-performance portfolio with an editorial feel, clear typography, and a calm interface design.",
       "liveView": "View live",
       "codeView": "Code",
       "countLabel": "{current} of {total}"
@@ -106,7 +106,7 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cvDownload": "CV as PDF",
-      "available": "Let's build something great together.",
+      "available": "If the fit is right, I’d be glad to hear from you.",
       "email_cta": "Email me",
       "email_subject": "Inquiry from your portfolio",
       "form": {
@@ -121,7 +121,7 @@
         "submit": "Send message",
         "sending": "Sending...",
         "successTitle": "Message sent",
-        "success": "Thanks! Your message was sent. I will get back to you soon.",
+        "success": "Thanks. Your message came through and I’ll get back to you soon.",
         "newMessage": "Send a new message",
         "error": "Sending failed. Please try again in a moment.",
         "errors": {
@@ -143,8 +143,8 @@
     },
     "cvDialog": {
       "title": "Request CV",
-      "heading": "The CV will be ready for you shortly.",
-      "copy": "Enter your name and email address briefly. I will get back to you personally and send the CV as a PDF.",
+      "heading": "I’m happy to send over my CV.",
+      "copy": "Leave your name and email address and I’ll get back to you personally with the PDF.",
       "nameLabel": "Name",
       "namePlaceholder": "Your name",
       "emailLabel": "Email",
@@ -155,7 +155,7 @@
       "cancel": "Cancel",
       "submit": "Send request",
       "submittedState": "Request noted",
-      "success": "Thanks! Your request has been noted. I’ll get back to you shortly.",
+      "success": "Thanks. Your request is noted and I’ll get back to you shortly.",
       "errors": {
         "nameRequired": "Please enter your name.",
         "emailRequired": "Please enter your email address.",
@@ -177,7 +177,7 @@
           "title": "Frontend Engineer",
           "company": "NetWorld",
           "location": "Berlin",
-          "period": "10.2023 - Present",
+          "period": "10.2023 – Present",
           "highlightsBold": [
             "SaaS Frontend",
             "Performance & SEO",
@@ -195,7 +195,7 @@
           "title": "Frontend Developer",
           "company": "NEW.EGO",
           "location": "Berlin",
-          "period": "10.2018 - 01.2023",
+          "period": "10.2018 – 01.2023",
           "highlightsBold": [
             "Responsive Frontends",
             "CMS Components",
@@ -211,7 +211,7 @@
           "title": "Jr. Frontend Developer",
           "company": "mb Support",
           "location": "Regensburg",
-          "period": "01.2016 - 03.2018",
+          "period": "01.2016 – 03.2018",
           "highlightsBold": ["Web Applications", "OCR Product"],
           "highlightsRest": [
             "Development of desktop and mobile web applications focusing on usability, interaction, and UI components",
@@ -222,11 +222,11 @@
           "title": "Internship ITM",
           "company": "Daimler AG",
           "location": "Stuttgart",
-          "period": "02.2013 - 08.2013",
+          "period": "02.2013 – 08.2013",
           "highlightsBold": ["Exchange Platform", "Hackathon"],
           "highlightsRest": [
             "Co-development of an exchange platform to optimize collaboration with offshore developers based on MS SharePoint",
-            "2nd place at the ITM Hackathon with a Work-Life-Balance App"
+            "2nd place at the ITM Hackathon with a Work-Life-Balance app"
           ]
         }
       ]
@@ -239,7 +239,7 @@
           "degree": "B.A. Bachelor of Arts",
           "institution": "University of Regensburg",
           "location": "Regensburg",
-          "period": "11.2011 - 12.2015",
+          "period": "11.2011 – 12.2015",
           "field": "Media Informatics, Information Science"
         },
         {

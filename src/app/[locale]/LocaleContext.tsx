@@ -1,10 +1,11 @@
 "use client";
 
-import React, { createContext, useContext } from "react";
+import { createContext, useContext } from "react";
+import type { Translations } from "@/i18n";
 
 export type LocaleContextType = {
   locale: string;
-  t: any;
+  t: Translations;
 };
 
 export const LocaleContext = createContext<LocaleContextType | undefined>(

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "../../i18n";
+import { LOCALES } from "../../i18n/routing";
 import HydrationFix from "../../components/HydrationFix";
 import ClientFooter from "../../components/ClientFooter";
 import RouteEffects from "../../components/RouteEffects";
@@ -29,7 +30,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  return [{ locale: "de" }, { locale: "en" }];
+  return LOCALES.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import getTranslations from "./index";
+import { getTranslations } from "./index";
 import de from "./de.json";
 import en from "./en.json";
 
@@ -91,7 +91,7 @@ describe("i18n getTranslations", () => {
       expect(en.page.hero.viewProjectsCta).toBe("View projects");
       expect(en.page.hero.requestCvCta).toBe("Request CV");
       expect(en.page.aboutSecondary).toBe(
-        "I enjoy working on clear product ideas, rapid iteration, and the connection between design, development, and business logic.",
+        "I enjoy working on clear product ideas, fast iteration, and the space where design, development, and business logic meet.",
       );
     });
   });

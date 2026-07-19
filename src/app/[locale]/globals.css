@@ -79,7 +79,13 @@ html.dark {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(
+      circle at bottom right,
+      rgba(91, 108, 255, 0.12),
+      transparent 38%
+    ),
+    var(--paper);
   color: var(--ink);
   font-family: var(--font-body), var(--body);
   font-size: 16px;
@@ -156,6 +162,11 @@ html.dark body {
       circle at top left,
       rgba(141, 160, 255, 0.12),
       transparent 36%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(141, 160, 255, 0.1),
+      transparent 38%
     ),
     var(--paper);
   color: var(--ink);
