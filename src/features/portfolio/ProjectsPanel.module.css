@@ -1,0 +1,257 @@
+.list {
+  gap: 8px;
+  transition:
+    opacity 0.5s ease,
+    transform 0.65s var(--ease-drawer);
+}
+
+.listDimmed {
+  opacity: 0.35;
+  transform: translateX(-24px);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  width: 100%;
+  padding: 26px 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition:
+    padding 0.25s ease,
+    background 0.25s ease;
+}
+
+.row:hover {
+  padding-left: 20px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.rowNumber {
+  flex: 0 0 44px;
+  font-family: var(--font-mono-stack);
+  font-size: 14px;
+}
+
+.rowTitle {
+  flex: 1 1 380px;
+  min-width: 0;
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.rowTeaser {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.rowMore {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+
+/* ---------- Detail view, slides over the list inside the drawer ---------- */
+
+.detail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 94%);
+  overflow: hidden;
+  background: var(--night);
+  color: var(--paper);
+  box-shadow: -30px 0 60px rgba(0, 0, 0, 0.35);
+  transform: translateX(104%);
+  transition: transform 0.65s var(--ease-drawer);
+  --focus-ring: var(--paper);
+}
+
+.detailOpen {
+  transform: none;
+}
+
+.detailScroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(24px, 3vw, 44px);
+  overflow: auto;
+}
+
+.detailTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-target);
+  padding: 0 16px 0 10px;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+}
+
+.detailMeta {
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  color: var(--night-muted);
+}
+
+.detailTitle {
+  font-size: clamp(30px, 3.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.cover {
+  position: relative;
+  flex: 0 0 auto;
+  height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--night-raised);
+}
+
+.coverImage {
+  object-fit: cover;
+  object-position: top;
+}
+
+.lead {
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field dt {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--panel-projects-soft);
+}
+
+.field dd {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.detailFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--night-line);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #262626;
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 15px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nextButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-target);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--panel-projects);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .detail {
+    width: 100%;
+    transform: translateY(104%);
+  }
+
+  .detailOpen {
+    transform: none;
+  }
+}
