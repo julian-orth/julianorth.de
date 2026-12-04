@@ -13,7 +13,7 @@
     "toggleTheme": "Theme wechseln"
   },
   "footer": {
-    "copyright": "© {year} Julian Orth · Frontend Engineer, München",
+    "copyright": "© {year} Julian Orth",
     "tools": "Erstellt mit Next.js, TypeScript und Custom CSS.",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
@@ -397,7 +397,10 @@
           "company": "mb Support",
           "location": "Regensburg",
           "period": "01.2016 – 03.2018",
-          "highlightsBold": ["Webanwendungen", "OCR-Produkt"],
+          "highlightsBold": [
+            "Webanwendungen",
+            "OCR-Produkt"
+          ],
           "highlightsRest": [
             "Entwicklung von Desktop- und mobilen Webanwendungen mit Fokus auf Usability, Interaktion und UI-Komponenten",
             "Mitentwicklung eines OCR-basierten Produkts zur Dokumentendigitalisierung und Erstellung interaktiver Workflows in Oracle APEX"
@@ -408,7 +411,10 @@
           "company": "Daimler AG",
           "location": "Stuttgart",
           "period": "02.2013 – 08.2013",
-          "highlightsBold": ["Austauschplattform", "Hackathon"],
+          "highlightsBold": [
+            "Austauschplattform",
+            "Hackathon"
+          ],
           "highlightsRest": [
             "Mitentwicklung einer Austauschplattform zur Optimierung der Zusammenarbeit mit Offshore Entwicklern auf Basis von MS SharePoint",
             "2. Platz beim ITM Hackathon mit einer Work-Life-Balance-App"
@@ -436,5 +442,452 @@
         }
       ]
     }
+  },
+  "common": {
+    "skipToContent": "Zum Inhalt springen",
+    "close": "Schließen",
+    "homeLink": "Startseite",
+    "backHome": "Zur Startseite",
+    "language": {
+      "label": "Sprache wählen",
+      "names": {
+        "de": "Deutsch",
+        "en": "Englisch"
+      },
+      "switchTo": "Zu {language} wechseln"
+    }
+  },
+  "stage": {
+    "label": "Startseite",
+    "role": "Frontend Engineer · React / TypeScript",
+    "location": "München, DE",
+    "headlineLead": "Ich baue Interfaces, die sich",
+    "headlineAccent": "richtig anfühlen.",
+    "facts": {
+      "stack": {
+        "label": "Kern-Stack",
+        "value": "React, Next.js, TypeScript"
+      },
+      "focus": {
+        "label": "Schwerpunkte",
+        "value": "Architektur, Performance, KI-Features"
+      },
+      "experience": {
+        "label": "Erfahrung",
+        "value": "Über 7 Jahre, zuletzt NetWorld"
+      },
+      "status": {
+        "label": "Status",
+        "value": "Aktuell fest angestellt"
+      }
+    },
+    "ctaProjects": "Projekte ansehen",
+    "ctaCv": "Lebenslauf ansehen",
+    "hint": "Alles auf einer Seite: Reiter anklicken, um Bereiche zu öffnen"
+  },
+  "rail": {
+    "label": "Bereiche",
+    "items": {
+      "projects": "Projekte",
+      "stack": "Stack",
+      "experience": "Erfahrung",
+      "contact": "Kontakt"
+    },
+    "closePanel": "{section} schließen"
+  },
+  "projects": {
+    "kicker": "02 / Projekte",
+    "heading": "Was ich gebaut habe",
+    "details": "Details",
+    "allProjects": "Alle Projekte",
+    "nextProject": "Nächstes Projekt",
+    "counter": "{current} / {total}",
+    "live": "Live",
+    "code": "Code",
+    "caseStudy": "Fallstudie lesen",
+    "fields": {
+      "role": "Meine Rolle",
+      "year": "Jahr",
+      "highlights": "Highlights",
+      "implementation": "Umsetzung"
+    },
+    "screenshotAlt": "Screenshot von {title}",
+    "items": {
+      "ai-movie-recommender": {
+        "title": "AI Movie Recommender",
+        "kind": "Produkt",
+        "description": "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
+        "role": "Full-Stack Entwicklung",
+        "features": [
+          "KI-gestützte Filmempfehlungen mit OpenAI API",
+          "Stimmungsbasierte Suche mit 8 verschiedenen emotionalen Zuständen",
+          "Firebase-Authentifizierung für Benutzerverwaltung",
+          "Favoritenverwaltung mit Firestore-Datenbank",
+          "Mehrsprachige Unterstützung (Englisch & Deutsch)",
+          "Dark/Light Theme mit persistenter Speicherung",
+          "Responsives Design für alle Geräte",
+          "TMDB API-Integration für Filmdaten"
+        ],
+        "technical": [
+          "Entwickelt mit React 19 und TypeScript für Typsicherheit",
+          "Vite für schnelle Entwicklung und optimierte Builds",
+          "Custom CSS mit wiederverwendbaren UI-Komponenten",
+          "Express Server für OpenAI API-Integration",
+          "Firebase-Services für Authentifizierung und Datenspeicherung",
+          "Framer Motion für flüssige Animationen",
+          "Umfassende Tests mit Vitest",
+          "Vercel-Deployment mit Serverless-Funktionen"
+        ]
+      },
+      "frontend-toolkit": {
+        "title": "Frontend Toolkit",
+        "kind": "Tool",
+        "description": "Datenschutzfreundliche Sammlung mit über 21 Entwickler-Tools, darunter JSON-Formatter, UUID-Generator und Base64-Encoder - komplett clientseitig.",
+        "role": "Full-Stack Entwicklung & Design",
+        "features": [
+          "JSON Formatter - JSON validieren, verschönern und formatieren mit Syntax-Hervorhebung",
+          "UUID Generator - Eindeutige Kennungen mit Unterstützung für v1, v4 und v7 erstellen",
+          "Base64 Encoder/Decoder - Base64-Strings mit MIME-Unterstützung kodieren und dekodieren",
+          "Timestamp Converter - Zwischen Unix-Timestamps und lesbaren Daten konvertieren",
+          "QR Code Generator - Anpassbare QR-Codes für Text oder URLs erstellen",
+          "Text Diff Checker - Texte mit zeilenweiser Differenzvisualisierung vergleichen",
+          "Hash Generator - MD5-, SHA-1-, SHA-256- und SHA-512-Hashes generieren",
+          "URL Encoder/Decoder - URL-Parameter sicher kodieren und dekodieren",
+          "Color Converter - Zwischen HEX-, RGB-, HSL-Farbformaten konvertieren",
+          "Lorem Ipsum Generator - Platzhaltertext für Designs generieren",
+          "Markdown Preview - Live-Vorschau von Markdown mit Syntax-Hervorhebung",
+          "CSS Minifier - CSS-Code komprimieren, um Dateigröße zu reduzieren",
+          "JavaScript Minifier - JavaScript-Code für Produktion minimieren",
+          "Password Generator - Sichere Passwörter mit benutzerdefinierten Optionen erstellen",
+          "Image Compressor - Bildgrößen reduzieren bei gleichbleibender Qualität",
+          "CSS Unit Converter - Zwischen px, rem, em und anderen CSS-Einheiten konvertieren",
+          "Regex Tester - Reguläre Ausdrücke mit Live-Matching testen und debuggen",
+          "JWT Decoder - JSON Web Tokens dekodieren und inspizieren",
+          "HTML Entity Encoder - Sonderzeichen in HTML-Entitäten umwandeln",
+          "Case Converter - Text zwischen verschiedenen Schreibweisen transformieren"
+        ],
+        "technical": [
+          "Next.js 15 App Router für optimale Performance",
+          "React 19 mit TypeScript für typsichere Entwicklung",
+          "Custom CSS mit benutzerdefinierten CSS-Variablen",
+          "SEO-optimiert mit strukturierten Daten und Metadaten",
+          "Dark Mode mit localStorage-Persistenz",
+          "Vollständig responsiv und mobilfreundlich",
+          "Kein Backend - alle Tools laufen im Browser",
+          "WCAG AA-konform für Barrierefreiheit"
+        ]
+      },
+      "portfolio-2026": {
+        "title": "Portfolio 2026",
+        "kind": "Experiment",
+        "description": "Dieses Portfolio: eine einzige Seite, auf der sich die Bereiche wie Schubladen über die Seite schieben. Zweisprachig, tastaturbedienbar und ohne UI-Framework gebaut.",
+        "role": "Konzept, Design & Entwicklung",
+        "features": [
+          "Alle Bereiche auf einer Seite, geöffnet über eine Reiter-Navigation",
+          "Zweisprachig (Deutsch und Englisch) mit eigenem Locale-Routing",
+          "Vollständig per Tastatur und Screenreader bedienbar",
+          "Kontaktformular mit Honeypot, Zeitprüfung und E-Mail-Versand"
+        ],
+        "technical": [
+          "Next.js App Router mit React 19 und TypeScript",
+          "CSS Modules und Design-Tokens statt Utility-Framework",
+          "Tests mit Vitest und Testing Library, inklusive axe-Prüfung",
+          "Kontakt-API als Route Handler mit Resend"
+        ]
+      }
+    }
+  },
+  "stack": {
+    "kicker": "03 / Stack",
+    "heading": "Womit ich arbeite",
+    "groupsLabel": "Stack-Bereiche",
+    "legendDaily": "Weiß = täglich im Einsatz",
+    "legendComfortable": "Hellblau = sicher im Umgang",
+    "groups": [
+      {
+        "title": "Core",
+        "core": "React · Next.js · TypeScript",
+        "more": "· JavaScript (ES2023) · Vite",
+        "detail": "Skalierbare Webanwendungen mit dem Next.js App Router, durchgängig typisiert mit TypeScript. Über 7 Jahre Frontend-Erfahrung, davon 4 Jahre mit Schwerpunkt React."
+      },
+      {
+        "title": "Daten",
+        "core": "TanStack Query · Redux",
+        "more": "· REST-APIs · Firebase",
+        "detail": "API-Integration, Caching und Datenkonsistenz: Server-State und UI-State sauber getrennt. Bei NetWorld habe ich TanStack Query eingeführt, um die API-Struktur zu verbessern."
+      },
+      {
+        "title": "UI",
+        "core": "Custom CSS · CSS Modules",
+        "more": "· Design Systems · Figma · Storybook",
+        "detail": "Eigene Design-Systeme ohne Framework-Ballast: CSS-Variablen, responsive Layouts und zugängliche Komponenten, abgestimmt mit UX/UI-Design."
+      },
+      {
+        "title": "KI",
+        "core": "OpenAI API · KI-gestützte React-Apps",
+        "more": "· Express als API-Brücke",
+        "detail": "KI-Features, die im Produkt funktionieren: von der automatisierten Erstellung von Lehrmaterialien bis zu stimmungsbasierten Filmempfehlungen."
+      },
+      {
+        "title": "Qualität",
+        "core": "Vitest · Testing Library · Playwright",
+        "more": "· Core Web Vitals · SEO · WCAG",
+        "detail": "Tests für Verhalten statt Implementierungsdetails, Barrierefreiheit von Anfang an und Performance als Feature bei hochperformanten Next.js-Seiten."
+      },
+      {
+        "title": "Workflow",
+        "core": "Git · CI/CD · DevOps-Workflows",
+        "more": "· Vercel · Shopify-Integration",
+        "detail": "Enge Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern, kurze Iterationen und automatisierte Checks."
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "04 / Erfahrung",
+    "heading": "Stationen",
+    "openCv": "Vollständigen Lebenslauf ansehen",
+    "present": "heute",
+    "jobs": [
+      {
+        "title": "Frontend Engineer",
+        "company": "NetWorld",
+        "location": "Berlin",
+        "period": "10.2023 – heute",
+        "highlightsBold": [
+          "SaaS-Frontend",
+          "Performance & SEO",
+          "KI-Features",
+          "State & Data Management"
+        ],
+        "highlightsRest": [
+          "Entwicklung einer webbasierten Plattform für Seminar- und Teilnehmermanagement (React, TypeScript, TanStack Query)",
+          "Umsetzung hochperformanter Next.js-Produktseiten (Core Web Vitals, SEO) inkl. Shopify-Integration",
+          "Konzeption und Entwicklung einer KI-gestützten React-Anwendung zur automatisierten Erstellung von Lehrmaterialien",
+          "Einführung von TanStack Query zur Verbesserung von API-Struktur, Caching und Datenkonsistenz"
+        ]
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "NEW.EGO",
+        "location": "Berlin",
+        "period": "10.2018 – 01.2023",
+        "highlightsBold": [
+          "Responsive Frontends",
+          "CMS-Komponenten",
+          "Webprojekte"
+        ],
+        "highlightsRest": [
+          "Entwicklung und Wartung responsiver Frontends nach Designvorgaben inklusive SEO-, Performance- und Mobile-Optimierung",
+          "Umsetzung individueller CMS-Komponenten mit TYPO3 und WordPress, inkl. Datenbankanbindung und mehrsprachiger Inhalte",
+          "Mitarbeit an über 25 Webprojekten in verschiedenen Branchen (Automobil, Finanzen, Bildung, Immobilien)"
+        ]
+      },
+      {
+        "title": "Jr. Frontend Developer",
+        "company": "mb Support",
+        "location": "Regensburg",
+        "period": "01.2016 – 03.2018",
+        "highlightsBold": [
+          "Webanwendungen",
+          "OCR-Produkt"
+        ],
+        "highlightsRest": [
+          "Entwicklung von Desktop- und mobilen Webanwendungen mit Fokus auf Usability, Interaktion und UI-Komponenten",
+          "Mitentwicklung eines OCR-basierten Produkts zur Dokumentendigitalisierung und Erstellung interaktiver Workflows in Oracle APEX"
+        ]
+      },
+      {
+        "title": "Praktikant ITM",
+        "company": "Daimler AG",
+        "location": "Stuttgart",
+        "period": "02.2013 – 08.2013",
+        "highlightsBold": [
+          "Austauschplattform",
+          "Hackathon"
+        ],
+        "highlightsRest": [
+          "Mitentwicklung einer Austauschplattform zur Optimierung der Zusammenarbeit mit Offshore Entwicklern auf Basis von MS SharePoint",
+          "2. Platz beim ITM Hackathon mit einer Work-Life-Balance-App"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "heading": "Ausbildung",
+    "degrees": [
+      {
+        "degree": "B.A. Bachelor of Arts",
+        "institution": "Universität Regensburg",
+        "location": "Regensburg",
+        "period": "11.2011 – 12.2015",
+        "field": "Medieninformatik, Informationswissenschaft"
+      },
+      {
+        "degree": "Abitur",
+        "institution": "Erasmus-Grasser-Gymnasium",
+        "location": "München",
+        "period": "2011",
+        "field": "Englisch, Wirtschaft & Recht"
+      }
+    ]
+  },
+  "cv": {
+    "label": "Lebenslauf",
+    "title": "Lebenslauf · Julian Orth",
+    "profile": "Profil",
+    "experience": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Skills",
+    "close": "Lebenslauf schließen",
+    "print": "Drucken",
+    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript und arbeite routiniert mit modernen Frontend-Tools wie TanStack Query, Redux, Custom CSS und DevOps-Workflows. Dazu kommt Erfahrung mit KI-gestützten Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
+    "skillGroups": {
+      "languages": "Sprachen",
+      "languagesValue": "TypeScript, JavaScript (ES2023)",
+      "frameworks": "Frameworks",
+      "frameworksValue": "React, Next.js",
+      "styling": "Styling",
+      "stylingValue": "Custom CSS, CSS Modules, Design Systems",
+      "tools": "Tools",
+      "toolsValue": "Vite, Git, Figma, Storybook",
+      "testing": "Testing",
+      "testingValue": "Vitest, Playwright, Testing Library"
+    }
+  },
+  "contact": {
+    "heading": "Fragen, Projekte, Austausch?",
+    "headingAccent": "Schreib mir.",
+    "directLabel": "Oder direkt",
+    "copyEmail": "E-Mail kopieren",
+    "copied": "Kopiert",
+    "cv": "Lebenslauf ansehen",
+    "emailSubject": "Anfrage von deinem Portfolio",
+    "successFollowUp": "Ich melde mich zeitnah bei dir.",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Dein Name",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "name@mail.de",
+      "messageLabel": "Nachricht",
+      "messagePlaceholder": "Beschreibe kurz dein Anliegen.",
+      "honeypotLabel": "Website",
+      "directEmailLabel": "Direkt per E-Mail:",
+      "submit": "Nachricht senden",
+      "sending": "Wird gesendet...",
+      "successTitle": "Nachricht gesendet",
+      "success": "Danke. Deine Nachricht ist angekommen und ich melde mich zeitnah.",
+      "newMessage": "Neue Nachricht schicken",
+      "error": "Senden fehlgeschlagen. Bitte versuche es in einem Moment erneut.",
+      "errors": {
+        "nameRequired": "Bitte gib deinen Namen ein.",
+        "emailRequired": "Bitte gib deine E-Mail-Adresse ein.",
+        "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+        "messageRequired": "Bitte gib eine Nachricht ein.",
+        "messageTooLong": "Bitte halte deine Nachricht unter 1500 Zeichen.",
+        "tooFast": "Bitte warte kurz, bevor du erneut sendest."
+      }
+    }
+  },
+  "projectDetail": {
+    "notFound": "Projekt nicht gefunden",
+    "backToProjects": "Zurück zu Projekten",
+    "liveDemo": "Live Demo",
+    "viewCode": "Code ansehen",
+    "projectDetails": "Projektdetails",
+    "year": "Jahr",
+    "role": "Rolle",
+    "technologies": "Technologien",
+    "keyFeatures": "Hauptmerkmale",
+    "technicalImplementation": "Technische Umsetzung",
+    "projectImages": "Screenshots",
+    "bottomHeading": "Interessiert an diesem Projekt?",
+    "bottomCopy": "Schau dir die Live-Demo an oder sieh dir den Quellcode an",
+    "visitLiveSite": "Live-Site besuchen",
+    "viewOnGitHub": "Auf GitHub ansehen"
+  },
+  "lightbox": {
+    "openImage": "Screenshot öffnen",
+    "close": "Lightbox schließen",
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild"
+  },
+  "privacy": {
+    "meta": {
+      "title": "Datenschutzerklärung | Julian Orth",
+      "description": "Datenschutzerklärung und Informationen zur Datenverarbeitung"
+    },
+    "title": "Datenschutzerklärung",
+    "section1": "1. Datenschutz auf einen Blick",
+    "section1a": "Allgemeine Hinweise",
+    "section1aBody": "Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen entnehmen Sie dieser Datenschutzerklärung.",
+    "section1b": "Datenerfassung auf dieser Website",
+    "q1": "Wer ist verantwortlich für die Datenerfassung auf dieser Website?",
+    "a1": "Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten finden Sie im Abschnitt 'Hinweis zur verantwortlichen Stelle'.",
+    "q2": "Wie erfassen wir Ihre Daten?",
+    "a2": "Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen, z. B. durch Eingaben in ein Kontaktformular. Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten wie Browser, Betriebssystem oder Uhrzeit des Seitenaufrufs.",
+    "q3": "Wofür nutzen wir Ihre Daten?",
+    "a3": "Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden.",
+    "q4": "Welche Rechte haben Sie bezüglich Ihrer Daten?",
+    "a4": "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten. Sie haben außerdem ein Recht auf Berichtigung oder Löschung dieser Daten, auf Widerruf einer erteilten Einwilligung sowie unter bestimmten Voraussetzungen auf Einschränkung der Verarbeitung. Zusätzlich steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.",
+    "section2": "2. Hosting",
+    "section2b": "Externes Hosting",
+    "section2p1": "Diese Website wird extern gehostet. Die personenbezogenen Daten, die auf dieser Website erfasst werden, können auf den Servern des Hosters gespeichert werden. Hierbei kann es sich insbesondere um IP-Adressen, Kontaktanfragen sowie Meta- und Kommunikationsdaten handeln.",
+    "section2p2": "Das externe Hosting erfolgt zum Zwecke der Vertragserfüllung gegenüber potenziellen und bestehenden Kunden (Art. 6 Abs. 1 lit. b DSGVO) und im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots (Art. 6 Abs. 1 lit. f DSGVO). Sofern eine Einwilligung abgefragt wurde, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TTDSG.",
+    "section2p3": "Der Hoster verarbeitet Ihre Daten nur insoweit, wie dies zur Erfüllung seiner Leistungspflichten erforderlich ist und befolgt unsere Weisungen.",
+    "section3": "3. Allgemeine Hinweise und Pflichtinformationen",
+    "section3a": "Datenschutz",
+    "section3aP1": "Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.",
+    "section3aP2": "Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Wir weisen darauf hin, dass die Datenübertragung im Internet Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.",
+    "section3b": "Hinweis zur verantwortlichen Stelle",
+    "section3bP1": "Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:",
+    "section3bP2": "Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet.",
+    "section3c": "Speicherdauer",
+    "section3cBody": "Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck der Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung widerrufen, werden Ihre Daten gelöscht, sofern keine anderen rechtlich zulässigen Gründe für die Speicherung bestehen.",
+    "section3d": "Widerruf Ihrer Einwilligung zur Datenverarbeitung",
+    "section3dBody": "Viele Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.",
+    "section3e": "SSL- bzw. TLS-Verschlüsselung",
+    "section3eBody": "Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an 'https://' und dem Schloss-Symbol in der Browserzeile.",
+    "section4": "4. Datenerfassung auf dieser Website",
+    "section4a": "Server-Logdateien",
+    "section4aP1": "Der Provider der Seiten erhebt und speichert automatisch Informationen in Server-Logdateien, die Ihr Browser automatisch übermittelt.",
+    "logItems": [
+      "Browsertyp und Browserversion",
+      "verwendetes Betriebssystem",
+      "Referrer URL",
+      "Hostname des zugreifenden Rechners",
+      "Uhrzeit der Serveranfrage",
+      "IP-Adresse"
+    ],
+    "section4aP2": "Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.",
+    "subject": "Datenschutz",
+    "emailLabel": "E-Mail:"
+  },
+  "imprint": {
+    "meta": {
+      "title": "Impressum | Julian Orth",
+      "description": "Impressum und rechtliche Hinweise"
+    },
+    "title": "Impressum",
+    "infoTitle": "Angaben gemäß § 5 TMG",
+    "contactTitle": "Kontakt",
+    "responsibleTitle": "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV",
+    "euTitle": "EU-Streitschlichtung",
+    "euBody": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
+    "euFoot": "Unsere E-Mail-Adresse finden Sie oben im Impressum.",
+    "arbitrationTitle": "Verbraucherstreitbeilegung / Universalschlichtungsstelle",
+    "arbitrationBody": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+    "liabilityContentTitle": "Haftung für Inhalte",
+    "liabilityContentP1": "Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.",
+    "liabilityContentP2": "Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.",
+    "liabilityLinksTitle": "Haftung für Links",
+    "liabilityLinksP1": "Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.",
+    "liabilityLinksP2": "Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.",
+    "copyrightTitle": "Urheberrecht",
+    "copyrightP1": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.",
+    "copyrightP2": "Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.",
+    "subject": "Impressum",
+    "emailLabel": "E-Mail:"
   }
 }

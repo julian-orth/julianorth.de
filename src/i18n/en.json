@@ -13,10 +13,10 @@
     "toggleTheme": "Toggle theme"
   },
   "footer": {
-    "copyright": "© {year} Julian Orth · Frontend Engineer, Munich",
+    "copyright": "© {year} Julian Orth",
     "tools": "Built with Next.js, TypeScript, and custom CSS.",
     "imprint": "Imprint",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy"
   },
   "page": {
     "roleLine": "Frontend Engineer (React/TypeScript) · Munich",
@@ -397,7 +397,10 @@
           "company": "mb Support",
           "location": "Regensburg",
           "period": "01.2016 – 03.2018",
-          "highlightsBold": ["Web Applications", "OCR Product"],
+          "highlightsBold": [
+            "Web Applications",
+            "OCR Product"
+          ],
           "highlightsRest": [
             "Development of desktop and mobile web applications focusing on usability, interaction, and UI components",
             "Co-development of an OCR-based product for document digitization and creation of interactive workflows in Oracle APEX"
@@ -408,7 +411,10 @@
           "company": "Daimler AG",
           "location": "Stuttgart",
           "period": "02.2013 – 08.2013",
-          "highlightsBold": ["Exchange Platform", "Hackathon"],
+          "highlightsBold": [
+            "Exchange Platform",
+            "Hackathon"
+          ],
           "highlightsRest": [
             "Co-development of an exchange platform to optimize collaboration with offshore developers based on MS SharePoint",
             "2nd place at the ITM Hackathon with a Work-Life-Balance app"
@@ -436,5 +442,452 @@
         }
       ]
     }
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "homeLink": "Home",
+    "backHome": "Back to home",
+    "language": {
+      "label": "Choose language",
+      "names": {
+        "de": "German",
+        "en": "English"
+      },
+      "switchTo": "Switch to {language}"
+    }
+  },
+  "stage": {
+    "label": "Home",
+    "role": "Frontend Engineer · React / TypeScript",
+    "location": "Munich, DE",
+    "headlineLead": "I build interfaces that",
+    "headlineAccent": "feel right.",
+    "facts": {
+      "stack": {
+        "label": "Core stack",
+        "value": "React, Next.js, TypeScript"
+      },
+      "focus": {
+        "label": "Focus",
+        "value": "Architecture, performance, AI features"
+      },
+      "experience": {
+        "label": "Experience",
+        "value": "7+ years, most recently NetWorld"
+      },
+      "status": {
+        "label": "Status",
+        "value": "Currently in a full-time role"
+      }
+    },
+    "ctaProjects": "View projects",
+    "ctaCv": "View résumé",
+    "hint": "Everything on one page: click a tab to open a section"
+  },
+  "rail": {
+    "label": "Sections",
+    "items": {
+      "projects": "Projects",
+      "stack": "Stack",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
+    "closePanel": "Close {section}"
+  },
+  "projects": {
+    "kicker": "02 / Projects",
+    "heading": "What I've built",
+    "details": "Details",
+    "allProjects": "All projects",
+    "nextProject": "Next project",
+    "counter": "{current} / {total}",
+    "live": "Live",
+    "code": "Code",
+    "caseStudy": "Read case study",
+    "fields": {
+      "role": "My role",
+      "year": "Year",
+      "highlights": "Highlights",
+      "implementation": "Implementation"
+    },
+    "screenshotAlt": "Screenshot of {title}",
+    "items": {
+      "ai-movie-recommender": {
+        "title": "AI Movie Recommender",
+        "kind": "Product",
+        "description": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
+        "role": "Full-stack development",
+        "features": [
+          "AI-powered movie recommendations using OpenAI API",
+          "Mood-based search with 8 different emotional states",
+          "Firebase Authentication for user management",
+          "Favorites management with Firestore database",
+          "Multi-language support (English & German)",
+          "Dark/Light theme with persistent storage",
+          "Responsive design for all devices",
+          "TMDB API integration for movie data"
+        ],
+        "technical": [
+          "Built with React 19 and TypeScript for type safety",
+          "Vite for fast development and optimized builds",
+          "Custom CSS with reusable UI components",
+          "Express server for OpenAI API integration",
+          "Firebase services for auth and data storage",
+          "Framer Motion for smooth animations",
+          "Comprehensive testing with Vitest",
+          "Vercel deployment with serverless functions"
+        ]
+      },
+      "frontend-toolkit": {
+        "title": "Frontend Toolkit",
+        "kind": "Tool",
+        "description": "Privacy-first collection of 21+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder - all client-side.",
+        "role": "Full-stack development & design",
+        "features": [
+          "JSON Formatter - Validate, beautify, and format JSON with syntax highlighting",
+          "UUID Generator - Create unique identifiers with support for v1, v4, and v7",
+          "Base64 Encoder/Decoder - Encode and decode Base64 strings with MIME support",
+          "Timestamp Converter - Convert between Unix timestamps and human-readable dates",
+          "QR Code Generator - Create customizable QR codes for any text or URL",
+          "Text Diff Checker - Compare text with line-by-line difference visualization",
+          "Hash Generator - Generate MD5, SHA-1, SHA-256, and SHA-512 hashes",
+          "URL Encoder/Decoder - Encode and decode URL parameters safely",
+          "Color Converter - Convert between HEX, RGB, HSL color formats",
+          "Lorem Ipsum Generator - Generate placeholder text for designs",
+          "Markdown Preview - Live preview Markdown with syntax highlighting",
+          "CSS Minifier - Compress CSS code to reduce file size",
+          "JavaScript Minifier - Minify JavaScript code for production",
+          "Password Generator - Create secure passwords with custom options",
+          "Image Compressor - Reduce image file sizes while maintaining quality",
+          "CSS Unit Converter - Convert between px, rem, em, and other CSS units",
+          "Regex Tester - Test and debug regular expressions with live matching",
+          "JWT Decoder - Decode and inspect JSON Web Tokens",
+          "HTML Entity Encoder - Convert special characters to HTML entities",
+          "Case Converter - Transform text between different case styles"
+        ],
+        "technical": [
+          "Next.js 15 App Router for optimal performance",
+          "React 19 with TypeScript for type-safe development",
+          "Custom CSS with design tokens and CSS variables",
+          "SEO optimized with structured data and metadata",
+          "Dark mode with localStorage persistence",
+          "Fully responsive and mobile-friendly",
+          "Zero backend - all tools run in browser",
+          "WCAG AA compliant for accessibility"
+        ]
+      },
+      "portfolio-2026": {
+        "title": "Portfolio 2026",
+        "kind": "Experiment",
+        "description": "This portfolio: a single page where sections slide over the page like drawers. Bilingual, keyboard-friendly and built without a UI framework.",
+        "role": "Concept, design & development",
+        "features": [
+          "All sections on one page, opened through a tab navigation",
+          "Bilingual (German and English) with custom locale routing",
+          "Fully operable by keyboard and screen reader",
+          "Contact form with honeypot, timing check and email delivery"
+        ],
+        "technical": [
+          "Next.js App Router with React 19 and TypeScript",
+          "CSS Modules and design tokens instead of a utility framework",
+          "Tests with Vitest and Testing Library, including axe checks",
+          "Contact API as a route handler using Resend"
+        ]
+      }
+    }
+  },
+  "stack": {
+    "kicker": "03 / Stack",
+    "heading": "What I work with",
+    "groupsLabel": "Stack areas",
+    "legendDaily": "White = used daily",
+    "legendComfortable": "Light blue = comfortable with",
+    "groups": [
+      {
+        "title": "Core",
+        "core": "React · Next.js · TypeScript",
+        "more": "· JavaScript (ES2023) · Vite",
+        "detail": "Scalable web applications with the Next.js App Router, typed end to end with TypeScript. 7+ years of frontend experience, 4 of them focused on React."
+      },
+      {
+        "title": "Data",
+        "core": "TanStack Query · Redux",
+        "more": "· REST APIs · Firebase",
+        "detail": "API integration, caching and data consistency: server state and UI state kept apart. At NetWorld I introduced TanStack Query to improve the API structure."
+      },
+      {
+        "title": "UI",
+        "core": "Custom CSS · CSS Modules",
+        "more": "· Design Systems · Figma · Storybook",
+        "detail": "Custom design systems without framework baggage: CSS variables, responsive layouts and accessible components, aligned with UX/UI design."
+      },
+      {
+        "title": "AI",
+        "core": "OpenAI API · AI-powered React apps",
+        "more": "· Express as an API bridge",
+        "detail": "AI features that work inside a product: from automated creation of teaching materials to mood-based movie recommendations."
+      },
+      {
+        "title": "Quality",
+        "core": "Vitest · Testing Library · Playwright",
+        "more": "· Core Web Vitals · SEO · WCAG",
+        "detail": "Tests for behaviour rather than implementation details, accessibility from the start, and performance as a feature on high-performance Next.js pages."
+      },
+      {
+        "title": "Workflow",
+        "core": "Git · CI/CD · DevOps workflows",
+        "more": "· Vercel · Shopify integration",
+        "detail": "Close collaboration with backend, UX/UI design and product owners, short iterations and automated checks."
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "04 / Experience",
+    "heading": "Career",
+    "openCv": "View full résumé",
+    "present": "present",
+    "jobs": [
+      {
+        "title": "Frontend Engineer",
+        "company": "NetWorld",
+        "location": "Berlin",
+        "period": "10.2023 – Present",
+        "highlightsBold": [
+          "SaaS Frontend",
+          "Performance & SEO",
+          "AI Features",
+          "State & Data Management"
+        ],
+        "highlightsRest": [
+          "Developing a web-based platform for seminar and participant management (React, TypeScript, TanStack Query)",
+          "Building high-performance Next.js product pages (Core Web Vitals, SEO) including Shopify integration",
+          "Designing and developing an AI-powered React application for automated creation of educational materials",
+          "Introducing TanStack Query to improve API structure, caching, and data consistency"
+        ]
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "NEW.EGO",
+        "location": "Berlin",
+        "period": "10.2018 – 01.2023",
+        "highlightsBold": [
+          "Responsive Frontends",
+          "CMS Components",
+          "Web Projects"
+        ],
+        "highlightsRest": [
+          "Development and maintenance of responsive frontends following design specifications including SEO, performance, and mobile optimization",
+          "Implementation of custom CMS components with TYPO3 and WordPress, including database integration and multilingual content",
+          "Collaboration on 25+ web projects across various industries (automotive, finance, education, real estate)"
+        ]
+      },
+      {
+        "title": "Jr. Frontend Developer",
+        "company": "mb Support",
+        "location": "Regensburg",
+        "period": "01.2016 – 03.2018",
+        "highlightsBold": [
+          "Web Applications",
+          "OCR Product"
+        ],
+        "highlightsRest": [
+          "Development of desktop and mobile web applications focusing on usability, interaction, and UI components",
+          "Co-development of an OCR-based product for document digitization and creation of interactive workflows in Oracle APEX"
+        ]
+      },
+      {
+        "title": "Internship ITM",
+        "company": "Daimler AG",
+        "location": "Stuttgart",
+        "period": "02.2013 – 08.2013",
+        "highlightsBold": [
+          "Exchange Platform",
+          "Hackathon"
+        ],
+        "highlightsRest": [
+          "Co-development of an exchange platform to optimize collaboration with offshore developers based on MS SharePoint",
+          "2nd place at the ITM Hackathon with a Work-Life-Balance app"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education",
+    "degrees": [
+      {
+        "degree": "B.A. Bachelor of Arts",
+        "institution": "University of Regensburg",
+        "location": "Regensburg",
+        "period": "11.2011 – 12.2015",
+        "field": "Media Informatics, Information Science"
+      },
+      {
+        "degree": "Abitur (High School Diploma)",
+        "institution": "Erasmus-Grasser-Gymnasium",
+        "location": "Munich",
+        "period": "2011",
+        "field": "English, Economics & Law"
+      }
+    ]
+  },
+  "cv": {
+    "label": "Résumé",
+    "title": "Résumé · Julian Orth",
+    "profile": "Profile",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "close": "Close résumé",
+    "print": "Print",
+    "summary": "Frontend Engineer with more than 7 years of experience across product and agency environments, including 4 years with a clear focus on React. I build scalable web applications with React, Next.js, and TypeScript and work confidently with modern frontend tools such as TanStack Query, Redux, Vitest, and DevOps workflows. I also have experience integrating AI-powered features and APIs and working closely with backend teams, UX/UI design, and product owners.",
+    "skillGroups": {
+      "languages": "Languages",
+      "languagesValue": "TypeScript, JavaScript (ES2023)",
+      "frameworks": "Frameworks",
+      "frameworksValue": "React, Next.js",
+      "styling": "Styling",
+      "stylingValue": "Custom CSS, CSS Modules, Design Systems",
+      "tools": "Tools",
+      "toolsValue": "Vite, Git, Figma, Storybook",
+      "testing": "Testing",
+      "testingValue": "Vitest, Playwright, Testing Library"
+    }
+  },
+  "contact": {
+    "heading": "Questions, projects, a chat?",
+    "headingAccent": "Write to me.",
+    "directLabel": "Or directly",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "cv": "View résumé",
+    "emailSubject": "Inquiry from your portfolio",
+    "successFollowUp": "I'll get back to you soon.",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "name@mail.com",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Briefly describe your request.",
+      "honeypotLabel": "Website",
+      "directEmailLabel": "Direct email:",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "successTitle": "Message sent",
+      "success": "Thanks. Your message came through and I’ll get back to you soon.",
+      "newMessage": "Send a new message",
+      "error": "Sending failed. Please try again in a moment.",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "emailRequired": "Please enter your email address.",
+        "invalidEmail": "Please enter a valid email address.",
+        "messageRequired": "Please enter a message.",
+        "messageTooLong": "Please keep your message under 1500 characters.",
+        "tooFast": "Please wait a moment before sending again."
+      }
+    }
+  },
+  "projectDetail": {
+    "notFound": "Project not found",
+    "backToProjects": "Back to Projects",
+    "liveDemo": "Live Demo",
+    "viewCode": "View Code",
+    "projectDetails": "Project Details",
+    "year": "Year",
+    "role": "Role",
+    "technologies": "Technologies",
+    "keyFeatures": "Key Features",
+    "technicalImplementation": "Technical Implementation",
+    "projectImages": "Screenshots",
+    "bottomHeading": "Interested in this project?",
+    "bottomCopy": "Check out the live demo or explore the source code",
+    "visitLiveSite": "Visit Live Site",
+    "viewOnGitHub": "View on GitHub"
+  },
+  "lightbox": {
+    "openImage": "Open screenshot",
+    "close": "Close lightbox",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy | Julian Orth",
+      "description": "Privacy policy and information on data processing"
+    },
+    "title": "Privacy Policy",
+    "section1": "1. Data protection at a glance",
+    "section1a": "General information",
+    "section1aBody": "The following notes provide a simple overview of what happens to your personal data when you visit this website. Personal data is any data that can identify you personally. Detailed information can be found in this privacy policy.",
+    "section1b": "Data collection on this website",
+    "q1": "Who is responsible for data collection on this website?",
+    "a1": "Data processing on this website is carried out by the website operator. You can find the operator's contact details in the section 'Information about the responsible party'.",
+    "q2": "How do we collect your data?",
+    "a2": "Your data is collected when you provide it to us, for example by entering data in a contact form. Other data is collected automatically, or after your consent, by our IT systems when you visit the website. This mainly includes technical data such as browser, operating system, or time of page access.",
+    "q3": "What do we use your data for?",
+    "a3": "Some data is collected to ensure the error-free provision of the website. Other data may be used to analyze user behavior.",
+    "q4": "What rights do you have regarding your data?",
+    "a4": "You have the right at any time to receive information free of charge about the origin, recipient, and purpose of your stored personal data. You also have a right to request correction or deletion of this data, to revoke consent, and under certain conditions to request restriction of processing. You also have the right to lodge a complaint with the competent supervisory authority.",
+    "section2": "2. Hosting",
+    "section2b": "External hosting",
+    "section2p1": "This website is hosted externally. Personal data collected on this website may be stored on the servers of the hosting provider. This may include IP addresses, contact requests, and meta and communication data.",
+    "section2p2": "External hosting is carried out for the purpose of fulfilling contracts with potential and existing customers (Art. 6 para. 1 lit. b GDPR) and in the interest of secure, fast, and efficient provision of our online offering (Art. 6 para. 1 lit. f GDPR). If consent was requested, processing takes place on the basis of Art. 6 para. 1 lit. a GDPR and section 25 para. 1 TTDSG.",
+    "section2p3": "The host will process your data only to the extent required to fulfill its service obligations and will follow our instructions.",
+    "section3": "3. General notes and mandatory information",
+    "section3a": "Data protection",
+    "section3aP1": "The operators of this website take the protection of your personal data very seriously. We treat your personal data confidentially and in accordance with legal data protection regulations and this privacy policy.",
+    "section3aP2": "When you use this website, various personal data is collected. Please note that data transmission on the Internet can have security gaps. Complete protection from third-party access is not possible.",
+    "section3b": "Information about the responsible party",
+    "section3bP1": "The responsible party for data processing on this website is:",
+    "section3bP2": "The responsible party is the natural or legal person who alone or jointly with others decides on the purposes and means of processing personal data.",
+    "section3c": "Storage duration",
+    "section3cBody": "Unless a more specific storage period has been stated in this privacy policy, your personal data remains with us until the purpose for data processing no longer applies. If you assert a justified request for deletion or revoke your consent, your data will be deleted unless other legally permissible reasons for storage exist.",
+    "section3d": "Revocation of your consent to data processing",
+    "section3dBody": "Many data processing operations are only possible with your express consent. You can revoke consent already given at any time with effect for the future.",
+    "section3e": "SSL or TLS encryption",
+    "section3eBody": "For security reasons and to protect confidential content, this site uses SSL or TLS encryption. You can recognize an encrypted connection by 'https://' and the lock icon in your browser bar.",
+    "section4": "4. Data collection on this website",
+    "section4a": "Server log files",
+    "section4aP1": "The provider of the pages automatically collects and stores information in server log files that your browser automatically transmits.",
+    "logItems": [
+      "Browser type and browser version",
+      "Operating system used",
+      "Referrer URL",
+      "Host name of the accessing computer",
+      "Time of the server request",
+      "IP address"
+    ],
+    "section4aP2": "This data is not merged with other data sources. Collection is based on Art. 6 para. 1 lit. f GDPR.",
+    "subject": "Privacy",
+    "emailLabel": "Email:"
+  },
+  "imprint": {
+    "meta": {
+      "title": "Imprint | Julian Orth",
+      "description": "Imprint and legal information"
+    },
+    "title": "Imprint",
+    "infoTitle": "Information according to § 5 TMG",
+    "contactTitle": "Contact",
+    "responsibleTitle": "Responsible for content according to § 55 Abs. 2 RStV",
+    "euTitle": "EU Dispute Resolution",
+    "euBody": "The European Commission provides a platform for online dispute resolution (ODR):",
+    "euFoot": "You can find our email address at the top of this imprint.",
+    "arbitrationTitle": "Consumer Dispute Resolution / Universal Arbitration Board",
+    "arbitrationBody": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+    "liabilityContentTitle": "Liability for Content",
+    "liabilityContentP1": "As a service provider, we are responsible for our own content on these pages in accordance with § 7 Abs.1 TMG under general law. However, according to §§ 8 to 10 TMG, we are not obliged as a service provider to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.",
+    "liabilityContentP2": "Obligations to remove or block the use of information under general law remain unaffected. However, liability in this regard is only possible from the point in time at which a concrete infringement of law becomes known. If we become aware of any such infringements, we will remove this content immediately.",
+    "liabilityLinksTitle": "Liability for Links",
+    "liabilityLinksP1": "Our website contains links to external third-party websites, over whose contents we have no control. Therefore, we cannot assume any liability for such external contents. The respective provider or operator of the linked pages is always responsible for the contents of those pages. The linked pages were checked for possible legal violations at the time of linking. Illegal contents were not recognizable at the time of linking.",
+    "liabilityLinksP2": "Permanent monitoring of the contents of linked pages is not reasonable without concrete evidence of a violation. If we become aware of any infringements, we will remove such links immediately.",
+    "copyrightTitle": "Copyright",
+    "copyrightP1": "The contents and works created by the site operators on these pages are subject to German copyright law. Duplication, processing, distribution, and any type of exploitation outside the limits of copyright require the written consent of the respective author or creator. Downloads and copies of this site are only permitted for private, non-commercial use.",
+    "copyrightP2": "Insofar as the contents on this site were not created by the operator, third-party copyrights are respected. In particular, third-party contents are marked as such. Should you nevertheless become aware of a copyright infringement, please notify us accordingly. If we become aware of any infringements, we will remove such contents immediately.",
+    "subject": "Imprint",
+    "emailLabel": "Email:"
   }
 }
