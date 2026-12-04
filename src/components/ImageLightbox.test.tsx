@@ -4,13 +4,11 @@ import "@testing-library/jest-dom/vitest";
 import ImageLightbox from "./ImageLightbox";
 
 const mockLocaleText = {
-  page: {
-    lightbox: {
-      openImage: "Open screenshot",
-      close: "Close lightbox",
-      previous: "Previous image",
-      next: "Next image",
-    },
+  lightbox: {
+    openImage: "Open screenshot",
+    close: "Close lightbox",
+    previous: "Previous image",
+    next: "Next image",
   },
 };
 

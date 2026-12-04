@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { useLocaleContext } from "../app/[locale]/LocaleContext";
+import { useLocaleContext } from "@/app/[locale]/LocaleContext";
+import styles from "./ImageLightbox.module.css";
 
 interface ImageLightboxProps {
   images: string[];
@@ -72,72 +73,68 @@ export default function ImageLightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/95 dark:bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
+      className={styles.backdrop}
       role="dialog"
       aria-modal="true"
+      aria-label={title}
       onClick={onClose}
     >
-      {/* Close button */}
       <button
+        type="button"
         onClick={(event) => {
           event.stopPropagation();
           onClose();
         }}
-        className="absolute top-4 right-4 p-2 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-        aria-label={t.page.lightbox.close}
+        className={`${styles.control} ${styles.close}`}
+        aria-label={t.lightbox.close}
+        autoFocus
       >
-        <X className="w-6 h-6 text-gray-900 dark:text-white" />
+        <X size={22} aria-hidden="true" />
       </button>
 
-      {/* Navigation buttons */}
       {imageCount > 1 && (
         <>
           <button
-            onClick={(e) => {
-              e.stopPropagation();
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
               goToPrevious();
             }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-            aria-label={t.page.lightbox.previous}
+            className={`${styles.control} ${styles.previous}`}
+            aria-label={t.lightbox.previous}
           >
-            <ChevronLeft className="w-6 h-6 text-gray-900 dark:text-white" />
+            <ChevronLeft size={24} aria-hidden="true" />
           </button>
           <button
-            onClick={(e) => {
-              e.stopPropagation();
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
               goToNext();
             }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 rounded-full transition-colors z-10"
-            aria-label={t.page.lightbox.next}
+            className={`${styles.control} ${styles.next}`}
+            aria-label={t.lightbox.next}
           >
-            <ChevronRight className="w-6 h-6 text-gray-900 dark:text-white" />
+            <ChevronRight size={24} aria-hidden="true" />
           </button>
+          <div className={styles.counter}>
+            {activeIndex + 1} / {imageCount}
+          </div>
         </>
       )}
 
-      {/* Image counter */}
-      {imageCount > 1 && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-gray-200 dark:bg-white/10 backdrop-blur-md rounded-full text-gray-900 dark:text-white text-sm z-10">
-          {activeIndex + 1} / {imageCount}
-        </div>
-      )}
-
-      {/* Main image */}
       <div
-        className="relative max-w-7xl w-full h-full flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}
+        className={styles.stage}
+        onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative w-full h-full flex items-center justify-center">
-          <Image
-            src={images[activeIndex]}
-            alt={`${title} screenshot ${activeIndex + 1}`}
-            width={1920}
-            height={1080}
-            sizes="100vw"
-            className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-lg shadow-2xl"
-            priority
-          />
-        </div>
+        <Image
+          src={images[activeIndex]}
+          alt={`${title} screenshot ${activeIndex + 1}`}
+          width={1920}
+          height={1080}
+          sizes="100vw"
+          className={styles.image}
+          priority
+        />
       </div>
     </div>
   );
