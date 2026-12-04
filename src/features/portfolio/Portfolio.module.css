@@ -1,0 +1,430 @@
+/* ---------- Shell: dark backdrop, rounded frame, tab rail ---------- */
+
+.shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 640px;
+  padding: 16px 0 16px 16px;
+  background: var(--night);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-frame) 0 0 var(--radius-frame);
+  overflow: hidden;
+  background: #0e0e0e;
+}
+
+/* ---------- Stage (the "home" surface) ---------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--page-gutter);
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  transform-origin: 20% 50%;
+  transition:
+    transform 0.7s var(--ease-drawer),
+    filter 0.7s ease,
+    border-radius 0.7s ease;
+}
+
+.stageBack {
+  transform: scale(0.94) translateX(-2%);
+  filter: brightness(0.55) saturate(0.8);
+  border-radius: var(--radius-frame);
+}
+
+.stageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.stageIdentity strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.stageMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.stageBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+
+.headline {
+  max-width: var(--content-max);
+  font-size: clamp(36px, 5vw, 78px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.headline em {
+  font-family: var(--font-serif-stack);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  max-width: var(--content-max);
+  border-top: 2px solid var(--ink);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 20px 0 0;
+}
+
+.fact dt {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.fact dd {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stageFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.stageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hint {
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Buttons shared by stage and panels ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+.pill:hover {
+  opacity: 0.85;
+}
+
+.pillSolid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pillOutline {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------- Scrim: click target around an open panel ---------- */
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.scrimActive {
+  pointer-events: auto;
+}
+
+/* ---------- Drawers ---------- */
+
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(1060px, calc(100% - 96px));
+  overflow: hidden;
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  transform: translateX(104%);
+  transition:
+    transform var(--duration-drawer) var(--ease-drawer),
+    box-shadow var(--duration-drawer) ease;
+}
+
+.drawerOpen {
+  transform: none;
+  box-shadow: -40px 0 80px rgba(0, 0, 0, 0.45);
+}
+
+.drawer[data-panel="projects"] {
+  --panel-bg: var(--panel-projects);
+  --panel-fg: var(--ink);
+  --focus-ring: var(--ink);
+}
+
+.drawer[data-panel="stack"] {
+  --panel-bg: var(--panel-stack);
+  --panel-fg: var(--white);
+  --focus-ring: var(--white);
+}
+
+.drawer[data-panel="experience"] {
+  --panel-bg: var(--panel-experience);
+  --panel-fg: var(--ink);
+  --focus-ring: var(--ink);
+}
+
+.drawer[data-panel="contact"] {
+  --panel-bg: var(--panel-contact);
+  --panel-fg: var(--ink);
+  --focus-ring: var(--ink);
+}
+
+.drawerScroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(24px, 3.4vw, 48px);
+  overflow: auto;
+}
+
+/* Staggered entrance for the direct children of an open drawer. */
+.reveal {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease-out);
+}
+
+.drawerOpen .reveal {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.32s + var(--i, 0) * 0.08s);
+}
+
+/* ---------- Panel header ---------- */
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.panelTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kicker {
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+
+.panelTitle {
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.closeButton {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.closeButton:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------- Rail ---------- */
+
+.rail {
+  flex: 0 0 var(--rail-size);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0 18px 18px 0;
+  background: var(--tab-bg);
+  color: var(--tab-fg);
+  font-size: 17px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg) translateX(10px);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.tab:hover {
+  transform: rotate(180deg) translateX(-4px);
+}
+
+.tabActive {
+  transform: rotate(180deg) translateX(0);
+}
+
+.tab[data-panel="projects"] {
+  --tab-bg: var(--panel-projects);
+  --tab-fg: var(--ink);
+}
+
+.tab[data-panel="stack"] {
+  --tab-bg: var(--panel-stack);
+  --tab-fg: var(--white);
+}
+
+.tab[data-panel="experience"] {
+  --tab-bg: var(--panel-experience);
+  --tab-fg: var(--ink);
+}
+
+.tab[data-panel="contact"] {
+  --tab-bg: var(--panel-contact);
+  --tab-fg: var(--ink);
+}
+
+.tabNumber {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tab:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -4px;
+}
+
+/* ---------- Small screens: rail moves below the frame ---------- */
+
+@media (max-width: 760px) {
+  .shell {
+    flex-direction: column;
+    padding: 12px 0 0 12px;
+  }
+
+  .frame {
+    border-radius: var(--radius-frame) 0 0 0;
+  }
+
+  .stageBack {
+    transform: scale(0.94) translateY(-3%);
+  }
+
+  .drawer {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 90%;
+    transform: translateY(104%);
+  }
+
+  .drawerOpen {
+    transform: none;
+  }
+
+  .rail {
+    flex: 0 0 64px;
+    flex-direction: row;
+  }
+
+  .tab {
+    gap: 6px;
+    padding: 0 4px;
+    border-radius: 0 0 16px 16px;
+    font-size: 14px;
+    writing-mode: horizontal-tb;
+    transform: translateY(-6px);
+  }
+
+  .tab:hover,
+  .tabActive {
+    transform: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+  }
+}
