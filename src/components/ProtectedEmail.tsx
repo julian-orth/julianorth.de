@@ -1,6 +1,16 @@
 "use client";
 import { type ReactNode } from "react";
 
+const EMAIL_CHAR_CODES = [
+  107, 111, 110, 116, 97, 107, 116, 64, 106, 117, 108, 105, 97, 110, 111, 114,
+  116, 104, 46, 100, 101,
+];
+
+/** Decodes the address at runtime so it never appears in the page source. */
+export function getProtectedEmail(): string {
+  return String.fromCharCode(...EMAIL_CHAR_CODES);
+}
+
 export function ProtectedEmail({
   className,
   children,
@@ -16,11 +26,7 @@ export function ProtectedEmail({
 }) {
   const fallbackLabel = "kontakt [at] julianorth [dot] de";
 
-  const emailCharCodes = [
-    107, 111, 110, 116, 97, 107, 116, 64, 106, 117, 108, 105, 97, 110, 111, 114,
-    116, 104, 46, 100, 101,
-  ];
-  const email = String.fromCharCode(...emailCharCodes);
+  const email = getProtectedEmail();
 
   const mailtoUrl = subject
     ? `mailto:${email}?subject=${encodeURIComponent(subject)}`
