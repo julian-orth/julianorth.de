@@ -108,6 +108,13 @@ export default async function DatenschutzPage({
           </ul>
           <p>{t.section4aP2}</p>
         </section>
+
+        <section className={styles.section}>
+          <h2>{t.section5}</h2>
+          <p>{t.section5p1}</p>
+          <p>{t.section5p2}</p>
+          <p>{t.section5p3}</p>
+        </section>
       </div>
     </PageChrome>
   );
