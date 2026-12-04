@@ -32,17 +32,12 @@
   overflow: auto;
   background: var(--paper);
   color: var(--ink);
-  transform-origin: 20% 50%;
-  transition:
-    transform 0.7s var(--ease-drawer),
-    filter 0.7s ease,
-    border-radius 0.7s ease;
+  transition: filter 0.7s ease;
 }
 
+/* The stage stays full size; panels slide over it and it simply dims. */
 .stageBack {
-  transform: scale(0.94) translateX(-2%);
   filter: brightness(0.55) saturate(0.8);
-  border-radius: var(--radius-frame);
 }
 
 .stageHeader {
@@ -408,10 +403,6 @@
 
   .frame {
     border-radius: var(--radius-frame) var(--radius-frame) 0 0;
-  }
-
-  .stageBack {
-    transform: scale(0.94) translateY(-3%);
   }
 
   .drawer {
