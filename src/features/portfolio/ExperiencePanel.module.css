@@ -1,0 +1,103 @@
+.jobs {
+  display: flex;
+  flex-direction: column;
+}
+
+.job {
+  border-top: 2px solid var(--ink);
+}
+
+.jobHeading {
+  font: inherit;
+}
+
+.jobToggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.period {
+  flex: 0 0 160px;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+
+.role {
+  flex: 1 1 360px;
+  min-width: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.org {
+  color: var(--panel-experience-soft);
+  font-weight: 500;
+}
+
+.toggleIcon {
+  flex: 0 0 auto;
+  align-self: center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.jobOpen .toggleIcon {
+  transform: rotate(45deg);
+}
+
+.jobBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 0 24px 188px;
+  animation: fade-in 0.4s var(--ease-out) both;
+}
+
+.jobBody[hidden] {
+  display: none;
+}
+
+.summary {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.cvButton {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .jobBody {
+    padding-left: 0;
+  }
+}
