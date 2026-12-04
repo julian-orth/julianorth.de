@@ -65,7 +65,9 @@ export function Portfolio() {
     <div className={styles.shell}>
       <div className={styles.frame}>
         <Stage
+          locale={locale as Locale}
           t={t.stage}
+          footer={t.footer}
           receded={anythingOpen}
           onOpenProjects={() => openPanel("projects")}
           onOpenCv={() => setCvOpen(true)}

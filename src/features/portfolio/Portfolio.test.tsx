@@ -29,7 +29,7 @@ describe("Portfolio shell", () => {
     renderPortfolio();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /i build interfaces/i }),
+      screen.getByRole("heading", { level: 1, name: /modern web apps/i }),
     ).toBeInTheDocument();
 
     const rail = screen.getByRole("navigation", { name: "Sections" });

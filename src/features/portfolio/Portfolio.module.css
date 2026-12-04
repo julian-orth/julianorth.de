@@ -117,6 +117,29 @@
   font-weight: 600;
 }
 
+.factLine {
+  display: block;
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+
+.legalLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--ink-muted);
+}
+
+.legalLinks a:hover {
+  color: var(--ink);
+}
+
 .stageFooter {
   display: flex;
   flex-wrap: wrap;
@@ -328,16 +351,20 @@
   font-size: 17px;
   font-weight: 600;
   writing-mode: vertical-rl;
-  transform: rotate(180deg) translateX(10px);
-  transition: transform 0.45s var(--ease-out);
+  transform: rotate(180deg);
+  /* `translate` runs before the rotation, so these are screen directions:
+     tabs rest tucked into the edge and slide left, out over the frame. */
+  translate: 10px 0;
+  transition: translate 0.45s var(--ease-out);
 }
 
 .tab:hover {
-  transform: rotate(180deg) translateX(-4px);
+  translate: -6px 0;
 }
 
-.tabActive {
-  transform: rotate(180deg) translateX(0);
+.tabActive,
+.tabActive:hover {
+  translate: -16px 0;
 }
 
 .tab[data-panel="projects"] {
@@ -376,11 +403,11 @@
 @media (max-width: 760px) {
   .shell {
     flex-direction: column;
-    padding: 12px 0 0 12px;
+    padding: 12px 12px 0;
   }
 
   .frame {
-    border-radius: var(--radius-frame) 0 0 0;
+    border-radius: var(--radius-frame) var(--radius-frame) 0 0;
   }
 
   .stageBack {
@@ -407,15 +434,20 @@
   .tab {
     gap: 6px;
     padding: 0 4px;
-    border-radius: 0 0 16px 16px;
+    border-radius: 16px 16px 0 0;
     font-size: 14px;
     writing-mode: horizontal-tb;
-    transform: translateY(-6px);
+    transform: none;
+    translate: 0 6px;
   }
 
-  .tab:hover,
-  .tabActive {
-    transform: none;
+  .tab:hover {
+    translate: 0 2px;
+  }
+
+  .tabActive,
+  .tabActive:hover {
+    translate: 0 -6px;
   }
 
   .hint {

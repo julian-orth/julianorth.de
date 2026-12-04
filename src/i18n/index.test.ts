@@ -94,8 +94,8 @@ describe("i18n getTranslations", () => {
     });
 
     it("includes the English stage copy used in the UI", () => {
-      expect(en.stage.headlineLead).toBe("I build interfaces that");
-      expect(en.stage.headlineAccent).toBe("feel right.");
+      expect(en.stage.headlineLead).toMatch(/^Modern web apps/);
+      expect(en.stage.headlineAccent).toBe("genuinely help.");
       expect(en.stage.ctaProjects).toBe("View projects");
       expect(en.rail.items.contact).toBe("Contact");
     });

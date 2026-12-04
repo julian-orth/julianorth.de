@@ -1,10 +1,14 @@
 import LocaleSwitch from "@/components/LocaleSwitch";
 import type { Translations } from "@/i18n";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { buildLocalizedPath, type Locale } from "@/i18n/routing";
 import styles from "./Portfolio.module.css";
 
 type StageProps = {
+  locale: Locale;
   t: Translations["stage"];
+  footer: Translations["footer"];
   receded: boolean;
   onOpenProjects: () => void;
   onOpenCv: () => void;
@@ -13,7 +17,14 @@ type StageProps = {
 const FACT_KEYS = ["stack", "focus", "experience", "status"] as const;
 
 /** The home surface: who I am, in one screen. */
-export function Stage({ t, receded, onOpenProjects, onOpenCv }: StageProps) {
+export function Stage({
+  locale,
+  t,
+  footer,
+  receded,
+  onOpenProjects,
+  onOpenCv,
+}: StageProps) {
   return (
     <main
       id="main"
@@ -40,7 +51,13 @@ export function Stage({ t, receded, onOpenProjects, onOpenCv }: StageProps) {
           {FACT_KEYS.map((key) => (
             <div key={key} className={styles.fact}>
               <dt>{t.facts[key].label}</dt>
-              <dd>{t.facts[key].value}</dd>
+              <dd>
+                {t.facts[key].value.map((line) => (
+                  <span key={line} className={styles.factLine}>
+                    {line}
+                  </span>
+                ))}
+              </dd>
             </div>
           ))}
         </dl>
@@ -66,6 +83,15 @@ export function Stage({ t, receded, onOpenProjects, onOpenCv }: StageProps) {
         </div>
         <span className={styles.hint}>{t.hint}</span>
       </footer>
+
+      <nav className={styles.legalLinks} aria-label={footer.legalLabel}>
+        <Link href={buildLocalizedPath(locale, "/impressum")}>
+          {footer.imprint}
+        </Link>
+        <Link href={buildLocalizedPath(locale, "/datenschutz")}>
+          {footer.privacy}
+        </Link>
+      </nav>
     </main>
   );
 }
