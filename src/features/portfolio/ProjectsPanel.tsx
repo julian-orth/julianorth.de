@@ -22,8 +22,6 @@ type ProjectsPanelProps = {
   onOpenDetail: (index: number) => void;
   onCloseDetail: () => void;
   onClose: () => void;
-  /** True while a layer above the drawer (the résumé) has the focus. */
-  suspended: boolean;
 };
 
 const PREVIEW_ITEMS = 3;
@@ -36,25 +34,15 @@ export function ProjectsPanel({
   onOpenDetail,
   onCloseDetail,
   onClose,
-  suspended,
 }: ProjectsPanelProps) {
   const copy = t.projects;
   const detailRef = useRef<HTMLElement>(null);
   const detailOpen = detailIndex !== null;
   const activeIndex = detailIndex ?? 0;
-  useFocusScope(
-    open && detailOpen && !suspended,
-    detailRef,
-    "[data-detail-back]",
-  );
+  useFocusScope(open && detailOpen, detailRef, "[data-detail-back]");
 
   return (
-    <Drawer
-      id="projects"
-      label={t.rail.items.projects}
-      open={open}
-      suspended={suspended}
-    >
+    <Drawer id="projects" label={t.rail.items.projects} open={open}>
       <div
         className={`${shared.drawerScroll} ${styles.list} ${detailOpen ? styles.listDimmed : ""}`}
         inert={detailOpen}

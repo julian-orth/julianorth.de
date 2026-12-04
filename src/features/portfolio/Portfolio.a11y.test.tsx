@@ -1,8 +1,8 @@
-import { cleanup, fireEvent } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import { axe, toHaveNoViolations } from "jest-axe";
-import { railTab, renderPortfolio, stageButton } from "./testUtils";
+import { railTab, renderPortfolio } from "./testUtils";
 
 expect.extend(toHaveNoViolations);
 
@@ -19,7 +19,7 @@ describe("Portfolio accessibility", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it.each(["Projects", "Stack", "Experience", "Contact"])(
+  it.each(["Projects", "Stack", "Résumé", "Contact"])(
     "has no axe violations with the %s panel open",
     async (name) => {
       const { container } = renderPortfolio();
@@ -28,9 +28,11 @@ describe("Portfolio accessibility", () => {
     },
   );
 
-  it("has no axe violations with the résumé open", async () => {
+  it("has no axe violations with the privacy drawer open", async () => {
     const { container } = renderPortfolio();
-    fireEvent.click(stageButton("View résumé"));
+    fireEvent.click(
+      within(screen.getByRole("main")).getByRole("link", { name: "Privacy" }),
+    );
     expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -1,17 +1,20 @@
 import LocaleSwitch from "@/components/LocaleSwitch";
 import type { Translations } from "@/i18n";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { buildLocalizedPath, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { LegalLinks } from "./LegalLinks";
+import type { LegalPanelId } from "./panels";
 import styles from "./Portfolio.module.css";
 
 type StageProps = {
   locale: Locale;
   t: Translations["stage"];
   footer: Translations["footer"];
+  legalLabel: string;
   receded: boolean;
   onOpenProjects: () => void;
-  onOpenCv: () => void;
+  onOpenExperience: () => void;
+  onOpenLegal: (id: LegalPanelId) => void;
 };
 
 const FACT_KEYS = ["stack", "focus", "experience", "status"] as const;
@@ -21,9 +24,11 @@ export function Stage({
   locale,
   t,
   footer,
+  legalLabel,
   receded,
   onOpenProjects,
-  onOpenCv,
+  onOpenExperience,
+  onOpenLegal,
 }: StageProps) {
   return (
     <main
@@ -76,7 +81,7 @@ export function Stage({
           <button
             type="button"
             className={`${styles.pill} ${styles.pillOutline}`}
-            onClick={onOpenCv}
+            onClick={onOpenExperience}
           >
             {t.ctaCv}
           </button>
@@ -84,14 +89,13 @@ export function Stage({
         <span className={styles.hint}>{t.hint}</span>
       </footer>
 
-      <nav className={styles.legalLinks} aria-label={footer.legalLabel}>
-        <Link href={buildLocalizedPath(locale, "/impressum")}>
-          {footer.imprint}
-        </Link>
-        <Link href={buildLocalizedPath(locale, "/datenschutz")}>
-          {footer.privacy}
-        </Link>
-      </nav>
+      <LegalLinks
+        locale={locale}
+        labels={footer}
+        label={legalLabel}
+        className={styles.legalLinks}
+        onOpen={onOpenLegal}
+      />
     </main>
   );
 }

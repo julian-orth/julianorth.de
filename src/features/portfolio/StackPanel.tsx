@@ -10,22 +10,16 @@ import styles from "./StackPanel.module.css";
 type StackPanelProps = {
   t: Translations;
   open: boolean;
-  suspended: boolean;
   onClose: () => void;
 };
 
-export function StackPanel({ t, open, suspended, onClose }: StackPanelProps) {
+export function StackPanel({ t, open, onClose }: StackPanelProps) {
   const copy = t.stack;
   const [selected, setSelected] = useState(0);
   const group = copy.groups[selected];
 
   return (
-    <Drawer
-      id="stack"
-      label={t.rail.items.stack}
-      open={open}
-      suspended={suspended}
-    >
+    <Drawer id="stack" label={t.rail.items.stack} open={open}>
       <div className={shared.drawerScroll}>
         <PanelHeader
           kicker={copy.kicker}

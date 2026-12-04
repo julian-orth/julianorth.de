@@ -1,18 +1,23 @@
-import { PANEL_IDS, PANEL_NUMBER, type PanelId } from "./panels";
+import {
+  PANEL_NUMBER,
+  RAIL_PANELS,
+  type PanelId,
+  type RailPanelId,
+} from "./panels";
 import type { Translations } from "@/i18n";
 import styles from "./Portfolio.module.css";
 
 type RailProps = {
   labels: Translations["rail"];
   active: PanelId | null;
-  onToggle: (id: PanelId) => void;
+  onToggle: (id: RailPanelId) => void;
 };
 
 /** Vertical tab navigation; becomes a bottom bar on small screens. */
 export function Rail({ labels, active, onToggle }: RailProps) {
   return (
     <nav className={styles.rail} aria-label={labels.label}>
-      {PANEL_IDS.map((id) => (
+      {RAIL_PANELS.map((id) => (
         <button
           key={id}
           type="button"

@@ -109,19 +109,38 @@ describe("Portfolio shell", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens the résumé from the stage and closes it with Escape", () => {
+  it("opens the résumé drawer from the stage call to action", () => {
     renderPortfolio();
-    const dialog = screen.getByRole("dialog", { hidden: true });
-    expect(isInert(dialog)).toBe(true);
+    const tab = railTab("Résumé");
 
     fireEvent.click(stageButton("View résumé"));
-    expect(isInert(dialog)).toBe(false);
+    expect(tab).toHaveAttribute("aria-expanded", "true");
+    expect(isInert(panel("Résumé"))).toBe(false);
     expect(
-      within(dialog).getByRole("heading", { name: "Julian Orth" }),
+      within(panel("Résumé")).getByRole("heading", { name: "Education" }),
     ).toBeInTheDocument();
+  });
+
+  it("opens imprint and privacy as drawers from the stage links", () => {
+    renderPortfolio();
+    const legal = within(screen.getByRole("main")).getByRole("navigation", {
+      name: "Legal",
+    });
+
+    const imprintLink = within(legal).getByRole("link", { name: "Imprint" });
+    expect(imprintLink).toHaveAttribute("href", "/en/impressum");
+
+    fireEvent.click(imprintLink);
+    expect(isInert(panel("Imprint"))).toBe(false);
 
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(isInert(dialog)).toBe(true);
+    expect(isInert(panel("Imprint"))).toBe(true);
+  });
+
+  it("numbers the rail tabs from 01", () => {
+    renderPortfolio();
+    const rail = screen.getByRole("navigation", { name: "Sections" });
+    expect(rail.textContent).toMatch(/^01Projects02Stack03Résumé04Contact$/);
   });
 
   it("switches stack groups", () => {
@@ -138,7 +157,7 @@ describe("Portfolio shell", () => {
 
   it("expands and collapses experience entries", () => {
     renderPortfolio();
-    fireEvent.click(railTab("Experience"));
+    fireEvent.click(railTab("Résumé"));
 
     const toggles = screen
       .getAllByRole("button", { expanded: false, hidden: true })

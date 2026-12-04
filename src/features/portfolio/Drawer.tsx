@@ -9,15 +9,13 @@ type DrawerProps = {
   id: PanelId;
   label: string;
   open: boolean;
-  /** Keeps the drawer unreachable while something else sits on top of it. */
-  suspended?: boolean;
   children: ReactNode;
 };
 
 /** Side panel that slides over the stage. Closed drawers are fully inert. */
-export function Drawer({ id, label, open, suspended, children }: DrawerProps) {
+export function Drawer({ id, label, open, children }: DrawerProps) {
   const ref = useRef<HTMLElement>(null);
-  useFocusScope(open && !suspended, ref, "[data-panel-close]");
+  useFocusScope(open, ref, "[data-panel-close]");
 
   return (
     <section
@@ -26,7 +24,7 @@ export function Drawer({ id, label, open, suspended, children }: DrawerProps) {
       data-panel={id}
       aria-label={label}
       className={`${styles.drawer} ${open ? styles.drawerOpen : ""}`}
-      inert={!open || suspended}
+      inert={!open}
     >
       {children}
     </section>

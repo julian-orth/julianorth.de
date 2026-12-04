@@ -1,3 +1,43 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blockTitle {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.profile {
+  max-width: 70ch;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 18px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.entryText {
+  flex: 1 1 360px;
+  min-width: 0;
+  font-size: 18px;
+}
+
+.entryMeta {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--panel-experience-soft);
+}
+
 .jobs {
   display: flex;
   flex-direction: column;
@@ -78,11 +118,6 @@
   list-style: disc;
   font-size: 16px;
   line-height: 1.45;
-}
-
-.cvButton {
-  align-self: flex-start;
-  margin-top: auto;
 }
 
 @keyframes fade-in {

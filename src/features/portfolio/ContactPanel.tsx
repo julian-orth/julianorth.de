@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Copy } from "lucide-react";
 import { ProtectedEmail, getProtectedEmail } from "@/components/ProtectedEmail";
 import { profileLinks } from "@/content/site";
-import { buildLocalizedPath, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import type { Translations } from "@/i18n";
 import { Drawer, revealStyle } from "./Drawer";
 import { PanelHeader } from "./PanelHeader";
 import { ContactForm } from "./ContactForm";
+import { LegalLinks } from "./LegalLinks";
+import type { LegalPanelId } from "./panels";
 import shared from "./Portfolio.module.css";
 import styles from "./ContactPanel.module.css";
 
@@ -17,9 +18,9 @@ type ContactPanelProps = {
   locale: Locale;
   t: Translations;
   open: boolean;
-  suspended: boolean;
   onClose: () => void;
-  onOpenCv: () => void;
+  onOpenExperience: () => void;
+  onOpenLegal: (id: LegalPanelId) => void;
 };
 
 const COPIED_FEEDBACK_MS = 1800;
@@ -28,9 +29,9 @@ export function ContactPanel({
   locale,
   t,
   open,
-  suspended,
   onClose,
-  onOpenCv,
+  onOpenExperience,
+  onOpenLegal,
 }: ContactPanelProps) {
   const copy = t.contact;
   const [copied, setCopied] = useState(false);
@@ -46,12 +47,7 @@ export function ContactPanel({
   };
 
   return (
-    <Drawer
-      id="contact"
-      label={t.rail.items.contact}
-      open={open}
-      suspended={suspended}
-    >
+    <Drawer id="contact" label={t.rail.items.contact} open={open}>
       <div className={shared.drawerScroll}>
         <PanelHeader
           title={
@@ -114,7 +110,7 @@ export function ContactPanel({
                 <button
                   type="button"
                   className={styles.linkButton}
-                  onClick={onOpenCv}
+                  onClick={onOpenExperience}
                 >
                   {copy.cv}
                 </button>
@@ -123,23 +119,24 @@ export function ContactPanel({
           </div>
         </div>
 
-        <p
+        <div
           className={`${styles.legal} ${shared.reveal}`}
           style={revealStyle(2)}
         >
-          <Link href={buildLocalizedPath(locale, "/impressum")}>
-            {t.footer.imprint}
-          </Link>
-          {" · "}
-          <Link href={buildLocalizedPath(locale, "/datenschutz")}>
-            {t.footer.privacy}
-          </Link>
-          {" · "}
-          {t.footer.copyright.replace(
-            "{year}",
-            String(new Date().getFullYear()),
-          )}
-        </p>
+          <LegalLinks
+            locale={locale}
+            labels={t.footer}
+            label={t.legal.kicker}
+            className={styles.legalLinks}
+            onOpen={onOpenLegal}
+          />
+          <span>
+            {t.footer.copyright.replace(
+              "{year}",
+              String(new Date().getFullYear()),
+            )}
+          </span>
+        </div>
       </div>
     </Drawer>
   );

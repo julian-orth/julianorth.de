@@ -6,8 +6,7 @@
   "footer": {
     "copyright": "© {year} Julian Orth",
     "imprint": "Imprint",
-    "privacy": "Privacy",
-    "legalLabel": "Legal"
+    "privacy": "Privacy"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -55,13 +54,13 @@
     "items": {
       "projects": "Projects",
       "stack": "Stack",
-      "experience": "Experience",
+      "experience": "Résumé",
       "contact": "Contact"
     },
     "closePanel": "Close {section}"
   },
   "projects": {
-    "kicker": "02 / Projects",
+    "kicker": "01 / Projects",
     "heading": "What I've built",
     "details": "Details",
     "allProjects": "All projects",
@@ -163,7 +162,7 @@
     }
   },
   "stack": {
-    "kicker": "03 / Stack",
+    "kicker": "02 / Stack",
     "heading": "What I work with",
     "groupsLabel": "Stack areas",
     "legendDaily": "White = used daily",
@@ -208,9 +207,11 @@
     ]
   },
   "experience": {
-    "kicker": "04 / Experience",
+    "kicker": "03 / Résumé",
     "heading": "Career",
-    "openCv": "View full résumé",
+    "profileLabel": "Profile",
+    "summary": "Frontend Engineer with more than 7 years of experience across product and agency environments, including 4 years with a clear focus on React. I build scalable web applications with React, Next.js, and TypeScript and work confidently with modern frontend tools such as TanStack Query, Redux, Vitest, and DevOps workflows. I also have experience integrating AI-powered features and APIs and working closely with backend teams, UX/UI design, and product owners.",
+    "jobsLabel": "Experience",
     "jobs": [
       {
         "title": "Frontend Engineer",
@@ -288,28 +289,6 @@
         "field": "English, Economics & Law"
       }
     ]
-  },
-  "cv": {
-    "label": "Résumé",
-    "title": "Résumé · Julian Orth",
-    "profile": "Profile",
-    "experience": "Experience",
-    "education": "Education",
-    "skills": "Skills",
-    "close": "Close résumé",
-    "summary": "Frontend Engineer with more than 7 years of experience across product and agency environments, including 4 years with a clear focus on React. I build scalable web applications with React, Next.js, and TypeScript and work confidently with modern frontend tools such as TanStack Query, Redux, Vitest, and DevOps workflows. I also have experience integrating AI-powered features and APIs and working closely with backend teams, UX/UI design, and product owners.",
-    "skillGroups": {
-      "languages": "Languages",
-      "languagesValue": "TypeScript, JavaScript (ES2023)",
-      "frameworks": "Frameworks",
-      "frameworksValue": "React, Next.js",
-      "styling": "Styling",
-      "stylingValue": "Custom CSS, CSS Modules, Design Systems",
-      "tools": "Tools",
-      "toolsValue": "Vite, Git, Figma, Storybook",
-      "testing": "Testing",
-      "testingValue": "Vitest, Playwright, Testing Library"
-    }
   },
   "contact": {
     "heading": "Questions, projects, a chat?",
@@ -447,5 +426,8 @@
     "copyrightP2": "Insofar as the contents on this site were not created by the operator, third-party copyrights are respected. In particular, third-party contents are marked as such. Should you nevertheless become aware of a copyright infringement, please notify us accordingly. If we become aware of any infringements, we will remove such contents immediately.",
     "subject": "Imprint",
     "emailLabel": "Email:"
+  },
+  "legal": {
+    "kicker": "Legal"
   }
 }

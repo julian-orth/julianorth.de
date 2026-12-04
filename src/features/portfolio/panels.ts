@@ -1,16 +1,22 @@
-export const PANEL_IDS = [
+/** Panels reachable from the tab rail, in display order. */
+export const RAIL_PANELS = [
   "projects",
   "stack",
   "experience",
   "contact",
 ] as const;
 
-export type PanelId = (typeof PANEL_IDS)[number];
+/** Panels opened from links only (imprint, privacy). */
+export const LEGAL_PANELS = ["imprint", "privacy"] as const;
 
-/** Number shown next to each rail tab; 01 is the stage itself. */
-export const PANEL_NUMBER: Record<PanelId, string> = {
-  projects: "02",
-  stack: "03",
-  experience: "04",
-  contact: "05",
+export type RailPanelId = (typeof RAIL_PANELS)[number];
+export type LegalPanelId = (typeof LEGAL_PANELS)[number];
+export type PanelId = RailPanelId | LegalPanelId;
+
+/** Number shown next to each rail tab. */
+export const PANEL_NUMBER: Record<RailPanelId, string> = {
+  projects: "01",
+  stack: "02",
+  experience: "03",
+  contact: "04",
 };

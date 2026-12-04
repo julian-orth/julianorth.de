@@ -5,59 +5,57 @@ import { useLocaleContext } from "@/app/[locale]/LocaleContext";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/content/projects";
 import { ContactPanel } from "./ContactPanel";
-import { CvSheet } from "./CvSheet";
 import { ExperiencePanel } from "./ExperiencePanel";
+import { LegalPanel } from "./LegalPanel";
 import { ProjectsPanel } from "./ProjectsPanel";
 import { Rail } from "./Rail";
 import { Stage } from "./Stage";
 import { StackPanel } from "./StackPanel";
-import type { PanelId } from "./panels";
+import { LEGAL_PANELS, type PanelId, type RailPanelId } from "./panels";
 import styles from "./Portfolio.module.css";
 
 /**
- * Single-page portfolio: one stage plus four panels (projects, stack,
- * experience, contact) and a résumé sheet. At most one panel is open at a
- * time; the résumé sheet and a project's detail view stack on top of it.
+ * Single-page portfolio: one stage plus drawers that slide over it. Four of
+ * them sit on the tab rail (projects, stack, résumé, contact); imprint and
+ * privacy open from links. At most one drawer is open at a time; a project's
+ * detail view can sit on top of the projects drawer.
  */
 export function Portfolio() {
-  const { locale, t } = useLocaleContext();
+  const { locale: rawLocale, t } = useLocaleContext();
+  const locale = rawLocale as Locale;
   const [panel, setPanel] = useState<PanelId | null>(null);
   const [projectIndex, setProjectIndex] = useState<number | null>(null);
-  const [cvOpen, setCvOpen] = useState(false);
 
   const closeAll = useCallback(() => {
     setPanel(null);
     setProjectIndex(null);
-    setCvOpen(false);
   }, []);
 
   const openPanel = (id: PanelId) => {
     setPanel(id);
     setProjectIndex(null);
-    setCvOpen(false);
   };
 
-  const togglePanel = (id: PanelId) => {
-    if (panel === id && !cvOpen) closeAll();
+  const togglePanel = (id: RailPanelId) => {
+    if (panel === id) closeAll();
     else openPanel(id);
   };
 
-  const anythingOpen = panel !== null || cvOpen;
+  const anythingOpen = panel !== null;
 
-  // Escape peels off one layer at a time: résumé, project detail, panel.
+  // Escape peels off one layer at a time: project detail first, then panel.
   useEffect(() => {
     if (!anythingOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (cvOpen) setCvOpen(false);
-      else if (projectIndex !== null) setProjectIndex(null);
+      if (projectIndex !== null) setProjectIndex(null);
       else closeAll();
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [anythingOpen, cvOpen, projectIndex, closeAll]);
+  }, [anythingOpen, projectIndex, closeAll]);
 
   const isOpen = (id: PanelId) => panel === id;
 
@@ -65,12 +63,14 @@ export function Portfolio() {
     <div className={styles.shell}>
       <div className={styles.frame}>
         <Stage
-          locale={locale as Locale}
+          locale={locale}
           t={t.stage}
           footer={t.footer}
+          legalLabel={t.legal.kicker}
           receded={anythingOpen}
           onOpenProjects={() => openPanel("projects")}
-          onOpenCv={() => setCvOpen(true)}
+          onOpenExperience={() => openPanel("experience")}
+          onOpenLegal={openPanel}
         />
 
         <button
@@ -82,10 +82,9 @@ export function Portfolio() {
         />
 
         <ProjectsPanel
-          locale={locale as Locale}
+          locale={locale}
           t={t}
           open={isOpen("projects")}
-          suspended={cvOpen}
           detailIndex={projectIndex}
           onOpenDetail={(index) =>
             setProjectIndex(Math.min(Math.max(index, 0), projects.length - 1))
@@ -93,29 +92,25 @@ export function Portfolio() {
           onCloseDetail={() => setProjectIndex(null)}
           onClose={closeAll}
         />
-        <StackPanel
-          t={t}
-          open={isOpen("stack")}
-          suspended={cvOpen}
-          onClose={closeAll}
-        />
-        <ExperiencePanel
-          t={t}
-          open={isOpen("experience")}
-          suspended={cvOpen}
-          onClose={closeAll}
-          onOpenCv={() => setCvOpen(true)}
-        />
+        <StackPanel t={t} open={isOpen("stack")} onClose={closeAll} />
+        <ExperiencePanel t={t} open={isOpen("experience")} onClose={closeAll} />
         <ContactPanel
-          locale={locale as Locale}
+          locale={locale}
           t={t}
           open={isOpen("contact")}
-          suspended={cvOpen}
           onClose={closeAll}
-          onOpenCv={() => setCvOpen(true)}
+          onOpenExperience={() => openPanel("experience")}
+          onOpenLegal={openPanel}
         />
-
-        <CvSheet t={t} open={cvOpen} onClose={() => setCvOpen(false)} />
+        {LEGAL_PANELS.map((id) => (
+          <LegalPanel
+            key={id}
+            id={id}
+            t={t}
+            open={isOpen(id)}
+            onClose={closeAll}
+          />
+        ))}
       </div>
 
       <Rail labels={t.rail} active={panel} onToggle={togglePanel} />

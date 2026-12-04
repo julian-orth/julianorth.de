@@ -6,8 +6,7 @@
   "footer": {
     "copyright": "© {year} Julian Orth",
     "imprint": "Impressum",
-    "privacy": "Datenschutz",
-    "legalLabel": "Rechtliches"
+    "privacy": "Datenschutz"
   },
   "common": {
     "skipToContent": "Zum Inhalt springen",
@@ -55,13 +54,13 @@
     "items": {
       "projects": "Projekte",
       "stack": "Stack",
-      "experience": "Erfahrung",
+      "experience": "Lebenslauf",
       "contact": "Kontakt"
     },
     "closePanel": "{section} schließen"
   },
   "projects": {
-    "kicker": "02 / Projekte",
+    "kicker": "01 / Projekte",
     "heading": "Was ich gebaut habe",
     "details": "Details",
     "allProjects": "Alle Projekte",
@@ -163,7 +162,7 @@
     }
   },
   "stack": {
-    "kicker": "03 / Stack",
+    "kicker": "02 / Stack",
     "heading": "Womit ich arbeite",
     "groupsLabel": "Stack-Bereiche",
     "legendDaily": "Weiß = täglich im Einsatz",
@@ -208,9 +207,11 @@
     ]
   },
   "experience": {
-    "kicker": "04 / Erfahrung",
-    "heading": "Stationen",
-    "openCv": "Vollständigen Lebenslauf ansehen",
+    "kicker": "03 / Lebenslauf",
+    "heading": "Werdegang",
+    "profileLabel": "Profil",
+    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript und arbeite routiniert mit modernen Frontend-Tools wie TanStack Query, Redux, Custom CSS und DevOps-Workflows. Dazu kommt Erfahrung mit KI-gestützten Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
+    "jobsLabel": "Stationen",
     "jobs": [
       {
         "title": "Frontend Engineer",
@@ -288,28 +289,6 @@
         "field": "Englisch, Wirtschaft & Recht"
       }
     ]
-  },
-  "cv": {
-    "label": "Lebenslauf",
-    "title": "Lebenslauf · Julian Orth",
-    "profile": "Profil",
-    "experience": "Berufserfahrung",
-    "education": "Ausbildung",
-    "skills": "Skills",
-    "close": "Lebenslauf schließen",
-    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript und arbeite routiniert mit modernen Frontend-Tools wie TanStack Query, Redux, Custom CSS und DevOps-Workflows. Dazu kommt Erfahrung mit KI-gestützten Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
-    "skillGroups": {
-      "languages": "Sprachen",
-      "languagesValue": "TypeScript, JavaScript (ES2023)",
-      "frameworks": "Frameworks",
-      "frameworksValue": "React, Next.js",
-      "styling": "Styling",
-      "stylingValue": "Custom CSS, CSS Modules, Design Systems",
-      "tools": "Tools",
-      "toolsValue": "Vite, Git, Figma, Storybook",
-      "testing": "Testing",
-      "testingValue": "Vitest, Playwright, Testing Library"
-    }
   },
   "contact": {
     "heading": "Fragen, Projekte, Austausch?",
@@ -447,5 +426,8 @@
     "copyrightP2": "Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.",
     "subject": "Impressum",
     "emailLabel": "E-Mail:"
+  },
+  "legal": {
+    "kicker": "Rechtliches"
   }
 }

@@ -90,13 +90,23 @@
 }
 
 .legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
   font-family: var(--font-mono-stack);
   font-size: 13px;
 }
 
+.legalLinks {
+  display: flex;
+  gap: 0 20px;
+}
+
 .legal a {
-  display: inline-block;
-  padding: 10px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
 }
 
 /* ---------- Form ---------- */

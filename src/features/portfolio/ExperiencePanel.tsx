@@ -11,28 +11,16 @@ import styles from "./ExperiencePanel.module.css";
 type ExperiencePanelProps = {
   t: Translations;
   open: boolean;
-  suspended: boolean;
   onClose: () => void;
-  onOpenCv: () => void;
 };
 
-export function ExperiencePanel({
-  t,
-  open,
-  suspended,
-  onClose,
-  onOpenCv,
-}: ExperiencePanelProps) {
+/** Résumé: profile, career stations (accordion) and education. */
+export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
   const copy = t.experience;
   const [expanded, setExpanded] = useState<number | null>(0);
 
   return (
-    <Drawer
-      id="experience"
-      label={t.rail.items.experience}
-      open={open}
-      suspended={suspended}
-    >
+    <Drawer id="experience" label={t.rail.items.experience} open={open}>
       <div className={shared.drawerScroll}>
         <PanelHeader
           kicker={copy.kicker}
@@ -44,62 +32,98 @@ export function ExperiencePanel({
           onClose={onClose}
         />
 
-        <ol
-          className={`${styles.jobs} ${shared.reveal}`}
+        <section
+          className={`${styles.block} ${shared.reveal}`}
           style={revealStyle(1)}
+          aria-labelledby="resume-profile"
         >
-          {copy.jobs.map((job, index) => {
-            const isOpen = expanded === index;
-            const contentId = `job-${index}`;
-            return (
-              <li
-                key={`${job.company}-${job.period}`}
-                className={`${styles.job} ${isOpen ? styles.jobOpen : ""}`}
-              >
-                <h3 className={styles.jobHeading}>
-                  <button
-                    type="button"
-                    className={styles.jobToggle}
-                    aria-expanded={isOpen}
-                    aria-controls={contentId}
-                    onClick={() => setExpanded(isOpen ? null : index)}
-                  >
-                    <span className={styles.period}>{job.period}</span>
-                    <span className={styles.role}>
-                      {job.title}{" "}
-                      <span className={styles.org}>· {job.company}</span>
-                    </span>
-                    <Plus
-                      className={styles.toggleIcon}
-                      size={22}
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
-                <div id={contentId} className={styles.jobBody} hidden={!isOpen}>
-                  <p className={styles.summary}>
-                    {job.location} · {job.highlightsBold.join(" · ")}
-                  </p>
-                  <ul className={styles.points}>
-                    {job.highlightsRest.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+          <h3 id="resume-profile" className={styles.blockTitle}>
+            {copy.profileLabel}
+          </h3>
+          <p className={styles.profile}>{copy.summary}</p>
+        </section>
 
-        <button
-          type="button"
-          className={`${shared.pill} ${shared.pillSolid} ${styles.cvButton} ${shared.reveal}`}
+        <section
+          className={`${styles.block} ${shared.reveal}`}
           style={revealStyle(2)}
-          onClick={onOpenCv}
+          aria-labelledby="resume-jobs"
         >
-          {copy.openCv}
-        </button>
+          <h3 id="resume-jobs" className={styles.blockTitle}>
+            {copy.jobsLabel}
+          </h3>
+          <ol className={styles.jobs}>
+            {copy.jobs.map((job, index) => {
+              const isOpen = expanded === index;
+              const contentId = `job-${index}`;
+              return (
+                <li
+                  key={`${job.company}-${job.period}`}
+                  className={`${styles.job} ${isOpen ? styles.jobOpen : ""}`}
+                >
+                  <h4 className={styles.jobHeading}>
+                    <button
+                      type="button"
+                      className={styles.jobToggle}
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                      onClick={() => setExpanded(isOpen ? null : index)}
+                    >
+                      <span className={styles.period}>{job.period}</span>
+                      <span className={styles.role}>
+                        {job.title}{" "}
+                        <span className={styles.org}>· {job.company}</span>
+                      </span>
+                      <Plus
+                        className={styles.toggleIcon}
+                        size={22}
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h4>
+                  <div
+                    id={contentId}
+                    className={styles.jobBody}
+                    hidden={!isOpen}
+                  >
+                    <p className={styles.summary}>
+                      {job.location} · {job.highlightsBold.join(" · ")}
+                    </p>
+                    <ul className={styles.points}>
+                      {job.highlightsRest.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <section
+          className={`${styles.block} ${shared.reveal}`}
+          style={revealStyle(3)}
+          aria-labelledby="resume-education"
+        >
+          <h3 id="resume-education" className={styles.blockTitle}>
+            {t.education.heading}
+          </h3>
+          <ul>
+            {t.education.degrees.map((degree) => (
+              <li
+                key={`${degree.institution}-${degree.period}`}
+                className={styles.entry}
+              >
+                <span className={styles.period}>{degree.period}</span>
+                <span className={styles.entryText}>
+                  <strong>{degree.degree}</strong> · {degree.institution}
+                  <span className={styles.entryMeta}>{degree.field}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </Drawer>
   );
