@@ -1,55 +1,49 @@
 :root {
-  --paper: #f6f7fb;
-  --paper-elevated: #ffffff;
-  --ink: #11131a;
-  --ink-soft: #252a35;
-  --muted: #5f6572;
-  --line: #e2e6ee;
+  /* Surfaces */
+  --paper: #efede8;
+  --paper-sunken: #e6e3dc;
+  --ink: #161616;
+  --ink-muted: #55524c;
+  --night: #161616;
+  --night-raised: #232323;
+  --night-line: #3a3a3a;
+  --night-muted: #a8a49c;
+  --white: #ffffff;
 
-  --accent: #3568ff;
-  --accent-strong: #2448ba;
-  --accent-soft: #dce6ff;
-  --accent-glow: rgba(53, 104, 255, 0.18);
+  /* Panel colours: one per section of the rail */
+  --panel-projects: #ff5b23;
+  --panel-projects-soft: #ff7a4d;
+  --panel-stack: #2b3dff;
+  --panel-stack-soft: #d3d8ff;
+  --panel-experience: #c9b8ff;
+  --panel-experience-soft: #3b3550;
+  --panel-contact: #f5c400;
+  --field-bg: #fff8d6;
 
-  --success: #2f8f63;
-  --danger: #c7424d;
-  --shadow: rgba(17, 19, 26, 0.08);
+  /* Typography */
+  --font-sans-stack:
+    var(--font-sans), "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-serif-stack: var(--font-serif), "Instrument Serif", Georgia, serif;
+  --font-mono-stack:
+    var(--font-mono), "JetBrains Mono", "SFMono-Regular", monospace;
 
-  --display: "Fraunces", "Times New Roman", serif;
-  --body: "Work Sans", "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", "SFMono-Regular", monospace;
-
-  --wrap: 1120px;
-  --gutter: clamp(24px, 6vw, 96px);
-
+  /* Shape */
+  --radius-frame: 22px;
+  --radius-card: 16px;
+  --radius-field: 12px;
   --radius-pill: 999px;
-  --radius-card: 18px;
-  --radius-panel: 28px;
 
-  --duration-fast: 0.18s;
-  --duration-base: 0.24s;
-  --duration-slow: 0.3s;
-  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --ease-drawer: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-drawer: 0.75s;
 
-  --surface-frost: rgba(255, 255, 255, 0.88);
-  --surface-frost-border: rgba(226, 230, 238, 0.8);
-  --surface-frost-blur: blur(18px);
+  /* Interaction */
+  --focus-ring: #2b3dff;
+  --tap-target: 44px;
 
-  --page-background:
-    radial-gradient(
-      circle at 12% 16%,
-      rgba(53, 104, 255, 0.09),
-      transparent 26%
-    ),
-    radial-gradient(
-      circle at 90% 9%,
-      rgba(27, 157, 122, 0.08),
-      transparent 33%
-    ),
-    radial-gradient(
-      circle at 82% 88%,
-      rgba(36, 72, 186, 0.08),
-      transparent 32%
-    ),
-    linear-gradient(180deg, #f8f9fc 0%, var(--paper) 60%);
+  /* Layout */
+  --rail-size: 76px;
+  --page-gutter: clamp(24px, 3.4vw, 52px);
+  --content-max: 1140px;
 }

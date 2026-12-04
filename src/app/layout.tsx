@@ -1,31 +1,29 @@
 import type { ReactNode } from "react";
-import { Fraunces, JetBrains_Mono, Work_Sans } from "next/font/google";
+import {
+  Instrument_Sans,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./[locale]/globals.css";
 
-const displayFont = Fraunces({
+const sansFont = Instrument_Sans({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: "variable",
-  axes: ["opsz"],
   display: "swap",
-  preload: true,
-  variable: "--font-display",
-  fallback: ["Times New Roman", "Georgia", "serif"],
+  variable: "--font-sans",
 });
 
-const bodyFont = Work_Sans({
+const serifFont = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
-  preload: true,
-  variable: "--font-body",
+  variable: "--font-serif",
 });
 
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
-  preload: true,
   variable: "--font-mono",
 });
 
@@ -36,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="de"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
+      className={`${sansFont.variable} ${serifFont.variable} ${monoFont.variable}`}
     >
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -44,30 +42,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="de" />
         <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (() => {
-                try {
-                  const storedTheme = localStorage.getItem('theme');
-                  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  const theme = storedTheme === 'dark' || storedTheme === 'light'
-                    ? storedTheme
-                    : systemPrefersDark
-                      ? 'dark'
-                      : 'light';
-
-                  document.documentElement.classList.toggle('dark', theme === 'dark');
-                  document.documentElement.style.colorScheme = theme;
-                } catch (error) {}
-              })();
-            `,
-          }}
-        />
       </head>
-      <body suppressHydrationWarning className="site-body">
-        {children}
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
