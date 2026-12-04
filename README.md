@@ -44,13 +44,12 @@ npm run build
 
 ### Environment variables
 
-The contact form needs these to send mail (see `.env.example` values in your
-Resend dashboard):
+The contact form needs these to send mail:
 
-| Variable                   | Purpose                                    |
-| -------------------------- | ------------------------------------------ |
-| `RESEND_API_KEY`           | Resend API key                             |
-| `CONTACT_TO_EMAIL`         | Recipient of contact requests              |
-| `CONTACT_FROM_EMAIL`       | Verified sender address                    |
-| `CONTACT_MIN_INTERVAL_MS`  | Optional minimum fill time (default 8000)  |
-| `NEXT_PUBLIC_SITE_URL`     | Optional canonical origin for metadata     |
+| Variable                  | Purpose                                   |
+| ------------------------- | ----------------------------------------- |
+| `RESEND_API_KEY`          | Resend API key                            |
+| `CONTACT_TO_EMAIL`        | Recipient of contact requests             |
+| `CONTACT_FROM_EMAIL`      | Verified sender address                   |
+| `CONTACT_MIN_INTERVAL_MS` | Optional minimum fill time (default 8000) |
+| `NEXT_PUBLIC_SITE_URL`    | Optional canonical origin for metadata    |
