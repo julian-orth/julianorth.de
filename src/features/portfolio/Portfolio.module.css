@@ -16,7 +16,9 @@
   flex: 1;
   min-width: 0;
   border-radius: var(--radius-frame) 0 0 var(--radius-frame);
-  overflow: hidden;
+  /* clip, not hidden: a hidden overflow can still be scrolled by focus
+     moves, which would drag closed drawers into view. */
+  overflow: clip;
   background: #0e0e0e;
 }
 
@@ -216,7 +218,9 @@
   display: flex;
   flex-direction: column;
   width: min(1060px, calc(100% - 96px));
-  overflow: hidden;
+  overflow: clip;
+  /* Rounded on the open side, square where it meets the rail. */
+  border-radius: var(--radius-frame) 0 0 var(--radius-frame);
   background: var(--panel-bg);
   color: var(--panel-fg);
   transform: translateX(104%);
@@ -246,6 +250,13 @@
   --panel-bg: var(--panel-experience);
   --panel-fg: var(--ink);
   --focus-ring: var(--ink);
+}
+
+.drawer[data-panel="imprint"],
+.drawer[data-panel="privacy"] {
+  --panel-bg: var(--white);
+  --panel-fg: var(--ink);
+  --focus-ring: var(--panel-stack);
 }
 
 .drawer[data-panel="contact"] {
@@ -326,6 +337,8 @@
 /* ---------- Rail ---------- */
 
 .rail {
+  position: relative;
+  z-index: 1;
   flex: 0 0 var(--rail-size);
   display: flex;
   flex-direction: column;
@@ -347,19 +360,19 @@
   font-weight: 600;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  /* `translate` runs before the rotation, so these are screen directions:
-     tabs rest tucked into the edge and slide left, out over the frame. */
-  translate: 10px 0;
-  transition: translate 0.45s var(--ease-out);
+  /* Tabs stay glued to the right screen edge and grow leftwards over the
+     frame: a negative start margin widens the stretched flex item. */
+  margin-left: 0;
+  transition: margin 0.45s var(--ease-out);
 }
 
 .tab:hover {
-  translate: -6px 0;
+  margin-left: -6px;
 }
 
 .tabActive,
 .tabActive:hover {
-  translate: -16px 0;
+  margin-left: -16px;
 }
 
 .tab[data-panel="projects"] {
@@ -410,6 +423,7 @@
     left: 0;
     width: 100%;
     height: 90%;
+    border-radius: var(--radius-frame) var(--radius-frame) 0 0;
     transform: translateY(104%);
   }
 
@@ -429,16 +443,17 @@
     font-size: 14px;
     writing-mode: horizontal-tb;
     transform: none;
-    translate: 0 6px;
+    margin: 0;
   }
 
+  /* Bottom bar: tabs stay on the bottom edge and grow upwards. */
   .tab:hover {
-    translate: 0 2px;
+    margin: -4px 0 0;
   }
 
   .tabActive,
   .tabActive:hover {
-    translate: 0 -6px;
+    margin: -12px 0 0;
   }
 
   .hint {
