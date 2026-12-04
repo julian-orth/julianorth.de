@@ -27,19 +27,30 @@
 .stage {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: var(--page-gutter);
   overflow: auto;
   background: var(--paper);
   color: var(--ink);
   transition: filter 0.7s ease;
 }
 
-/* The stage stays full size; panels slide over it and it simply dims. */
+/* Only the content zooms back; the beige surface stays edge to edge, so no
+   dark bars appear around it while a drawer is open. */
+.stageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100%;
+  padding: var(--page-gutter);
+  transform-origin: 20% 50%;
+  transition: transform 0.7s var(--ease-drawer);
+}
+
 .stageBack {
   filter: brightness(0.55) saturate(0.8);
+}
+
+.stageBack .stageContent {
+  transform: scale(0.94) translateX(-2%);
 }
 
 .stageHeader {
