@@ -4,6 +4,7 @@ import {
   Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
+import { getSiteUrl } from "@/content/site";
 import "./[locale]/globals.css";
 
 const sansFont = Instrument_Sans({
@@ -28,7 +29,7 @@ const monoFont = JetBrains_Mono({
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
+  const siteUrl = getSiteUrl();
 
   return (
     <html

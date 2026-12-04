@@ -1,9 +1,11 @@
 import { MetadataRoute } from "next";
+import { caseStudyProjects } from "@/content/projects";
+import { getSiteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://julianorth.de";
+  const baseUrl = getSiteUrl();
   const locales = ["de", "en"];
-  const projectSlugs = ["ai-movie-recommender", "frontend-toolkit"];
+  const projectSlugs = caseStudyProjects.map((project) => project.id);
   const lastModified = new Date().toISOString();
 
   const localizedUrl = (locale: "de" | "en", path: string) => {

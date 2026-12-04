@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageChrome from "@/components/PageChrome";
 import ProjectImages from "@/components/ProjectImages";
 import { caseStudyProjects, getProject } from "@/content/projects";
-import { SITE_URL } from "@/content/site";
+import { getSiteUrl } from "@/content/site";
 import { getTranslations } from "@/i18n";
 import { buildLocalizedPath, LOCALES } from "@/i18n/routing";
 import styles from "./ProjectDetailPage.module.css";
@@ -39,7 +39,8 @@ export async function generateMetadata({
   const dePath = buildLocalizedPath("de", path);
   const enPath = buildLocalizedPath("en", path);
   const canonicalPath = buildLocalizedPath(currentLocale, path);
-  const ogImage = `${SITE_URL}${project.images[0]}`;
+  const siteUrl = getSiteUrl();
+  const ogImage = `${siteUrl}${project.images[0]}`;
 
   return {
     title: `${title} - ${t.projectDetail.projectDetails} | Julian Orth`,
@@ -53,7 +54,7 @@ export async function generateMetadata({
       description,
       type: "article",
       locale: currentLocale,
-      url: `${SITE_URL}${canonicalPath}`,
+      url: `${siteUrl}${canonicalPath}`,
       images: [
         {
           url: ogImage,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "@/i18n";
 import { buildLocalizedPath, LOCALES } from "@/i18n/routing";
-import { SITE_URL } from "@/content/site";
+import { getSiteUrl } from "@/content/site";
 import HydrationFix from "@/components/HydrationFix";
 import LocaleProvider from "./LocaleProvider";
 
@@ -13,12 +13,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const validLocale = locale === "de" || locale === "en" ? locale : "de";
   const t = getTranslations(validLocale);
+  const siteUrl = getSiteUrl();
   const canonicalPath = buildLocalizedPath(validLocale, "/");
   const dePath = buildLocalizedPath("de", "/");
   const enPath = buildLocalizedPath("en", "/");
 
   return {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL(siteUrl),
     title: t.meta.title,
     description: t.meta.description,
     alternates: {
@@ -34,7 +35,7 @@ export async function generateMetadata({
       description: t.meta.description,
       type: "website",
       locale: validLocale,
-      url: `${SITE_URL}${canonicalPath}`,
+      url: `${siteUrl}${canonicalPath}`,
       siteName: "Julian Orth",
     },
     twitter: {
