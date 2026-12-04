@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { projects } from "@/content/projects";
 import { getTranslations } from "./index";
 import de from "./de.json";
 import en from "./en.json";
@@ -8,13 +9,13 @@ describe("i18n getTranslations", () => {
     it('returns German translations for "de" locale', () => {
       const translations = getTranslations("de");
       expect(translations).toEqual(de);
-      expect(translations.nav.about).toBe(de.nav.about);
+      expect(translations.meta.title).toBe(de.meta.title);
     });
 
     it('returns English translations for "en" locale', () => {
       const translations = getTranslations("en");
       expect(translations).toEqual(en);
-      expect(translations.nav.about).toBe(en.nav.about);
+      expect(translations.meta.title).toBe(en.meta.title);
     });
   });
 
@@ -30,8 +31,7 @@ describe("i18n getTranslations", () => {
     });
 
     it("falls back to German for null/undefined values", () => {
-      // @ts-expect-error Testing runtime behavior
-      const translations1 = getTranslations(null);
+      const translations1 = getTranslations(null as unknown as string);
       expect(translations1).toEqual(de);
 
       const translations2 = getTranslations(undefined);
@@ -45,65 +45,69 @@ describe("i18n getTranslations", () => {
   });
 
   describe("Translation Structure", () => {
-    it("ensures all locales have consistent nav structure", () => {
-      const locales = [de, en];
-      const expectedNavKeys = [
-        "about",
-        "experience",
-        "projects",
-        "contact",
-        "toggleTheme",
-      ];
+    const collectPaths = (value: unknown, prefix = ""): string[] => {
+      if (Array.isArray(value)) {
+        return [`${prefix}[${value.length}]`].concat(
+          value.flatMap((item, index) =>
+            collectPaths(item, `${prefix}[${index}]`),
+          ),
+        );
+      }
+      if (value && typeof value === "object") {
+        return Object.entries(value).flatMap(([key, child]) =>
+          collectPaths(child, prefix ? `${prefix}.${key}` : key),
+        );
+      }
+      return [prefix];
+    };
 
-      locales.forEach((locale) => {
-        expect(locale.nav).toBeDefined();
-        expectedNavKeys.forEach((key) => {
-          expect(locale.nav).toHaveProperty(key);
-          expect(typeof locale.nav[key as keyof typeof locale.nav]).toBe(
-            "string",
-          );
-        });
-      });
+    const collectStrings = (value: unknown): string[] => {
+      if (typeof value === "string") return [value];
+      if (Array.isArray(value)) return value.flatMap(collectStrings);
+      if (value && typeof value === "object") {
+        return Object.values(value).flatMap(collectStrings);
+      }
+      return [];
+    };
+
+    it("keeps German and English in sync (same keys and list lengths)", () => {
+      expect(collectPaths(en).sort()).toEqual(collectPaths(de).sort());
     });
 
-    it("ensures all translations are non-empty strings", () => {
-      const locales = [de, en];
-
-      locales.forEach((locale) => {
-        Object.values(locale.nav).forEach((value) => {
-          expect(value).toBeTruthy();
-          expect(value.length).toBeGreaterThan(0);
-        });
-      });
-    });
-
-    it("verifies page section exists in all locales", () => {
+    it("contains no empty strings", () => {
       [de, en].forEach((locale) => {
-        expect(locale.page).toBeDefined();
-        expect(locale.page.aboutHeading).toBeDefined();
+        collectStrings(locale).forEach((value) => {
+          expect(value.trim()).not.toBe("");
+        });
       });
     });
 
-    it("includes the English home-page copy used in the UI", () => {
-      expect(en.page.hero.headlineLine1).toBe("I build interfaces,");
-      expect(en.page.hero.headlineLine2).toBe("that feel");
-      expect(en.page.hero.headlineLine3).toBe("right.");
-      expect(en.page.hero.viewProjectsCta).toBe("View projects");
-      expect(en.page.hero.requestCvCta).toBe("Request CV");
-      expect(en.page.aboutSecondary).toBe(
-        "I enjoy working on clear product ideas, fast iteration, and the space where design, development, and business logic meet.",
-      );
+    it("provides copy for every project in both locales", () => {
+      [de, en].forEach((locale) => {
+        projects.forEach((project) => {
+          const item = locale.projects.items[project.id];
+          expect(item.title).toBeTruthy();
+          expect(item.features.length).toBeGreaterThan(0);
+          expect(item.technical.length).toBeGreaterThan(0);
+        });
+      });
+    });
+
+    it("includes the English stage copy used in the UI", () => {
+      expect(en.stage.headlineLead).toBe("I build interfaces that");
+      expect(en.stage.headlineAccent).toBe("feel right.");
+      expect(en.stage.ctaProjects).toBe("View projects");
+      expect(en.rail.items.contact).toBe("Contact");
     });
   });
 
   describe("Type Safety", () => {
-    it("returns object with expected properties", () => {
+    it("returns object with the expected top-level sections", () => {
       const translations = getTranslations("en");
 
-      expect(translations).toHaveProperty("nav");
-      expect(translations).toHaveProperty("page");
-      expect(translations).toHaveProperty("meta");
-      expect(translations).toHaveProperty("site");
+      ["meta", "common", "stage", "rail", "projects", "stack"].forEach(
+        (section) => expect(translations).toHaveProperty(section),
+      );
     });
   });
 });

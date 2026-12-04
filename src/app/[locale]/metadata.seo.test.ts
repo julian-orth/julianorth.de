@@ -17,7 +17,9 @@ describe("SEO metadata", () => {
       "x-default": "/",
     });
     expect(metadata.openGraph?.url).toBe("https://julianorth.de/en");
-    expect(metadata.twitter?.card).toBe("summary_large_image");
+    expect((metadata.twitter as { card?: string } | null)?.card).toBe(
+      "summary_large_image",
+    );
   });
 
   it("sets noindex metadata for unknown project slugs", async () => {
@@ -61,7 +63,7 @@ describe("SEO metadata", () => {
 
     expect(ogImage).toBeTruthy();
     if (ogImage && typeof ogImage === "object") {
-      expect(ogImage.alt).toMatch(/preview image/i);
+      expect((ogImage as { alt?: string }).alt).toMatch(/preview image/i);
     }
   });
 });
