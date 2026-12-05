@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { EmailCopy } from "@/components/EmailCopy";
 import { profileLinks } from "@/content/site";
 import type { Locale } from "@/i18n/routing";
@@ -37,7 +38,8 @@ export function ContactPanel({
         <PanelHeader
           title={
             <>
-              {copy.heading} <em>{copy.headingAccent}</em>
+              {copy.heading}{" "}
+              <em className={styles.accent}>{copy.headingAccent}</em>
             </>
           }
           titleClassName={styles.title}
@@ -85,6 +87,7 @@ export function ContactPanel({
                   onClick={onOpenExperience}
                 >
                   {copy.cv}
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
                 </button>
               </li>
             </ul>

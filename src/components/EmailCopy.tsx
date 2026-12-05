@@ -85,7 +85,6 @@ export function EmailCopy({ variant = "inline", className }: EmailCopyProps) {
 
   const copied = status === "copied";
   const Icon = copied ? Check : Copy;
-  const buttonText = copied ? labels.copied : labels.copy;
 
   return (
     <span
@@ -105,23 +104,20 @@ export function EmailCopy({ variant = "inline", className }: EmailCopyProps) {
         className={styles.button}
         onClick={copy}
         disabled={!isClient}
-        aria-label={variant === "inline" ? labels.copy : undefined}
+        aria-label={labels.copy}
+        title={labels.copy}
       >
         <Icon
           key={status}
           className={styles.icon}
-          size={variant === "card" ? 17 : 15}
+          size={variant === "card" ? 18 : 15}
           strokeWidth={2.2}
           aria-hidden="true"
         />
-        {variant === "card" ? (
-          <span className={styles.buttonText}>{buttonText}</span>
-        ) : (
-          copied && (
-            <span className={styles.buttonText} aria-hidden="true">
-              {labels.copied}
-            </span>
-          )
+        {copied && (
+          <span className={styles.buttonText} aria-hidden="true">
+            {labels.copied}
+          </span>
         )}
       </button>
 

@@ -50,9 +50,7 @@ describe("EmailCopy", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copy email" }));
 
     expect(writeText).toHaveBeenCalledWith(ADDRESS);
-    expect(
-      await screen.findByRole("button", { name: "Copied" }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Copied")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
       "Email address copied to clipboard",
     );
