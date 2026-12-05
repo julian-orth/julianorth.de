@@ -6,6 +6,10 @@ import type { Translations } from "@/i18n";
 import styles from "./ContactPanel.module.css";
 
 const MIN_SUBMIT_INTERVAL_MS = 8000;
+// The server rejects tokens younger than this; wait it out instead of failing.
+const TOKEN_MIN_AGE_MS = 3200;
+// Tokens expire server-side after two hours.
+const TOKEN_MAX_AGE_MS = 100 * 60 * 1000;
 const MAX_MESSAGE_LENGTH = 1500;
 const FIELD_ORDER: FieldName[] = ["name", "email", "message"];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -18,6 +22,18 @@ type ContactFormProps = {
   t: Translations["contact"]["form"];
 };
 
+/** A signed token proving this form was loaded; fetched when first needed. */
+async function fetchToken(): Promise<{ value: string; at: number } | null> {
+  try {
+    const response = await fetch("/api/contact", { cache: "no-store" });
+    if (!response.ok) return null;
+    const { token } = (await response.json()) as { token?: string };
+    return token ? { value: token, at: Date.now() } : null;
+  } catch {
+    return null;
+  }
+}
+
 export function ContactForm({ t }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -26,8 +42,10 @@ export function ContactForm({ t }: ContactFormProps) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
-  const [startedAt] = useState(() => Date.now());
+  const tokenRef = useRef<{ value: string; at: number } | null>(null);
+  const tokenRequestRef = useRef<Promise<void> | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const [lastSubmitAt, setLastSubmitAt] = useState<number | null>(null);
 
   const reset = () => {
@@ -37,6 +55,11 @@ export function ContactForm({ t }: ContactFormProps) {
     setHoneypot("");
     setErrors({});
     setSent(false);
+    requestAnimationFrame(() =>
+      formRef.current
+        ?.querySelector<HTMLElement>("#contact-name")
+        ?.focus({ preventScroll: true }),
+    );
   };
 
   const values: Record<FieldName, string> = { name, email, message };
@@ -91,8 +114,25 @@ export function ContactForm({ t }: ContactFormProps) {
     return next;
   };
 
+  // Warm the token up as soon as the user starts engaging with the form, so
+  // it is old enough by the time they press send.
+  const prepareToken = () => {
+    const current = tokenRef.current;
+    if (current && Date.now() - current.at < TOKEN_MAX_AGE_MS) return;
+    // Share one request between the focus handler and the submit handler.
+    tokenRequestRef.current ??= fetchToken()
+      .then((token) => {
+        tokenRef.current = token;
+      })
+      .finally(() => {
+        tokenRequestRef.current = null;
+      });
+    return tokenRequestRef.current;
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
     const now = Date.now();
     const nextErrors = validateAll(now);
 
@@ -112,6 +152,15 @@ export function ContactForm({ t }: ContactFormProps) {
     setLastSubmitAt(now);
 
     try {
+      await prepareToken();
+      const token = tokenRef.current;
+      if (!token) {
+        setErrors({ form: t.error });
+        return;
+      }
+      const wait = TOKEN_MIN_AGE_MS - (Date.now() - token.at);
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -120,10 +169,11 @@ export function ContactForm({ t }: ContactFormProps) {
           email: email.trim(),
           message: message.trim(),
           website: honeypot,
-          formStartedAt: startedAt,
-          submittedAt: now,
+          token: token.value,
         }),
       });
+
+      tokenRef.current = null;
 
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as {
@@ -134,159 +184,184 @@ export function ContactForm({ t }: ContactFormProps) {
       }
 
       setSent(true);
+      // The submit button is about to become inert; keep focus in the dialog
+      // flow by moving it to the confirmation.
+      requestAnimationFrame(() =>
+        successRef.current?.focus({ preventScroll: true }),
+      );
     } catch {
+      tokenRef.current = null;
       setErrors({ form: t.error });
     } finally {
       setSubmitting(false);
     }
   };
 
-  if (sent) {
-    return (
-      <div className={styles.success} role="status">
-        <CircleCheck size={40} strokeWidth={2.2} aria-hidden="true" />
-        <p className={styles.successTitle}>{t.successTitle}</p>
-        <p>{t.success}</p>
-        <button type="button" className={styles.textButton} onClick={reset}>
-          {t.newMessage}
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form
-      ref={formRef}
-      className={styles.form}
-      onSubmit={handleSubmit}
-      noValidate
-    >
-      <div className={styles.fieldRow}>
+    <div className={styles.formStack} data-state={sent ? "sent" : "form"}>
+      <form
+        ref={formRef}
+        className={styles.form}
+        onSubmit={handleSubmit}
+        noValidate
+        onFocusCapture={() => void prepareToken()}
+        inert={sent}
+        aria-hidden={sent}
+      >
+        <div className={styles.fieldRow}>
+          <Field
+            id="contact-name"
+            label={t.nameLabel}
+            error={errors.name}
+            input={
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                className={styles.input}
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  handleChange("name", event.target.value);
+                }}
+                onBlur={() => handleBlur("name")}
+                placeholder={t.namePlaceholder}
+                autoComplete="name"
+                required
+                readOnly={submitting}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={
+                  errors.name ? "contact-name-error" : undefined
+                }
+              />
+            }
+          />
+          <Field
+            id="contact-email"
+            label={t.emailLabel}
+            error={errors.email}
+            input={
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                className={styles.input}
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  handleChange("email", event.target.value);
+                }}
+                onBlur={() => handleBlur("email")}
+                placeholder={t.emailPlaceholder}
+                autoComplete="email"
+                required
+                readOnly={submitting}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={
+                  errors.email ? "contact-email-error" : undefined
+                }
+              />
+            }
+          />
+        </div>
+
+        {/* Honeypot: invisible to people, tempting to bots. */}
+        <div className={styles.honeypot} aria-hidden="true">
+          <label htmlFor="contact-website">{t.honeypotLabel}</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+          />
+        </div>
+
         <Field
-          id="contact-name"
-          label={t.nameLabel}
-          error={errors.name}
-          input={
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              className={styles.input}
-              value={name}
-              onChange={(event) => {
-                setName(event.target.value);
-                handleChange("name", event.target.value);
-              }}
-              onBlur={() => handleBlur("name")}
-              placeholder={t.namePlaceholder}
-              autoComplete="name"
-              required
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "contact-name-error" : undefined}
-            />
+          id="contact-message"
+          label={t.messageLabel}
+          error={errors.message}
+          hint={
+            <span
+              className={`${styles.counter} ${
+                message.length > MAX_MESSAGE_LENGTH ? styles.counterOver : ""
+              }`}
+            >
+              {message.length} / {MAX_MESSAGE_LENGTH}
+            </span>
           }
-        />
-        <Field
-          id="contact-email"
-          label={t.emailLabel}
-          error={errors.email}
           input={
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
+            <textarea
+              id="contact-message"
+              name="message"
               className={styles.input}
-              value={email}
+              rows={5}
+              value={message}
               onChange={(event) => {
-                setEmail(event.target.value);
-                handleChange("email", event.target.value);
+                setMessage(event.target.value);
+                handleChange("message", event.target.value);
               }}
-              onBlur={() => handleBlur("email")}
-              placeholder={t.emailPlaceholder}
-              autoComplete="email"
+              onBlur={() => handleBlur("message")}
+              placeholder={t.messagePlaceholder}
               required
-              aria-invalid={Boolean(errors.email)}
+              readOnly={submitting}
+              aria-invalid={Boolean(errors.message)}
               aria-describedby={
-                errors.email ? "contact-email-error" : undefined
+                errors.message
+                  ? "contact-message-error"
+                  : "contact-message-count"
               }
             />
           }
         />
-      </div>
 
-      {/* Honeypot: invisible to people, tempting to bots. */}
-      <div className={styles.honeypot} aria-hidden="true">
-        <label htmlFor="contact-website">{t.honeypotLabel}</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(event) => setHoneypot(event.target.value)}
-        />
-      </div>
+        <button
+          type="submit"
+          className={styles.submit}
+          aria-disabled={submitting}
+          aria-busy={submitting}
+        >
+          {submitting ? t.sending : t.submit}
+          {submitting ? (
+            <LoaderCircle
+              className={styles.spinner}
+              size={18}
+              aria-hidden="true"
+            />
+          ) : (
+            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+          )}
+        </button>
 
-      <Field
-        id="contact-message"
-        label={t.messageLabel}
-        error={errors.message}
-        hint={
-          <span
-            className={`${styles.counter} ${
-              message.length > MAX_MESSAGE_LENGTH ? styles.counterOver : ""
-            }`}
-          >
-            {message.length} / {MAX_MESSAGE_LENGTH}
-          </span>
-        }
-        input={
-          <textarea
-            id="contact-message"
-            name="message"
-            className={styles.input}
-            rows={5}
-            value={message}
-            onChange={(event) => {
-              setMessage(event.target.value);
-              handleChange("message", event.target.value);
-            }}
-            onBlur={() => handleBlur("message")}
-            placeholder={t.messagePlaceholder}
-            required
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={
-              errors.message ? "contact-message-error" : "contact-message-count"
-            }
-          />
-        }
-      />
+        {errors.form ? (
+          <p className={styles.formError} role="alert">
+            {errors.form}
+          </p>
+        ) : null}
+      </form>
 
-      <button
-        type="submit"
-        className={styles.submit}
-        disabled={submitting}
-        aria-busy={submitting}
+      <div
+        className={styles.success}
+        role="status"
+        tabIndex={-1}
+        ref={successRef}
+        inert={!sent}
+        aria-hidden={!sent}
       >
-        {submitting ? t.sending : t.submit}
-        {submitting ? (
-          <LoaderCircle
-            className={styles.spinner}
-            size={18}
-            aria-hidden="true"
-          />
-        ) : (
-          <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-        )}
-      </button>
-
-      {errors.form ? (
-        <p className={styles.formError} role="alert">
-          {errors.form}
-        </p>
-      ) : null}
-    </form>
+        {sent ? (
+          <>
+            <CircleCheck size={40} strokeWidth={2.2} aria-hidden="true" />
+            <p className={styles.successTitle}>{t.successTitle}</p>
+            <p>{t.success}</p>
+            <button type="button" className={styles.textButton} onClick={reset}>
+              {t.newMessage}
+            </button>
+          </>
+        ) : null}
+      </div>
+    </div>
   );
 }
 

@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   screen,
@@ -261,13 +262,21 @@ describe("Contact form", () => {
       screen.getByText("Please enter your email address."),
     ).toBeInTheDocument();
     expect(screen.getByText("Please enter a message.")).toBeInTheDocument();
-    expect(fetchSpy).not.toHaveBeenCalled();
+    // Nothing is posted; only the form token may have been requested.
+    expect(
+      fetchSpy.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(0);
   });
 
   it("submits valid input to /api/contact and confirms", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify({ ok: true })));
+      .mockImplementation(async (_url, init) =>
+        init?.method === "POST"
+          ? new Response(JSON.stringify({ ok: true }))
+          : new Response(JSON.stringify({ token: "signed-token" })),
+      );
     openContact();
 
     fireEvent.change(screen.getByLabelText("Name"), {
@@ -281,13 +290,23 @@ describe("Contact form", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
 
+    // The form waits until its token is old enough for the server.
+    await act(() => vi.advanceTimersByTimeAsync(4000));
+
     await waitFor(() =>
       expect(screen.getByText("Message sent")).toBeInTheDocument(),
     );
-    expect(fetchSpy).toHaveBeenCalledWith(
-      "/api/contact",
-      expect.objectContaining({ method: "POST" }),
+    const post = fetchSpy.mock.calls.find(
+      ([, init]) => init?.method === "POST",
     );
+    expect(post?.[0]).toBe("/api/contact");
+    expect(JSON.parse(post?.[1]?.body as string)).toMatchObject({
+      name: "Ada",
+      email: "ada@example.com",
+      message: "Hello",
+      token: "signed-token",
+    });
+    vi.useRealTimers();
   });
 
   it("validates a field when it loses focus, not while typing", () => {

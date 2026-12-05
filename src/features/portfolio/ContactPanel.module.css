@@ -187,6 +187,8 @@ textarea.input {
   align-items: center;
   gap: 10px;
   min-height: 52px;
+  min-width: 212px;
+  justify-content: center;
   padding: 0 26px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -196,7 +198,7 @@ textarea.input {
   font-weight: 600;
 }
 
-.submit:disabled {
+.submit[aria-disabled="true"] {
   opacity: 0.7;
   cursor: progress;
 }
@@ -205,13 +207,55 @@ textarea.input {
   animation: spin 1s linear infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .formStack > * {
+    transition-duration: 0.01s;
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* Form and confirmation share one grid cell, so swapping them never
+   changes the layout height and they can cross-fade. */
+.formStack {
+  display: grid;
+}
+
+.formStack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.45s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.formStack[data-state="sent"] > .form {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.35s;
+  pointer-events: none;
+}
+
+.formStack[data-state="form"] > .success {
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.formStack[data-state="sent"] > .success {
+  transition-delay: 0.12s, 0.12s, 0s;
+}
+
 .success {
+  align-self: start;
+  outline: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
