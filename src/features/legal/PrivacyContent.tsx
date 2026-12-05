@@ -36,6 +36,7 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
         <p>{t.section2p1}</p>
         <p>{t.section2p2}</p>
         <p>{t.section2p3}</p>
+        <p>{t.section2p4}</p>
       </section>
 
       <section className={styles.section}>
@@ -73,6 +74,11 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
           ))}
         </ul>
         <p>{t.section4aP2}</p>
+
+        <Heading level={sub}>{t.section4b}</Heading>
+        <p>{t.section4bP1}</p>
+        <p>{t.section4bP2}</p>
+        <p>{t.section4bP3}</p>
       </section>
 
       <section className={styles.section}>

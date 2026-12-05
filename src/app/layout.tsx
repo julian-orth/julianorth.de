@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Instrument_Sans,
   Instrument_Serif,
@@ -44,7 +45,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

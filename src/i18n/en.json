@@ -371,6 +371,7 @@
     "section2p1": "This website is hosted externally. Personal data collected on this website may be stored on the servers of the hosting provider. This may include IP addresses, contact requests, and meta and communication data.",
     "section2p2": "External hosting is carried out for the purpose of fulfilling contracts with potential and existing customers (Art. 6 para. 1 lit. b GDPR) and in the interest of secure, fast, and efficient provision of our online offering (Art. 6 para. 1 lit. f GDPR). If consent was requested, processing takes place on the basis of Art. 6 para. 1 lit. a GDPR and section 25 para. 1 TDDDG.",
     "section2p3": "The host will process your data only to the extent required to fulfill its service obligations and will follow our instructions.",
+    "section2p4": "The host is Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. The website is served from servers in the EU (Frankfurt am Main). Because Vercel is a US company, a transfer of data to the USA cannot be ruled out. A data processing agreement under Art. 28 GDPR is in place with Vercel. Transfers rely on the European Commission's adequacy decision for the EU-US Data Privacy Framework and, in addition, on standard contractual clauses.",
     "section3": "3. General notes and mandatory information",
     "section3a": "Data protection",
     "section3aP1": "The operators of this website take the protection of your personal data very seriously. We treat your personal data confidentially and in accordance with legal data protection regulations and this privacy policy.",
@@ -396,12 +397,16 @@
       "IP address"
     ],
     "section4aP2": "This data is not merged with other data sources. Collection is based on Art. 6 para. 1 lit. f GDPR.",
+    "section4b": "Vercel Web Analytics",
+    "section4bP1": "This website uses Vercel Web Analytics, a service of Vercel Inc. (see the Hosting section), for anonymous audience measurement. It records page views, the referrer, the country of origin, and the browser, operating system, and device type.",
+    "section4bP2": "No cookies are set, and no information is stored on or read from your device. Visitors are not recognized across several days or websites: to tell requests apart, a hash value that changes daily is generated, from which you cannot be identified. Your IP address is not stored.",
+    "section4bP3": "Processing is based on Art. 6 para. 1 lit. f GDPR. My legitimate interest is the statistical evaluation of usage in order to improve the website. You can object to this processing at any time with effect for the future by sending an email to the address given above.",
     "subject": "Privacy",
     "emailLabel": "Email:",
     "section5": "5. Contact form and email enquiries",
     "section5p1": "When you write to me via the contact form or by email, I process your details (name, email address, message) to handle your enquiry and for any follow-up questions. The legal basis is Art. 6 para. 1 lit. b GDPR where your enquiry relates to a contract or pre-contractual measures, otherwise Art. 6 para. 1 lit. f GDPR (legitimate interest in answering enquiries).",
-    "section5p2": "To send the message I use the email service Resend, which acts as a processor on my behalf. As spam protection, technical details such as the time of input are also checked; these are not stored. Your details are deleted once the enquiry has been resolved and no statutory retention duties apply.",
-    "section5p3": "This website does not use cookies for tracking and does not use analytics tools. Fonts are served from the site's own server, so no data is transmitted to third parties for that purpose."
+    "section5p2": "To send the message I use the email service Resend, which acts as a processor on my behalf. As protection against spam and abuse, technical details such as the time of input are also checked, and your IP address is processed briefly in the server's memory to limit the number of requests per time window (Art. 6 para. 1 lit. f GDPR). This data is not stored permanently. Your details are deleted once the enquiry has been resolved and no statutory retention duties apply.",
+    "section5p3": "This website does not use cookies. Fonts are served from the site's own server, so no data is transmitted to third parties for that purpose."
   },
   "imprint": {
     "meta": {
