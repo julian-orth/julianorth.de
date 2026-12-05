@@ -1,5 +1,5 @@
 export type Project = {
-  /** Stable id; doubles as the case-study slug and the i18n item key. */
+  /** Stable id; doubles as the deep-link slug and the i18n item key. */
   id: ProjectId;
   year: string;
   tags: readonly string[];
@@ -8,8 +8,6 @@ export type Project = {
   repoUrl: string;
   /** Screenshots, first one is used as the cover. */
   images: readonly string[];
-  /** Whether a dedicated case-study page exists at /projects/[id]. */
-  hasCaseStudy: boolean;
 };
 
 export type ProjectId =
@@ -26,7 +24,6 @@ export const projects: readonly Project[] = [
       "/images/projects/carbon-dashboard.png",
       "/images/projects/carbon-review.png",
     ],
-    hasCaseStudy: true,
   },
   {
     id: "ai-movie-recommender",
@@ -38,7 +35,6 @@ export const projects: readonly Project[] = [
       "/images/projects/popcornai_screenshot.png",
       "/images/projects/popcorinai_screenshot2.png",
     ],
-    hasCaseStudy: true,
   },
   {
     id: "frontend-toolkit",
@@ -50,14 +46,5 @@ export const projects: readonly Project[] = [
       "/images/projects/developertools_screenshot2.png",
       "/images/projects/developertools_screenshot.png",
     ],
-    hasCaseStudy: true,
   },
 ];
-
-export const caseStudyProjects = projects.filter(
-  (project) => project.hasCaseStudy,
-);
-
-export function getProject(id: string): Project | undefined {
-  return projects.find((project) => project.id === id);
-}

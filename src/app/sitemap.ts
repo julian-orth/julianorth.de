@@ -1,11 +1,9 @@
 import { MetadataRoute } from "next";
-import { caseStudyProjects } from "@/content/projects";
 import { getSiteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const locales = ["de", "en"];
-  const projectSlugs = caseStudyProjects.map((project) => project.id);
   const lastModified = new Date().toISOString();
 
   const localizedUrl = (locale: "de" | "en", path: string) => {
@@ -15,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : `${baseUrl}${normalizedPath}`;
   };
 
-  // Generate URLs for all locales
   const localeUrls = locales.flatMap((locale) => [
     {
       url: localizedUrl(locale as "de" | "en", "/"),
@@ -55,21 +52,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
-  // Generate URLs for all project pages
-  const projectUrls = locales.flatMap((locale) =>
-    projectSlugs.map((slug) => ({
-      url: localizedUrl(locale as "de" | "en", `/projects/${slug}`),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: {
-        languages: {
-          de: localizedUrl("de", `/projects/${slug}`),
-          en: localizedUrl("en", `/projects/${slug}`),
-        },
-      },
-    })),
-  );
-
-  return [...localeUrls, ...projectUrls];
+  return localeUrls;
 }

@@ -70,23 +70,18 @@
     "details": "Details",
     "allProjects": "Alle Projekte",
     "nextProject": "Nächstes Projekt",
-    "counter": "{current} / {total}",
-    "live": "Live",
-    "code": "Code",
-    "caseStudy": "Fallstudie lesen",
+    "live": "Live ansehen",
+    "code": "Code auf GitHub",
     "fields": {
-      "role": "Meine Rolle",
-      "year": "Jahr",
       "highlights": "Highlights",
       "implementation": "Umsetzung"
     },
-    "screenshotAlt": "Screenshot von {title}",
+    "screenshotAlt": "Screenshot {index} von {title}",
     "items": {
       "carbon-receipts": {
         "title": "Carbon Receipts",
         "kind": "Produkt",
         "description": "Kassenbon fotografieren und den CO₂e-Fußabdruck sehen. Eine KI liest die Posten, getesteter Code rechnet.",
-        "role": "Konzept, Design & Full-Stack-Entwicklung",
         "features": [
           "Bon-Upload per Foto mit Live-Status über Realtime",
           "Prüfansicht mit Konfidenz-Markierung, CO₂e-Vorschau und Quelle jedes Faktors",
@@ -110,7 +105,6 @@
         "title": "PopcornAI",
         "kind": "Produkt",
         "description": "KI-gestützte Filmempfehlungsplattform mit stimmungsbasierter Suche, personalisierten Vorschlägen und Firebase-Authentifizierung.",
-        "role": "Full-Stack-Entwicklung",
         "features": [
           "KI-gestützte Filmempfehlungen mit OpenAI API",
           "Stimmungsbasierte Suche mit 8 verschiedenen emotionalen Zuständen",
@@ -136,7 +130,6 @@
         "title": "Frontend Toolkit",
         "kind": "Tool",
         "description": "Datenschutzfreundliche Sammlung mit über 15 Entwickler-Tools, darunter JSON-Formatter, UUID-Generator und Base64-Encoder - komplett clientseitig.",
-        "role": "Full-Stack-Entwicklung & Design",
         "features": [
           "JSON Formatter – JSON validieren, verschönern und formatieren mit Syntax-Hervorhebung",
           "UUID Generator – Eindeutige Kennungen mit Unterstützung für v1, v4 und v7 erstellen",
@@ -171,7 +164,13 @@
         ]
       }
     },
-    "moreOnGithub": "Weitere Projekte auf GitHub"
+    "moreOnGithub": "Weitere Projekte auf GitHub",
+    "switcherLabel": "Zwischen Projekten wechseln",
+    "technologies": "Technologien",
+    "screenshots": "Screenshots",
+    "zoom": "Vergrößern",
+    "zoomImage": "Screenshot {index} vergrößern",
+    "galleryHint": "{count} Screenshots · zum Vergrößern antippen"
   },
   "stack": {
     "kicker": "02 / Stack",
@@ -335,24 +334,7 @@
       }
     }
   },
-  "projectDetail": {
-    "notFound": "Projekt nicht gefunden",
-    "liveDemo": "Live Demo",
-    "viewCode": "Code ansehen",
-    "projectDetails": "Projektdetails",
-    "year": "Jahr",
-    "role": "Rolle",
-    "technologies": "Technologien",
-    "keyFeatures": "Hauptmerkmale",
-    "technicalImplementation": "Technische Umsetzung",
-    "projectImages": "Screenshots",
-    "bottomHeading": "Interessiert an diesem Projekt?",
-    "bottomCopy": "Sieh dir die Live-Demo oder den Quellcode an",
-    "visitLiveSite": "Live-Site besuchen",
-    "viewOnGitHub": "Auf GitHub ansehen"
-  },
   "lightbox": {
-    "openImage": "Screenshot öffnen",
     "close": "Lightbox schließen",
     "previous": "Vorheriges Bild",
     "next": "Nächstes Bild"

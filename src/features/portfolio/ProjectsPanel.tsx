@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
+import ImageLightbox from "@/components/ImageLightbox";
 import { projects, type Project } from "@/content/projects";
 import { profileLinks } from "@/content/site";
-import { buildLocalizedPath, type Locale } from "@/i18n/routing";
 import type { Translations } from "@/i18n";
 import { Drawer, revealStyle } from "./Drawer";
 import { PanelHeader } from "./PanelHeader";
@@ -16,7 +16,6 @@ import shared from "./Portfolio.module.css";
 import styles from "./ProjectsPanel.module.css";
 
 type ProjectsPanelProps = {
-  locale: Locale;
   t: Translations;
   open: boolean;
   /** Index of the project whose detail view is shown, or null for the list. */
@@ -26,10 +25,7 @@ type ProjectsPanelProps = {
   onClose: () => void;
 };
 
-const PREVIEW_ITEMS = 3;
-
 export function ProjectsPanel({
-  locale,
   t,
   open,
   detailIndex,
@@ -47,7 +43,12 @@ export function ProjectsPanel({
   useSheetDismiss(detailRef, open && detailOpen, onCloseDetail);
 
   return (
-    <Drawer id="projects" label={t.rail.items.projects} open={open} onDismiss={onClose}>
+    <Drawer
+      id="projects"
+      label={t.rail.items.projects}
+      open={open}
+      onDismiss={onClose}
+    >
       <div
         className={`${shared.drawerBody} ${styles.list} ${detailOpen ? styles.listDimmed : ""}`}
         inert={detailOpen}
@@ -114,12 +115,11 @@ export function ProjectsPanel({
       >
         <ProjectDetail
           key={projects[activeIndex].id}
-          locale={locale}
           t={t}
           project={projects[activeIndex]}
           index={activeIndex}
           onBack={onCloseDetail}
-          onNext={() => onOpenDetail((activeIndex + 1) % projects.length)}
+          onSelect={onOpenDetail}
         />
       </article>
     </Drawer>
@@ -127,28 +127,38 @@ export function ProjectsPanel({
 }
 
 type ProjectDetailProps = {
-  locale: Locale;
   t: Translations;
   project: Project;
   index: number;
   onBack: () => void;
-  onNext: () => void;
+  onSelect: (index: number) => void;
 };
 
 function ProjectDetail({
-  locale,
   t,
   project,
   index,
   onBack,
-  onNext,
+  onSelect,
 }: ProjectDetailProps) {
   const copy = t.projects;
   const text = copy.items[project.id];
-  const cover = project.images[0];
+  const nextIndex = (index + 1) % projects.length;
+  const nextTitle = copy.items[projects[nextIndex].id].title;
+  const switcherRef = useRef<HTMLElement>(null);
+
+  // On narrow screens the switcher scrolls sideways: bring the current
+  // project's tab into view without moving the page.
+  useEffect(() => {
+    const nav = switcherRef.current;
+    const current = nav?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!nav || !current) return;
+    nav.scrollLeft =
+      current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+  }, []);
 
   return (
-    <div className={styles.detailScroll}>
+    <>
       <div className={styles.detailTop}>
         <button
           type="button"
@@ -157,86 +167,237 @@ function ProjectDetail({
           data-detail-back
         >
           <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
-          {copy.allProjects}
+          <span className={styles.backLabel}>{copy.allProjects}</span>
         </button>
-        <span className={styles.detailMeta}>
-          {copy.counter
-            .replace("{current}", String(index + 1).padStart(2, "0"))
-            .replace("{total}", String(projects.length).padStart(2, "0"))}
-          {" · "}
-          {text.kind} · {project.year}
-        </span>
-      </div>
-
-      <h3 className={styles.detailTitle}>{text.title}</h3>
-
-      {cover ? (
-        <div className={styles.cover}>
-          <Image
-            src={cover}
-            alt={copy.screenshotAlt.replace("{title}", text.title)}
-            fill
-            sizes="(max-width: 900px) 100vw, 820px"
-            className={styles.coverImage}
-          />
-        </div>
-      ) : null}
-
-      <p className={styles.lead}>{text.description}</p>
-
-      <dl className={styles.fields}>
-        <div className={styles.field}>
-          <dt>{copy.fields.role}</dt>
-          <dd>{text.role}</dd>
-        </div>
-        <div className={styles.field}>
-          <dt>{copy.fields.highlights}</dt>
-          <dd>
-            <ul className={styles.bullets}>
-              {text.features.slice(0, PREVIEW_ITEMS).map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div className={styles.field}>
-          <dt>{copy.fields.implementation}</dt>
-          <dd>
-            <ul className={styles.bullets}>
-              {text.technical.slice(0, PREVIEW_ITEMS).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      </dl>
-
-      <div className={styles.detailFooter}>
-        <ul className={styles.tags} aria-label={t.projectDetail.technologies}>
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+        <nav
+          ref={switcherRef}
+          className={styles.switcher}
+          aria-label={copy.switcherLabel}
+        >
+          {projects.map((item, itemIndex) => (
+            <button
+              key={item.id}
+              type="button"
+              className={styles.switch}
+              aria-current={itemIndex === index ? "true" : undefined}
+              onClick={() => {
+                if (itemIndex !== index) onSelect(itemIndex);
+              }}
+            >
+              <span className={styles.switchNumber}>
+                {String(itemIndex + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.switchTitle}>
+                {copy.items[item.id].title}
+              </span>
+            </button>
           ))}
-        </ul>
-        <div className={styles.links}>
-          {project.liveUrl ? (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              {copy.live} ↗
-            </a>
-          ) : null}
-          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-            {copy.code} ↗
-          </a>
-          {project.hasCaseStudy ? (
-            <Link href={buildLocalizedPath(locale, `/projects/${project.id}`)}>
-              {copy.caseStudy}
-            </Link>
-          ) : null}
-          <button type="button" className={styles.nextButton} onClick={onNext}>
-            {copy.nextProject}
-            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
+        </nav>
       </div>
-    </div>
+
+      <div className={styles.detailScroll}>
+        <header className={styles.hero}>
+          <p className={styles.detailMeta}>
+            <span>{text.kind}</span>
+            <span aria-hidden="true">/</span>
+            <span>{project.year}</span>
+          </p>
+          <h3 className={styles.detailTitle}>{text.title}</h3>
+          <p className={styles.lead}>{text.description}</p>
+          <div className={styles.actions}>
+            {project.liveUrl ? (
+              <a
+                className={styles.actionPrimary}
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.live}
+                <ArrowUpRight size={18} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            ) : null}
+            <a
+              className={styles.actionSecondary}
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.code}
+              <ArrowUpRight size={18} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+            <ul className={styles.tags} aria-label={copy.technologies}>
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        <Gallery t={t} images={project.images} title={text.title} />
+
+        <ItemSection
+          label={copy.fields.highlights}
+          items={text.features}
+          variant="grid"
+        />
+        <ItemSection
+          label={copy.fields.implementation}
+          items={text.technical}
+          variant="rows"
+        />
+
+        <button
+          type="button"
+          className={styles.nextProject}
+          onClick={() => onSelect(nextIndex)}
+        >
+          <span className={styles.nextLabel}>{copy.nextProject}</span>
+          <span className={styles.nextTitle}>
+            {nextTitle}
+            <ArrowRight size={28} strokeWidth={2} aria-hidden="true" />
+          </span>
+        </button>
+      </div>
+    </>
+  );
+}
+
+type GalleryProps = {
+  t: Translations;
+  images: readonly string[];
+  title: string;
+};
+
+/** Cover screenshot with the remaining ones as tiles; every image zooms. */
+function Gallery({ t, images, title }: GalleryProps) {
+  const copy = t.projects;
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  if (images.length === 0) return null;
+
+  const open = (index: number, trigger: HTMLButtonElement) => {
+    triggerRef.current = trigger;
+    setOpenIndex(index);
+  };
+  const close = () => {
+    setOpenIndex(null);
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+  const alt = (index: number) =>
+    copy.screenshotAlt
+      .replace("{title}", title)
+      .replace("{index}", String(index + 1));
+  const zoomLabel = (index: number) =>
+    copy.zoomImage.replace("{index}", String(index + 1));
+
+  return (
+    <section className={styles.gallery} aria-label={copy.screenshots}>
+      <button
+        type="button"
+        className={styles.cover}
+        onClick={(event) => open(0, event.currentTarget)}
+        aria-label={zoomLabel(0)}
+      >
+        <Image
+          src={images[0]}
+          alt={alt(0)}
+          fill
+          sizes="(max-width: 900px) 100vw, 820px"
+          className={styles.coverImage}
+        />
+        <span className={styles.zoomBadge} aria-hidden="true">
+          <Maximize2 size={14} strokeWidth={2.2} />
+          {copy.zoom}
+        </span>
+      </button>
+      {images.length > 1 ? (
+        <ul className={styles.thumbs}>
+          {images.slice(1).map((src, offset) => {
+            const imageIndex = offset + 1;
+            return (
+              <li key={src}>
+                <button
+                  type="button"
+                  className={styles.thumb}
+                  onClick={(event) => open(imageIndex, event.currentTarget)}
+                  aria-label={zoomLabel(imageIndex)}
+                >
+                  <Image
+                    src={src}
+                    alt={alt(imageIndex)}
+                    fill
+                    sizes="200px"
+                    className={styles.thumbImage}
+                  />
+                  <span className={styles.thumbZoom} aria-hidden="true">
+                    <Maximize2 size={14} strokeWidth={2.2} />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+          <li className={styles.galleryHint} aria-hidden="true">
+            {copy.galleryHint.replace("{count}", String(images.length))}
+          </li>
+        </ul>
+      ) : null}
+      {openIndex !== null
+        ? createPortal(
+            <ImageLightbox
+              images={[...images]}
+              currentIndex={openIndex}
+              onClose={close}
+              title={title}
+            />,
+            document.body,
+          )
+        : null}
+    </section>
+  );
+}
+
+type ItemSectionProps = {
+  label: string;
+  items: readonly string[];
+  /** grid: numbered tiles; rows: a numbered spec sheet. */
+  variant: "grid" | "rows";
+};
+
+/** "Name – explanation" items get the name set apart. */
+function splitItem(item: string) {
+  const match = item.match(/^(.{2,40}?)\s[–—]\s(.+)$/);
+  return match
+    ? { name: match[1], rest: match[2] }
+    : { name: null, rest: item };
+}
+
+function ItemSection({ label, items, variant }: ItemSectionProps) {
+  return (
+    <section className={styles.itemSection} aria-label={label}>
+      <h4 className={styles.itemHead}>
+        <span>{label}</span>
+        <span className={styles.itemCount}>
+          {String(items.length).padStart(2, "0")}
+        </span>
+      </h4>
+      <ol className={variant === "grid" ? styles.itemGrid : styles.itemRows}>
+        {items.map((item, itemIndex) => {
+          const { name, rest } =
+            variant === "grid" ? splitItem(item) : { name: null, rest: item };
+          return (
+            <li key={item} className={styles.item}>
+              <span className={styles.itemNumber} aria-hidden="true">
+                {String(itemIndex + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.itemText}>
+                {name ? <strong>{name}</strong> : null}
+                {rest}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }

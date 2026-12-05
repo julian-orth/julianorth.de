@@ -6,7 +6,7 @@ describe("sitemap metadata", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://julianorth.de";
     const result = sitemap();
 
-    expect(result.length).toBe(12);
+    expect(result.length).toBe(6);
 
     const homeDe = result.find(
       (entry) => entry.url === "https://julianorth.de",
@@ -23,22 +23,12 @@ describe("sitemap metadata", () => {
     });
   });
 
-  it("includes project detail pages for each locale", () => {
+  it("lists no separate project pages", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://julianorth.de";
     const result = sitemap();
 
-    expect(
-      result.some(
-        (entry) =>
-          entry.url === "https://julianorth.de/projects/ai-movie-recommender",
-      ),
-    ).toBe(true);
-
-    expect(
-      result.some(
-        (entry) =>
-          entry.url === "https://julianorth.de/en/projects/frontend-toolkit",
-      ),
-    ).toBe(true);
+    expect(result.some((entry) => entry.url.includes("/projects/"))).toBe(
+      false,
+    );
   });
 });

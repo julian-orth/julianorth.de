@@ -8,7 +8,7 @@
  *
  * Bump VERSION to drop every old cache on the next activation.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pages-${VERSION}`;
 const STATIC = `static-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;

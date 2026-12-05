@@ -233,7 +233,7 @@
   right: 0;
   display: flex;
   flex-direction: column;
-  width: min(820px + var(--rail-size), 94%);
+  width: min(860px + var(--rail-size), 94%);
   overflow: clip;
   border-radius: var(--radius-frame) 0 0 var(--radius-frame);
   background: var(--night);
@@ -242,6 +242,17 @@
   transform: translateX(104%);
   transition: transform 0.65s var(--ease-drawer);
   --focus-ring: var(--paper);
+  /* Diagonal hatching, the same motif as the career break in the CV. */
+  --hatch: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--paper) 17%, transparent) 0 1.5px,
+    transparent 1.5px 8px
+  );
+  --hatch-accent: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--panel-projects) 55%, transparent) 0 1.5px,
+    transparent 1.5px 6px
+  );
 }
 
 .detailOpen {
@@ -253,166 +264,457 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 40px;
   margin-right: var(--rail-reserve);
-  padding: 0 var(--detail-pad) var(--detail-pad);
+  padding: 28px var(--detail-pad) var(--detail-pad);
   overflow: hidden auto;
 }
 
+/* Fixed bar above the scroll area: back to the list plus a compact switcher
+   between all projects. The scrollbar starts below it. */
 .detailTop {
-  /* Back button stays reachable while the project detail scrolls. */
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex: 0 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin: 0 calc(-1 * var(--detail-pad));
-  padding: var(--detail-pad) var(--detail-pad) 12px;
-  background: var(--night);
+  margin-right: var(--rail-reserve);
+  padding: 18px var(--detail-pad) 14px;
+  border-bottom: 1px solid var(--night-line);
 }
 
 .backButton {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: var(--tap-target);
-  padding: 0 16px 0 10px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 14px 0 10px;
   border: 1px solid var(--night-line);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--paper);
-  font-size: 14px;
+  font-size: 13px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.backButton:hover {
+  border-color: var(--paper);
+}
+
+.switcher {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--night-raised);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.switch {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--night-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.switch:hover {
+  color: var(--paper);
+}
+
+.switch[aria-current="true"] {
+  background: var(--panel-projects);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+}
+
+.switchNumber {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Hero: what it is, then straight to the live site and the code. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .detailMeta {
-  font-family: var(--font-mono-stack);
-  font-size: 13px;
-  color: var(--night-muted);
-}
-
-.detailTitle {
-  font-size: clamp(30px, 3.4vw, 50px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.cover {
-  position: relative;
-  flex: 0 0 auto;
-  height: 220px;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--night-raised);
-}
-
-.coverImage {
-  object-fit: cover;
-  object-position: top;
-}
-
-.lead {
-  max-width: 62ch;
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-.fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px 28px;
-}
-
-.field {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field dt {
+  flex-wrap: wrap;
+  gap: 10px;
   font-family: var(--font-mono-stack);
   font-size: 12px;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--panel-projects-soft);
 }
 
-.field dd {
-  font-size: 16px;
-  line-height: 1.5;
+.detailTitle {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
-.bullets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-left: 18px;
-  list-style: disc;
+.lead {
+  max-width: 58ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--paper) 86%, transparent);
 }
 
-.detailFooter {
+.actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid var(--night-line);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.actionPrimary,
+.actionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.actionPrimary {
+  background: var(--panel-projects);
+  color: var(--ink);
+}
+
+.actionPrimary:hover {
+  background: var(--paper);
+}
+
+.actionSecondary {
+  border: 1px solid var(--night-line);
+  color: var(--paper);
+}
+
+.actionSecondary:hover {
+  border-color: var(--paper);
+}
+
+.actionPrimary svg,
+.actionSecondary svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.actionPrimary:hover svg,
+.actionSecondary:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  margin-left: auto;
 }
 
 .tags li {
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: #262626;
+  padding: 5px 10px;
+  border: 1px solid var(--night-line);
+  border-radius: 6px;
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  color: var(--night-muted);
+}
+
+/* ---------- Gallery: cover, tiles below, every image opens large ---------- */
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover,
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius-card);
+  background: var(--night-raised);
+  cursor: zoom-in;
+}
+
+.cover {
+  aspect-ratio: 16 / 9;
+}
+
+.coverImage,
+.thumbImage {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.cover:hover .coverImage,
+.thumb:hover .thumbImage {
+  transform: scale(1.03);
+}
+
+.zoomBadge,
+.thumbZoom {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--paper);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.zoomBadge {
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 14px 8px 12px;
   font-family: var(--font-mono-stack);
   font-size: 12px;
 }
 
-.links {
+.thumbZoom {
+  right: 8px;
+  bottom: 8px;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.cover:hover .zoomBadge,
+.cover:focus-visible .zoomBadge,
+.thumb:hover .thumbZoom,
+.thumb:focus-visible .thumbZoom {
+  background: var(--panel-projects);
+  color: var(--ink);
+}
+
+.thumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
-  font-size: 15px;
+  gap: 10px;
 }
 
-.links a {
+.thumbs li:not(.galleryHint) {
+  width: clamp(120px, 22%, 180px);
+}
+
+.thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+}
+
+.galleryHint {
+  margin-left: 6px;
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  color: var(--night-muted);
+}
+
+/* ---------- Highlights & implementation ---------- */
+
+.itemSection {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hatched label band, the section's "tab". */
+.itemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 2px solid var(--paper);
+  background: var(--hatch);
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.itemCount {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--night);
+  color: var(--panel-projects-soft);
+}
+
+.itemGrid,
+.itemRows {
+  display: grid;
+}
+
+/* Highlights: tiles with a hairline grid between them. Each tile draws its
+   own right and bottom rule, so a half-empty last row stays clean. */
+.itemGrid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* Clips the outer right rule; the 1px keeps the bottom rules visible. */
+  overflow: hidden;
+  padding-bottom: 1px;
+}
+
+.itemGrid .item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px 22px;
+  box-shadow: 1px 1px 0 var(--night-line);
+}
+
+/* Implementation: a numbered spec sheet. */
+.itemRows .item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--night-line);
+}
+
+.itemNumber {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  min-height: var(--tap-target);
-  text-decoration: none;
+  justify-content: center;
+  min-width: 32px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--panel-projects) 70%, transparent);
+  background: var(--hatch-accent);
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  color: var(--paper);
+  align-self: flex-start;
 }
 
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.itemText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
 }
 
-.nextButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--tap-target);
-  padding: 0 18px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--panel-projects);
-  color: var(--ink);
+.itemText strong {
+  display: block;
+  margin-bottom: 2px;
   font-weight: 600;
+  color: var(--paper);
+}
+
+/* ---------- Next project: one big, obvious way on ---------- */
+
+.nextProject {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+  padding: 24px 0 8px;
+  border: 0;
+  border-top: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  text-align: left;
+}
+
+.nextLabel {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--night-muted);
+}
+
+.nextTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  transition: color 0.25s ease;
+}
+
+.nextTitle svg {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.nextProject:hover .nextTitle {
+  color: var(--panel-projects);
+}
+
+.nextProject:hover .nextTitle svg {
+  transform: translateX(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverImage,
+  .thumbImage,
+  .nextTitle svg,
+  .actionPrimary svg,
+  .actionSecondary svg {
+    transition: none;
+  }
+
+  .cover:hover .coverImage,
+  .thumb:hover .thumbImage,
+  .nextProject:hover .nextTitle svg {
+    transform: none;
+  }
 }
 
 /* Same breakpoint as the bottom-bar layout in Portfolio.module.css. */
 @media (max-width: 760px), (max-height: 500px) {
   .detailScroll {
+    gap: 32px;
     margin-right: 0;
     /* Scrolls on under the floating tab bar and ends just above it. */
     padding-bottom: calc(var(--rail-reserve) + var(--detail-pad));
@@ -431,7 +733,59 @@
   /* Grab handle: the detail sheet swipes down back to the list. It sits
      above the sticky header bar, which leaves room for it. */
   .detailTop {
+    margin-right: 0;
     padding-top: 28px;
+  }
+
+  .backButton {
+    padding: 0;
+  }
+
+  .switcher {
+    flex: 1 1 auto;
+  }
+
+  .backLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .switch {
+    padding: 0 10px;
+  }
+
+  /* Titles only, and soft edges where the row scrolls on. */
+  .switchNumber {
+    display: none;
+  }
+
+  .switcher {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent
+    );
+  }
+
+  .tags {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .actionPrimary,
+  .actionSecondary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .thumbs li:not(.galleryHint) {
+    width: calc((100% - 20px) / 3);
   }
 
   .detail::before {

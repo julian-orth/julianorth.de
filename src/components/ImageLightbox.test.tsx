@@ -5,7 +5,6 @@ import ImageLightbox from "./ImageLightbox";
 
 const mockLocaleText = {
   lightbox: {
-    openImage: "Open screenshot",
     close: "Close lightbox",
     previous: "Previous image",
     next: "Next image",
@@ -188,7 +187,21 @@ describe("ImageLightbox", () => {
       expect(removeEventListenerSpy).toHaveBeenCalledWith(
         "keydown",
         expect.any(Function),
+        true,
       );
+    });
+
+    it("keeps Escape from reaching listeners behind the lightbox", () => {
+      const behind = vi.fn();
+      window.addEventListener("keydown", behind);
+      const { unmount } = render(<ImageLightbox {...defaultProps} />);
+
+      fireEvent.keyDown(window, { key: "Escape" });
+
+      expect(mockOnClose).toHaveBeenCalled();
+      expect(behind).not.toHaveBeenCalled();
+      unmount();
+      window.removeEventListener("keydown", behind);
     });
   });
 });

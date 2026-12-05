@@ -101,7 +101,6 @@ export function Portfolio() {
         />
 
         <ProjectsPanel
-          locale={locale}
           t={t}
           open={isOpen("projects")}
           detailIndex={detailIndex}

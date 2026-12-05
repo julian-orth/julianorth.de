@@ -2,21 +2,21 @@
 
 > Portfolio of Julian Orth, a frontend engineer based in Munich, Germany. He builds modern web apps with React, Next.js and TypeScript — fast, maintainable and with AI features where they genuinely help. 7+ years of experience, currently at NetWorld. Speaks German and English.
 
-The site is a single page with sections (projects, stack, CV, contact) that open as drawers; each project also has its own case-study page. Every page exists in German (default, no prefix) and English (`/en`).
+The site is a single page with sections (projects, stack, CV, contact) that open as drawers; each project has a detail view inside the projects drawer that can be linked directly. Every page exists in German (default, no prefix) and English (`/en`).
 
 ## Pages
 
 - [Home (English)](https://julianorth.de/en): who Julian is, core stack and focus areas
 - [Startseite (Deutsch)](https://julianorth.de/): the same page in German
-- [Projects (English)](https://julianorth.de/en#projects): selected work with screenshots, roles and tech
+- [Projects (English)](https://julianorth.de/en#projects): selected work with screenshots, live links and tech
 - [CV (English)](https://julianorth.de/en#resume): career stations since 2013 and education
 - [Contact (English)](https://julianorth.de/en#contact): contact form for project inquiries and job offers
 
 ## Projects
 
-- [Carbon Receipts](https://julianorth.de/en/projects/carbon-receipts): photograph a grocery receipt and see its CO₂e footprint; an AI reads the items, plain tested code does the math. Concept, design and full-stack development.
-- [PopcornAI](https://julianorth.de/en/projects/ai-movie-recommender): AI-powered movie recommendations with mood-based search and Firebase authentication. Full-stack development.
-- [Frontend Toolkit](https://julianorth.de/en/projects/frontend-toolkit): privacy-first collection of 15+ client-side developer utilities (JSON formatter, UUID generator, Base64 encoder and more).
+- [Carbon Receipts](https://julianorth.de/en#projects/carbon-receipts): photograph a grocery receipt and see its CO₂e footprint; an AI reads the items, plain tested code does the math.
+- [PopcornAI](https://julianorth.de/en#projects/ai-movie-recommender): AI-powered movie recommendations with mood-based search and Firebase authentication.
+- [Frontend Toolkit](https://julianorth.de/en#projects/frontend-toolkit): privacy-first collection of 15+ client-side developer utilities (JSON formatter, UUID generator, Base64 encoder and more).
 
 ## Profiles
 

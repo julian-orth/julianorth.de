@@ -48,6 +48,21 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // i18n is not supported by the App Router — handle locales in the app or middleware instead
   allowedDevOrigins: ["127.0.0.1"],
+  // The former case-study pages now live as detail views in the projects drawer.
+  async redirects() {
+    return [
+      {
+        source: "/en/projects/:slug",
+        destination: "/en#projekte/:slug",
+        permanent: true,
+      },
+      {
+        source: "/projects/:slug",
+        destination: "/#projekte/:slug",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

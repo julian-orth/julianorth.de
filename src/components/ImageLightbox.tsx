@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocaleContext } from "@/app/[locale]/LocaleContext";
@@ -24,12 +24,36 @@ export default function ImageLightbox({
   const safeInitialIndex =
     imageCount > 0 ? Math.min(Math.max(currentIndex, 0), imageCount - 1) : 0;
   const [activeIndex, setActiveIndex] = useState(safeInitialIndex);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Handle keyboard shortcuts while the lightbox is open.
+  // Keyboard shortcuts while the lightbox is open. Listening in the capture
+  // phase and stopping the event keeps Escape from also closing whatever
+  // panel the lightbox was opened from.
   useEffect(() => {
     const handleKeyboard = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.stopPropagation();
         onClose();
+        return;
+      }
+
+      // Keep Tab cycling through the lightbox's own controls.
+      if (event.key === "Tab" && dialogRef.current) {
+        const controls = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>("button"),
+        );
+        if (controls.length === 0) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        const active = document.activeElement;
+        const inside = dialogRef.current.contains(active);
+        if (event.shiftKey && (active === first || !inside)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !inside)) {
+          event.preventDefault();
+          first.focus();
+        }
         return;
       }
 
@@ -45,8 +69,8 @@ export default function ImageLightbox({
         setActiveIndex((prev) => (prev === imageCount - 1 ? 0 : prev + 1));
       }
     };
-    window.addEventListener("keydown", handleKeyboard);
-    return () => window.removeEventListener("keydown", handleKeyboard);
+    window.addEventListener("keydown", handleKeyboard, true);
+    return () => window.removeEventListener("keydown", handleKeyboard, true);
   }, [imageCount, onClose]);
 
   // Prevent body scroll when lightbox is open
@@ -73,6 +97,7 @@ export default function ImageLightbox({
 
   return (
     <div
+      ref={dialogRef}
       className={styles.backdrop}
       role="dialog"
       aria-modal="true"
@@ -116,7 +141,7 @@ export default function ImageLightbox({
           >
             <ChevronRight size={24} aria-hidden="true" />
           </button>
-          <div className={styles.counter}>
+          <div className={styles.counter} aria-live="polite">
             {activeIndex + 1} / {imageCount}
           </div>
         </>

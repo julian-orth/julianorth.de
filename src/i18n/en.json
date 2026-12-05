@@ -70,23 +70,18 @@
     "details": "Details",
     "allProjects": "All projects",
     "nextProject": "Next project",
-    "counter": "{current} / {total}",
-    "live": "Live",
-    "code": "Code",
-    "caseStudy": "Read case study",
+    "live": "View live",
+    "code": "Code on GitHub",
     "fields": {
-      "role": "My role",
-      "year": "Year",
       "highlights": "Highlights",
       "implementation": "Implementation"
     },
-    "screenshotAlt": "Screenshot of {title}",
+    "screenshotAlt": "Screenshot {index} of {title}",
     "items": {
       "carbon-receipts": {
         "title": "Carbon Receipts",
         "kind": "Product",
         "description": "Photograph a grocery receipt and see its CO₂e footprint. An AI reads the items, plain tested code does the math.",
-        "role": "Concept, design & full-stack development",
         "features": [
           "Receipt photo upload with live status updates via Realtime",
           "Review screen with confidence flags, live CO₂e preview and the source of every factor",
@@ -110,7 +105,6 @@
         "title": "PopcornAI",
         "kind": "Product",
         "description": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-        "role": "Full-stack development",
         "features": [
           "AI-powered movie recommendations using OpenAI API",
           "Mood-based search with 8 different emotional states",
@@ -136,7 +130,6 @@
         "title": "Frontend Toolkit",
         "kind": "Tool",
         "description": "Privacy-first collection of 15+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder - all client-side.",
-        "role": "Full-stack development & design",
         "features": [
           "JSON Formatter – Validate, beautify, and format JSON with syntax highlighting",
           "UUID Generator – Create unique identifiers with support for v1, v4, and v7",
@@ -171,7 +164,13 @@
         ]
       }
     },
-    "moreOnGithub": "More projects on GitHub"
+    "moreOnGithub": "More projects on GitHub",
+    "switcherLabel": "Switch between projects",
+    "technologies": "Technologies",
+    "screenshots": "Screenshots",
+    "zoom": "Enlarge",
+    "zoomImage": "Enlarge screenshot {index}",
+    "galleryHint": "{count} screenshots · tap to enlarge"
   },
   "stack": {
     "kicker": "02 / Stack",
@@ -335,24 +334,7 @@
       }
     }
   },
-  "projectDetail": {
-    "notFound": "Project not found",
-    "liveDemo": "Live Demo",
-    "viewCode": "View Code",
-    "projectDetails": "Project Details",
-    "year": "Year",
-    "role": "Role",
-    "technologies": "Technologies",
-    "keyFeatures": "Key Features",
-    "technicalImplementation": "Technical Implementation",
-    "projectImages": "Screenshots",
-    "bottomHeading": "Interested in this project?",
-    "bottomCopy": "Explore the live demo or the source code",
-    "visitLiveSite": "Visit Live Site",
-    "viewOnGitHub": "View on GitHub"
-  },
   "lightbox": {
-    "openImage": "Open screenshot",
     "close": "Close lightbox",
     "previous": "Previous image",
     "next": "Next image"

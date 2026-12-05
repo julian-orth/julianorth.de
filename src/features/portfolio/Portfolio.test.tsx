@@ -20,6 +20,12 @@ const isInert = (element: HTMLElement) => element.hasAttribute("inert");
 const panel = (name: RegExp | string) =>
   screen.getByRole("region", { name, hidden: true });
 
+/** A row in the projects list (the detail's switcher repeats the titles). */
+const projectRow = (name: RegExp) =>
+  within(screen.getAllByRole("list", { hidden: true })[0]).getByRole("button", {
+    name,
+  });
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -79,7 +85,7 @@ describe("Portfolio shell", () => {
     renderPortfolio();
     fireEvent.click(stageButton("View projects"));
 
-    fireEvent.click(screen.getByRole("button", { name: /Frontend Toolkit/ }));
+    fireEvent.click(projectRow(/Frontend Toolkit/));
     const detail = screen.getByRole("article", { hidden: true });
     expect(isInert(detail)).toBe(false);
 
@@ -94,9 +100,7 @@ describe("Portfolio shell", () => {
   it("cycles through projects with the next button", () => {
     renderPortfolio();
     fireEvent.click(stageButton("View projects"));
-    fireEvent.click(
-      screen.getByRole("button", { name: /PopcornAI/ }),
-    );
+    fireEvent.click(projectRow(/PopcornAI/));
 
     const detail = screen.getByRole("article", { hidden: true });
     expect(
@@ -109,6 +113,29 @@ describe("Portfolio shell", () => {
     expect(
       within(detail).getByRole("heading", { name: "Frontend Toolkit" }),
     ).toBeInTheDocument();
+  });
+
+  it("switches projects from the detail's navigation", () => {
+    renderPortfolio();
+    fireEvent.click(stageButton("View projects"));
+    fireEvent.click(projectRow(/Carbon Receipts/));
+
+    const detail = screen.getByRole("article", { hidden: true });
+    const nav = within(detail).getByRole("navigation", {
+      name: /switch between projects/i,
+    });
+    expect(
+      within(nav).getByRole("button", { name: /Carbon Receipts/ }),
+    ).toHaveAttribute("aria-current", "true");
+
+    fireEvent.click(within(nav).getByRole("button", { name: /PopcornAI/ }));
+    expect(window.location.hash).toBe("#projekte/ai-movie-recommender");
+    expect(
+      within(detail).getByRole("heading", { name: "PopcornAI" }),
+    ).toBeInTheDocument();
+    expect(
+      within(detail).getByRole("link", { name: /view live/i }),
+    ).toHaveAttribute("href", expect.stringContaining("vercel.app"));
   });
 
   it("opens the contact drawer from the stage call to action", () => {
@@ -188,10 +215,9 @@ describe("Portfolio shell", () => {
     expect(
       within(nav).getByRole("link", { name: "DE – Switch to German" }),
     ).toHaveAttribute("href", "/");
-    expect(within(nav).getByRole("link", { name: "EN – English" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    expect(
+      within(nav).getByRole("link", { name: "EN – English" }),
+    ).toHaveAttribute("aria-current", "true");
   });
 });
 
@@ -232,7 +258,7 @@ describe("Deep links", () => {
     fireEvent.click(railTab("Projects"));
     expect(window.location.hash).toBe("#projekte");
 
-    fireEvent.click(screen.getByRole("button", { name: /Frontend Toolkit/ }));
+    fireEvent.click(projectRow(/Frontend Toolkit/));
     expect(window.location.hash).toBe("#projekte/frontend-toolkit");
 
     fireEvent.keyDown(window, { key: "Escape" });
