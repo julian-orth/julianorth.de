@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import {
   Instrument_Sans,
@@ -6,6 +7,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { getSiteUrl } from "@/content/site";
+import ServiceWorker from "@/components/ServiceWorker";
 import "./[locale]/globals.css";
 
 const sansFont = Instrument_Sans({
@@ -29,6 +31,28 @@ const monoFont = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+export const metadata: Metadata = {
+  applicationName: "Julian Orth",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Julian Orth",
+    statusBarStyle: "black",
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#161616",
+  colorScheme: "light",
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const siteUrl = getSiteUrl();
 
@@ -39,8 +63,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${sansFont.variable} ${serifFont.variable} ${monoFont.variable}`}
     >
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/favicon.svg" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="de" />
         <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
         <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
@@ -48,6 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body suppressHydrationWarning>
         {children}
         <Analytics />
+        <ServiceWorker />
       </body>
     </html>
   );
