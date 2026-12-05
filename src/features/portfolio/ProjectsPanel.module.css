@@ -98,8 +98,8 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
+  margin-right: var(--rail-reserve);
   padding: clamp(24px, 3vw, 44px);
-  padding-right: calc(clamp(24px, 3vw, 44px) + var(--rail-size));
   overflow: auto;
 }
 
@@ -249,7 +249,7 @@
 
 @media (max-width: 760px) {
   .detailScroll {
-    padding-right: clamp(24px, 3vw, 44px);
+    margin-right: 0;
   }
 
   .detail {

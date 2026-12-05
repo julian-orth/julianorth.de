@@ -31,7 +31,7 @@
 .stage {
   position: absolute;
   inset: 0;
-  overflow: auto;
+  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   transition: filter 0.7s ease;
@@ -43,9 +43,12 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-height: 100%;
+  /* The scroll area stops at the rail so its scrollbar is never hidden
+     behind the tabs; the beige surface itself still runs underneath. */
+  position: absolute;
+  inset: 0 var(--rail-reserve) 0 0;
+  overflow: auto;
   padding: var(--page-gutter);
-  padding-right: calc(var(--page-gutter) + var(--rail-size));
   transform-origin: 20% 50%;
   transition: transform 0.7s var(--ease-drawer);
 }
@@ -279,8 +282,9 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  /* Stop the scroll area (and its scrollbar) before the rail. */
+  margin-right: var(--rail-reserve);
   padding: clamp(24px, 3.4vw, 48px);
-  padding-right: calc(clamp(24px, 3.4vw, 48px) + var(--rail-size));
   overflow: auto;
 }
 
@@ -380,12 +384,12 @@
 }
 
 .tab:hover {
-  margin-left: -6px;
+  margin-left: calc(-1 * var(--rail-grow-hover));
 }
 
 .tabActive,
 .tabActive:hover {
-  margin-left: -16px;
+  margin-left: calc(-1 * var(--rail-grow-active));
 }
 
 .tab[data-panel="projects"] {
@@ -445,11 +449,11 @@
   }
 
   .stageContent {
-    padding-right: var(--page-gutter);
+    right: 0;
   }
 
   .drawerScroll {
-    padding-right: clamp(24px, 3.4vw, 48px);
+    margin-right: 0;
   }
 
   .rail {
