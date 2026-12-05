@@ -78,7 +78,7 @@ export function Stage({
             </button>
             <button
               type="button"
-              className={`${styles.pill} ${styles.pillOutline}`}
+              className={`${styles.pill} ${styles.pillLink}`}
               onClick={onOpenContact}
             >
               {t.ctaContact}

@@ -243,10 +243,23 @@
   color: var(--paper);
 }
 
-.pillOutline {
-  border-color: var(--ink);
+/* Secondary action: plain text with an underline that thickens on hover. */
+.pillLink {
+  padding: 0 8px;
   background: transparent;
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition:
+    text-decoration-thickness 0.2s var(--ease-out),
+    text-underline-offset 0.2s var(--ease-out);
+}
+
+.pillLink:hover {
+  opacity: 1;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
 }
 
 /* ---------- Scrim: click target around an open panel ---------- */

@@ -45,7 +45,7 @@
   /* Layout */
   --rail-size: 76px;
   /* How far a tab grows over the frame on hover / when active. */
-  --rail-grow-hover: 6px;
+  --rail-grow-hover: 10px;
   --rail-grow-active: 16px;
   /* Space reserved for the rail including an active tab. */
   --rail-reserve: calc(var(--rail-size) + var(--rail-grow-active));

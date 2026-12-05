@@ -59,7 +59,7 @@
     "items": {
       "projects": "Projects",
       "stack": "Stack",
-      "experience": "Résumé",
+      "experience": "CV",
       "contact": "Contact"
     },
     "closePanel": "Close {section}"
@@ -213,7 +213,7 @@
     ]
   },
   "experience": {
-    "kicker": "03 / Résumé",
+    "kicker": "03 / CV",
     "heading": "Career",
     "profileLabel": "Profile",
     "summary": "Frontend Engineer with more than 7 years of experience, 4 of them focused on React. I build scalable web applications with React, Next.js and TypeScript, integrate APIs and AI-powered features, and work closely with backend, UX/UI design and product owners.",
@@ -308,7 +308,7 @@
     "heading": "Questions, projects, a chat?",
     "headingAccent": "Write to me.",
     "directLabel": "Or directly",
-    "cv": "View résumé",
+    "cv": "View CV",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "form": {

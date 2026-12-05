@@ -1,29 +1,103 @@
+/* Small segmented switch: a dark blob marks the active language and travels
+   between the slots like chewing gum (see LocaleSwitch.tsx). */
 .switch {
+  --slot: 30px;
+  --pad: 3px;
+
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  padding: var(--pad);
+  border-radius: var(--radius-pill);
+  background: var(--paper-sunken);
   font-family: var(--font-mono-stack);
-  font-size: 13px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.goo {
+  position: absolute;
+  inset: var(--pad);
+  filter: url(#locale-switch-goo);
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  top: 0;
+  left: calc(var(--active) * var(--slot));
+  width: var(--slot);
+  height: var(--slot);
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    translate 0.35s cubic-bezier(0.34, 1.6, 0.5, 1),
+    scale 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+/* Hovering the other language pulls the blob towards it, stretching the gum. */
+.switch:has(.link:not([data-active]):hover) .head {
+  translate: calc((1 - 2 * var(--active)) * 7px) 0;
+  scale: 1.06 0.92;
+}
+
+.switch:has(.link:not([data-active]):active) .head {
+  translate: calc((1 - 2 * var(--active)) * 10px) 0;
 }
 
 .link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--tap-target);
-  min-height: var(--tap-target);
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
-  color: var(--ink-muted);
+  width: var(--slot);
+  height: var(--slot);
+  border-radius: 50%;
+  /* White text with "difference" reads dark on paper and light on the blob,
+     so the letters flip colour exactly where the blob passes under them. */
+  color: var(--white);
+  mix-blend-mode: difference;
+  opacity: 0.6;
   text-decoration: none;
+  transition: opacity 0.2s var(--ease-out);
 }
 
-.link:hover {
-  color: var(--ink);
+/* Keeps the tap target at 44px tall without widening the visible switch. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--slot) - var(--tap-target)) / 2) 0;
 }
 
-.link[aria-current="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 500;
+.link:hover,
+.link[data-active] {
+  opacity: 1;
+}
+
+.link[data-active] {
+  font-weight: 600;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    transition: none;
+  }
+
+  .switch:has(.link:not([data-active]):hover) .head,
+  .switch:has(.link:not([data-active]):active) .head {
+    translate: none;
+    scale: none;
+  }
 }

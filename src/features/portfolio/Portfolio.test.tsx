@@ -121,9 +121,9 @@ describe("Portfolio shell", () => {
 
   it("shows the résumé with profile, stations and education", () => {
     renderPortfolio();
-    fireEvent.click(railTab("Résumé"));
+    fireEvent.click(railTab("CV"));
 
-    const resume = panel("Résumé");
+    const resume = panel("CV");
     ["Profile", "Experience", "Education"].forEach((name) =>
       expect(within(resume).getByRole("heading", { name })).toBeInTheDocument(),
     );
@@ -153,7 +153,7 @@ describe("Portfolio shell", () => {
   it("numbers the rail tabs from 01", () => {
     renderPortfolio();
     const rail = screen.getByRole("navigation", { name: "Sections" });
-    expect(rail.textContent).toMatch(/^01Projects02Stack03Résumé04Contact$/);
+    expect(rail.textContent).toMatch(/^01Projects02Stack03CV04Contact$/);
   });
 
   it("lists every stack rule with its tools", () => {
@@ -168,7 +168,7 @@ describe("Portfolio shell", () => {
 
   it("expands and collapses experience entries", () => {
     renderPortfolio();
-    fireEvent.click(railTab("Résumé"));
+    fireEvent.click(railTab("CV"));
 
     const toggles = screen
       .getAllByRole("button", { expanded: false, hidden: true })
@@ -218,12 +218,12 @@ describe("Deep links", () => {
   it("accepts English aliases and ignores unknown hashes", () => {
     window.history.replaceState(null, "", "/#resume");
     renderPortfolio();
-    expect(isInert(panel("Résumé"))).toBe(false);
+    expect(isInert(panel("CV"))).toBe(false);
     cleanup();
 
     window.history.replaceState(null, "", "/#nonsense");
     renderPortfolio();
-    expect(isInert(panel("Résumé"))).toBe(true);
+    expect(isInert(panel("CV"))).toBe(true);
   });
 
   it("writes the open drawer and project into the URL", () => {

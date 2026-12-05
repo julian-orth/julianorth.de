@@ -22,7 +22,7 @@ describe("Portfolio accessibility", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it.each(["Projects", "Stack", "Résumé", "Contact"])(
+  it.each(["Projects", "Stack", "CV", "Contact"])(
     "has no axe violations with the %s panel open",
     async (name) => {
       const { container } = renderPortfolio();
