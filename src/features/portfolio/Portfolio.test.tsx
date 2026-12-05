@@ -186,9 +186,9 @@ describe("Portfolio shell", () => {
     const nav = screen.getByRole("navigation", { name: "Choose language" });
 
     expect(
-      within(nav).getByRole("link", { name: "Switch to German" }),
+      within(nav).getByRole("link", { name: "DE – Switch to German" }),
     ).toHaveAttribute("href", "/");
-    expect(within(nav).getByRole("link", { name: "English" })).toHaveAttribute(
+    expect(within(nav).getByRole("link", { name: "EN – English" })).toHaveAttribute(
       "aria-current",
       "true",
     );

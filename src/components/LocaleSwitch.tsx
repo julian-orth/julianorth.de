@@ -136,16 +136,18 @@ export default function LocaleSwitch() {
             key={target}
             href={buildLocalizedPath(target, pathname)}
             className={styles.link}
-            lang={target}
             hrefLang={target}
             data-active={target === shown || undefined}
             aria-current={isCurrent ? "true" : undefined}
-            aria-label={
-              isCurrent ? name : language.switchTo.replace("{language}", name)
-            }
             onClick={(event) => handleClick(event, target)}
           >
-            {target.toUpperCase()}
+            {/* The accessible name starts with the visible code, so voice
+                control ("click EN") matches it. */}
+            {target.toUpperCase()}{" "}
+            <span className="visually-hidden">
+              {"– "}
+              {isCurrent ? name : language.switchTo.replace("{language}", name)}
+            </span>
           </Link>
         );
       })}

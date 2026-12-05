@@ -60,13 +60,17 @@
   width: var(--slot);
   height: var(--slot);
   border-radius: 50%;
-  /* White text with "difference" reads dark on paper and light on the blob,
-     so the letters flip colour exactly where the blob passes under them. */
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+/* White text with "difference" reads dark on paper and light on the blob, so
+   the active code stays legible wherever the blob is mid-move. */
+.link[data-active] {
   color: var(--white);
   mix-blend-mode: difference;
-  opacity: 0.6;
-  text-decoration: none;
-  transition: opacity 0.2s var(--ease-out);
+  font-weight: 600;
 }
 
 /* Keeps the tap target at 44px tall without widening the visible switch. */
@@ -76,13 +80,8 @@
   inset: calc((var(--slot) - var(--tap-target)) / 2) 0;
 }
 
-.link:hover,
-.link[data-active] {
-  opacity: 1;
-}
-
-.link[data-active] {
-  font-weight: 600;
+.link:not([data-active]):hover {
+  color: var(--ink);
 }
 
 .link:focus-visible {
