@@ -20,7 +20,7 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
   const [expanded, setExpanded] = useState<number | null>(0);
 
   return (
-    <Drawer id="experience" label={t.rail.items.experience} open={open}>
+    <Drawer id="experience" label={t.rail.items.experience} open={open} onDismiss={onClose}>
       <PanelHeader
         kicker={copy.kicker}
         title={copy.heading}

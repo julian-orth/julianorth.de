@@ -4,6 +4,9 @@
    colour, so one rule fits every drawer. */
 
 .scrollArea {
+  /* Reaching the end never scrolls the page behind or triggers
+     pull-to-refresh, which would fight the sheet gestures. */
+  overscroll-behavior: contain;
   --scroll-thumb: color-mix(in srgb, currentColor 38%, transparent);
   --scroll-thumb-hover: color-mix(in srgb, currentColor 62%, transparent);
 }
@@ -457,18 +460,30 @@
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   /* Tabs stay glued to the right screen edge and grow leftwards over the
-     frame: a negative start margin widens the stretched flex item. */
-  margin-left: 0;
+     frame: a negative start margin widens the stretched flex item. --grow
+     says how far, so hover, intent and active share one rule per layout. */
+  --grow: 0px;
+  margin-left: calc(-1 * var(--grow));
   transition: margin 0.45s var(--ease-out);
 }
 
 .tab:hover {
-  margin-left: calc(-1 * var(--rail-grow-hover));
+  --grow: var(--rail-grow-hover);
 }
 
-.tabActive,
-.tabActive:hover {
-  margin-left: calc(-1 * var(--rail-grow-active));
+/* Intent: hovering (or focusing) a stage button that opens a drawer already
+   nudges that drawer's tab out, as if the tab itself were hovered. */
+@media (hover: hover) {
+  .shell:has([data-intent="projects"]:is(:hover, :focus-visible))
+    .tab[data-panel="projects"]:not(.tabActive),
+  .shell:has([data-intent="contact"]:is(:hover, :focus-visible))
+    .tab[data-panel="contact"]:not(.tabActive) {
+    --grow: var(--rail-grow-hover);
+  }
+}
+
+.tab.tabActive {
+  --grow: var(--rail-grow-active);
 }
 
 .tab[data-panel="projects"] {
@@ -513,7 +528,16 @@
 /* Narrow screens, and phones held sideways (too short for four vertical
    tabs), switch to the bottom bar with drawers sliding up as sheets. */
 @media (max-width: 760px), (max-height: 500px) {
+  /* Same idea as on desktop, turned by 90°: the frame runs to the bottom
+     screen edge and the tab bar floats on top of it, so the stage or an open
+     drawer shows through the gaps and rounded corners of the tabs. */
   .shell {
+    --rail-size: 64px;
+    --rail-reserve: calc(var(--rail-size) + var(--rail-grow-active));
+    /* Tighter sheets on phones: more content per screen, less scrolling. */
+    --drawer-pad: 20px;
+    --detail-pad: 20px;
+
     flex-direction: column;
     padding: 12px 12px 0;
   }
@@ -526,7 +550,8 @@
     top: auto;
     left: 0;
     width: 100%;
-    height: 90%;
+    /* Nearly full height; the sliver above keeps the stage in sight. */
+    height: calc(100% - 28px);
     border-radius: var(--radius-frame) var(--radius-frame) 0 0;
     transform: translateY(104%);
   }
@@ -535,8 +560,50 @@
     transform: none;
   }
 
+  /* Grab handle: sheets can be swiped down to close (sheetGesture.ts). */
+  .drawer::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 1;
+    width: 40px;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    opacity: 0.28;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+
+  /* The header holds no scrolling content, so every vertical move there
+     belongs to the sheet gesture. */
+  .panelHeader {
+    touch-action: none;
+    /* Top padding clears the grab handle. */
+    padding: 30px var(--drawer-pad) 12px;
+  }
+
+  .panelTitle {
+    font-size: 30px;
+  }
+
+  .closeButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* While a sheet is in the hand its content is fully shown, even before
+     the open state (and its staggered entrance) has been committed. */
+  .drawer[data-dragging] .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Content and drawers stop above the tab bar instead of beside it. */
   .stageContent {
-    right: 0;
+    inset: 0 0 var(--rail-reserve) 0;
   }
 
   .drawerScroll,
@@ -544,10 +611,22 @@
     margin-right: 0;
   }
 
+  /* Content scrolls on under the floating tab bar (as the stage shows
+     through it) and ends just above it. */
+  .drawerScroll {
+    gap: 18px;
+    padding-bottom: calc(var(--rail-reserve) + var(--drawer-pad));
+  }
+
   .rail {
-    position: static;
+    /* Tabs take vertical swipes to pull their sheet open or closed. */
+    touch-action: none;
+    top: auto;
+    right: 12px;
+    bottom: 0;
+    left: 12px;
     width: auto;
-    flex: 0 0 64px;
+    height: var(--rail-size);
     flex-direction: row;
   }
 
@@ -559,17 +638,9 @@
     font-size: 14px;
     writing-mode: horizontal-tb;
     transform: none;
-    margin: 0;
-  }
-
-  /* Bottom bar: tabs stay on the bottom edge and grow upwards. */
-  .tab:hover {
-    margin: -4px 0 0;
-  }
-
-  .tabActive,
-  .tabActive:hover {
-    margin: -12px 0 0;
+    /* Tabs stay glued to the bottom edge and grow upwards over the frame,
+       by the same --grow amounts as on desktop. */
+    margin: calc(-1 * var(--grow)) 0 0;
   }
 
   .hint {

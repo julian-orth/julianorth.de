@@ -350,3 +350,34 @@ textarea.input {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* Phones: the whole form (and the direct email) fits with little scrolling.
+   Inputs keep 17px so iOS does not zoom in on focus. */
+@media (max-width: 760px), (max-height: 500px) {
+  .title {
+    font-size: 30px;
+  }
+
+  .columns {
+    gap: 20px;
+  }
+
+  .field {
+    padding-top: 4px;
+    /* Still room for a one-line error, so showing it never moves fields. */
+    padding-bottom: 20px;
+  }
+
+  .input {
+    padding: 4px 0 8px;
+    font-size: 17px;
+  }
+
+  textarea.input {
+    min-height: 52px;
+  }
+
+  .submit {
+    min-height: 52px;
+  }
+}

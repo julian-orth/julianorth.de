@@ -10,6 +10,7 @@ import { buildLocalizedPath, type Locale } from "@/i18n/routing";
 import type { Translations } from "@/i18n";
 import { Drawer, revealStyle } from "./Drawer";
 import { PanelHeader } from "./PanelHeader";
+import { useSheetDismiss } from "./sheetGesture";
 import { useFocusScope } from "./useFocusScope";
 import shared from "./Portfolio.module.css";
 import styles from "./ProjectsPanel.module.css";
@@ -41,9 +42,12 @@ export function ProjectsPanel({
   const detailOpen = detailIndex !== null;
   const activeIndex = detailIndex ?? 0;
   useFocusScope(open && detailOpen, detailRef, "[data-detail-back]");
+  // On small screens the detail is a sheet of its own: swiping it down goes
+  // back to the list, not all the way out.
+  useSheetDismiss(detailRef, open && detailOpen, onCloseDetail);
 
   return (
-    <Drawer id="projects" label={t.rail.items.projects} open={open}>
+    <Drawer id="projects" label={t.rail.items.projects} open={open} onDismiss={onClose}>
       <div
         className={`${shared.drawerBody} ${styles.list} ${detailOpen ? styles.listDimmed : ""}`}
         inert={detailOpen}

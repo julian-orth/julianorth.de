@@ -414,6 +414,8 @@
 @media (max-width: 760px), (max-height: 500px) {
   .detailScroll {
     margin-right: 0;
+    /* Scrolls on under the floating tab bar and ends just above it. */
+    padding-bottom: calc(var(--rail-reserve) + var(--detail-pad));
   }
 
   .detail {
@@ -424,5 +426,33 @@
 
   .detailOpen {
     transform: none;
+  }
+
+  /* Grab handle: the detail sheet swipes down back to the list. It sits
+     above the sticky header bar, which leaves room for it. */
+  .detailTop {
+    padding-top: 28px;
+  }
+
+  .detail::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 5;
+    width: 40px;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    opacity: 0.28;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+}
+
+/* Phones: tighter rows, so more projects fit on one screen. */
+@media (max-width: 760px), (max-height: 500px) {
+  .row {
+    padding: 18px 0;
   }
 }

@@ -20,7 +20,7 @@ export function LegalPanel({ id, t, open, onClose }: LegalPanelProps) {
   const title = id === "imprint" ? t.imprint.title : t.privacy.title;
 
   return (
-    <Drawer id={id} label={title} open={open}>
+    <Drawer id={id} label={title} open={open} onDismiss={onClose}>
       <PanelHeader
         kicker={t.legal.kicker}
         title={title}

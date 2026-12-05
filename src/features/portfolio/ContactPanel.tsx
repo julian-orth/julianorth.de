@@ -33,7 +33,7 @@ export function ContactPanel({
   const copy = t.contact;
 
   return (
-    <Drawer id="contact" label={t.rail.items.contact} open={open}>
+    <Drawer id="contact" label={t.rail.items.contact} open={open} onDismiss={onClose}>
       <PanelHeader
         title={
           <>

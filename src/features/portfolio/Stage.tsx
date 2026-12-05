@@ -72,6 +72,7 @@ export function Stage({
               type="button"
               className={`${styles.pill} ${styles.pillSolid}`}
               onClick={onOpenProjects}
+              data-intent="projects"
             >
               {t.ctaProjects}
               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
@@ -80,6 +81,7 @@ export function Stage({
               type="button"
               className={`${styles.pill} ${styles.pillLink}`}
               onClick={onOpenContact}
+              data-intent="contact"
             >
               {t.ctaContact}
             </button>

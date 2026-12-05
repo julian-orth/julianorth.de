@@ -14,7 +14,7 @@ export function StackPanel({ t, open, onClose }: StackPanelProps) {
   const copy = t.stack;
 
   return (
-    <Drawer id="stack" label={t.rail.items.stack} open={open}>
+    <Drawer id="stack" label={t.rail.items.stack} open={open} onDismiss={onClose}>
       <PanelHeader
         kicker={copy.kicker}
         title={copy.heading}
