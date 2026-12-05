@@ -39,14 +39,14 @@
         "label": "Erfahrung",
         "value": ["Über 7 Jahre, zuletzt NetWorld"]
       },
-      "status": {
-        "label": "Status",
-        "value": ["Aktuell fest angestellt"]
+      "languages": {
+        "label": "Sprachen",
+        "value": ["Deutsch", "Englisch"]
       }
     },
     "ctaProjects": "Projekte ansehen",
-    "ctaCv": "Lebenslauf ansehen",
-    "hint": "Alles auf einer Seite: Reiter anklicken, um Bereiche zu öffnen"
+    "hint": "Alles auf einer Seite: Reiter anklicken, um Bereiche zu öffnen",
+    "ctaContact": "Kontakt aufnehmen"
   },
   "rail": {
     "label": "Bereiche",
@@ -209,7 +209,7 @@
     "kicker": "03 / Lebenslauf",
     "heading": "Werdegang",
     "profileLabel": "Profil",
-    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung im Produkt- und Agenturumfeld, davon 4 Jahre mit Schwerpunkt auf React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript und arbeite routiniert mit modernen Frontend-Tools wie TanStack Query, Redux, Custom CSS und DevOps-Workflows. Dazu kommt Erfahrung mit KI-gestützten Features und APIs sowie in der engen Zusammenarbeit mit Backend, UX/UI-Design und Product Ownern.",
+    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung, davon 4 Jahre mit Schwerpunkt React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript, integriere APIs und KI-gestützte Features und arbeite eng mit Backend, UX/UI-Design und Product Ownern.",
     "jobsLabel": "Stationen",
     "jobs": [
       {

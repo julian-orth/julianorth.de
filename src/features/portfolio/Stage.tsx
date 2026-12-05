@@ -13,11 +13,11 @@ type StageProps = {
   legalLabel: string;
   receded: boolean;
   onOpenProjects: () => void;
-  onOpenExperience: () => void;
+  onOpenContact: () => void;
   onOpenLegal: (id: LegalPanelId) => void;
 };
 
-const FACT_KEYS = ["stack", "focus", "experience", "status"] as const;
+const FACT_KEYS = ["stack", "focus", "experience", "languages"] as const;
 
 /** The home surface: who I am, in one screen. */
 export function Stage({
@@ -27,7 +27,7 @@ export function Stage({
   legalLabel,
   receded,
   onOpenProjects,
-  onOpenExperience,
+  onOpenContact,
   onOpenLegal,
 }: StageProps) {
   return (
@@ -79,9 +79,9 @@ export function Stage({
             <button
               type="button"
               className={`${styles.pill} ${styles.pillOutline}`}
-              onClick={onOpenExperience}
+              onClick={onOpenContact}
             >
-              {t.ctaCv}
+              {t.ctaContact}
             </button>
           </div>
           <span className={styles.hint}>{t.hint}</span>

@@ -39,14 +39,14 @@
         "label": "Experience",
         "value": ["7+ years, most recently NetWorld"]
       },
-      "status": {
-        "label": "Status",
-        "value": ["Currently in a full-time role"]
+      "languages": {
+        "label": "Languages",
+        "value": ["German", "English"]
       }
     },
     "ctaProjects": "View projects",
-    "ctaCv": "View résumé",
-    "hint": "Everything on one page: click a tab to open a section"
+    "hint": "Everything on one page: click a tab to open a section",
+    "ctaContact": "Get in touch"
   },
   "rail": {
     "label": "Sections",
@@ -209,7 +209,7 @@
     "kicker": "03 / Résumé",
     "heading": "Career",
     "profileLabel": "Profile",
-    "summary": "Frontend Engineer with more than 7 years of experience across product and agency environments, including 4 years with a clear focus on React. I build scalable web applications with React, Next.js, and TypeScript and work confidently with modern frontend tools such as TanStack Query, Redux, Vitest, and DevOps workflows. I also have experience integrating AI-powered features and APIs and working closely with backend teams, UX/UI design, and product owners.",
+    "summary": "Frontend Engineer with more than 7 years of experience, 4 of them focused on React. I build scalable web applications with React, Next.js and TypeScript, integrate APIs and AI-powered features, and work closely with backend, UX/UI design and product owners.",
     "jobsLabel": "Experience",
     "jobs": [
       {

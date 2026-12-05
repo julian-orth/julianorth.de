@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { useLocaleContext } from "@/app/[locale]/LocaleContext";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/content/projects";
@@ -11,6 +11,14 @@ import { ProjectsPanel } from "./ProjectsPanel";
 import { Rail } from "./Rail";
 import { Stage } from "./Stage";
 import { StackPanel } from "./StackPanel";
+import {
+  buildHash,
+  getHashSnapshot,
+  getServerHashSnapshot,
+  navigateToHash,
+  parseHash,
+  subscribeToHash,
+} from "./location";
 import { LEGAL_PANELS, type PanelId, type RailPanelId } from "./panels";
 import styles from "./Portfolio.module.css";
 
@@ -23,18 +31,24 @@ import styles from "./Portfolio.module.css";
 export function Portfolio() {
   const { locale: rawLocale, t } = useLocaleContext();
   const locale = rawLocale as Locale;
-  const [panel, setPanel] = useState<PanelId | null>(null);
-  const [projectIndex, setProjectIndex] = useState<number | null>(null);
 
-  const closeAll = useCallback(() => {
-    setPanel(null);
-    setProjectIndex(null);
-  }, []);
+  // The open drawer (and project) is derived from the URL hash.
+  const hash = useSyncExternalStore(
+    subscribeToHash,
+    getHashSnapshot,
+    getServerHashSnapshot,
+  );
+  const { panel, projectId } = parseHash(hash);
+  const projectIndex = projects.findIndex((p) => p.id === projectId);
+  const detailIndex = projectIndex >= 0 ? projectIndex : null;
 
-  const openPanel = (id: PanelId) => {
-    setPanel(id);
-    setProjectIndex(null);
+  const closeAll = useCallback(() => navigateToHash(buildHash(null)), []);
+  const openPanel = (id: PanelId) => navigateToHash(buildHash(id));
+  const openDetail = (index: number) => {
+    const safe = Math.min(Math.max(index, 0), projects.length - 1);
+    navigateToHash(buildHash("projects", projects[safe].id));
   };
+  const closeDetail = () => navigateToHash(buildHash("projects"));
 
   const togglePanel = (id: RailPanelId) => {
     if (panel === id) closeAll();
@@ -49,13 +63,13 @@ export function Portfolio() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (projectIndex !== null) setProjectIndex(null);
-      else closeAll();
+      if (detailIndex !== null) navigateToHash(buildHash("projects"));
+      else navigateToHash(buildHash(null));
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [anythingOpen, projectIndex, closeAll]);
+  }, [anythingOpen, detailIndex]);
 
   const isOpen = (id: PanelId) => panel === id;
 
@@ -69,7 +83,7 @@ export function Portfolio() {
           legalLabel={t.legal.kicker}
           receded={anythingOpen}
           onOpenProjects={() => openPanel("projects")}
-          onOpenExperience={() => openPanel("experience")}
+          onOpenContact={() => openPanel("contact")}
           onOpenLegal={openPanel}
         />
 
@@ -85,11 +99,9 @@ export function Portfolio() {
           locale={locale}
           t={t}
           open={isOpen("projects")}
-          detailIndex={projectIndex}
-          onOpenDetail={(index) =>
-            setProjectIndex(Math.min(Math.max(index, 0), projects.length - 1))
-          }
-          onCloseDetail={() => setProjectIndex(null)}
+          detailIndex={detailIndex}
+          onOpenDetail={openDetail}
+          onCloseDetail={closeDetail}
           onClose={closeAll}
         />
         <StackPanel t={t} open={isOpen("stack")} onClose={closeAll} />

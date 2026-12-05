@@ -22,6 +22,7 @@ const panel = (name: RegExp | string) =>
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  window.history.replaceState(null, "", "/");
 });
 
 describe("Portfolio shell", () => {
@@ -109,16 +110,27 @@ describe("Portfolio shell", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens the résumé drawer from the stage call to action", () => {
+  it("opens the contact drawer from the stage call to action", () => {
     renderPortfolio();
-    const tab = railTab("Résumé");
 
-    fireEvent.click(stageButton("View résumé"));
-    expect(tab).toHaveAttribute("aria-expanded", "true");
-    expect(isInert(panel("Résumé"))).toBe(false);
-    expect(
-      within(panel("Résumé")).getByRole("heading", { name: "Education" }),
-    ).toBeInTheDocument();
+    fireEvent.click(stageButton("Get in touch"));
+    expect(railTab("Contact")).toHaveAttribute("aria-expanded", "true");
+    expect(isInert(panel("Contact"))).toBe(false);
+  });
+
+  it("shows the résumé with profile, stations and education", () => {
+    renderPortfolio();
+    fireEvent.click(railTab("Résumé"));
+
+    const resume = panel("Résumé");
+    ["Profile", "Experience", "Education"].forEach((name) =>
+      expect(within(resume).getByRole("heading", { name })).toBeInTheDocument(),
+    );
+  });
+
+  it("does not state anything about the current job situation", () => {
+    renderPortfolio();
+    expect(screen.queryByText(/full-time|open to|available for/i)).toBeNull();
   });
 
   it("opens imprint and privacy as drawers from the stage links", () => {
@@ -181,6 +193,54 @@ describe("Portfolio shell", () => {
       "aria-current",
       "true",
     );
+  });
+});
+
+describe("Deep links", () => {
+  it("opens a drawer from the URL hash", () => {
+    window.history.replaceState(null, "", "/#stack");
+    renderPortfolio();
+
+    expect(isInert(panel("Stack"))).toBe(false);
+    expect(railTab("Stack")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("opens a project detail view from the URL hash", () => {
+    window.history.replaceState(null, "", "/#projekte/frontend-toolkit");
+    renderPortfolio();
+
+    const detail = screen.getByRole("article", { hidden: true });
+    expect(isInert(detail)).toBe(false);
+    expect(
+      within(detail).getByRole("heading", { name: "Frontend Toolkit" }),
+    ).toBeInTheDocument();
+  });
+
+  it("accepts English aliases and ignores unknown hashes", () => {
+    window.history.replaceState(null, "", "/#resume");
+    renderPortfolio();
+    expect(isInert(panel("Résumé"))).toBe(false);
+    cleanup();
+
+    window.history.replaceState(null, "", "/#nonsense");
+    renderPortfolio();
+    expect(isInert(panel("Résumé"))).toBe(true);
+  });
+
+  it("writes the open drawer and project into the URL", () => {
+    renderPortfolio();
+
+    fireEvent.click(railTab("Projects"));
+    expect(window.location.hash).toBe("#projekte");
+
+    fireEvent.click(screen.getByRole("button", { name: /Frontend Toolkit/ }));
+    expect(window.location.hash).toBe("#projekte/frontend-toolkit");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(window.location.hash).toBe("#projekte");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(window.location.hash).toBe("");
   });
 });
 
