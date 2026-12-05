@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import type { Translations } from "@/i18n";
 import styles from "./ContactPanel.module.css";
@@ -10,6 +10,8 @@ const MIN_SUBMIT_INTERVAL_MS = 8000;
 const TOKEN_MIN_AGE_MS = 3200;
 // Tokens expire server-side after two hours.
 const TOKEN_MAX_AGE_MS = 100 * 60 * 1000;
+// Slightly longer than the drawer slide (0.75s), so the reset is never seen.
+const RESET_DELAY_MS = 900;
 const MAX_MESSAGE_LENGTH = 1500;
 const FIELD_ORDER: FieldName[] = ["name", "email", "message"];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -19,6 +21,8 @@ type FieldName = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldName | "form", string>>;
 
 type ContactFormProps = {
+  /** Whether the drawer is open; the form clears itself once it has closed. */
+  open: boolean;
   t: Translations["contact"]["form"];
 };
 
@@ -34,7 +38,7 @@ async function fetchToken(): Promise<{ value: string; at: number } | null> {
   }
 }
 
-export function ContactForm({ t }: ContactFormProps) {
+export function ContactForm({ open, t }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -48,13 +52,23 @@ export function ContactForm({ t }: ContactFormProps) {
   const successRef = useRef<HTMLDivElement>(null);
   const [lastSubmitAt, setLastSubmitAt] = useState<number | null>(null);
 
-  const reset = () => {
+  const clear = () => {
     setName("");
     setEmail("");
     setMessage("");
     setHoneypot("");
     setErrors({});
     setSent(false);
+  };
+
+  useEffect(() => {
+    if (open) return;
+    const timer = setTimeout(clear, RESET_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  const reset = () => {
+    clear();
     requestAnimationFrame(() =>
       formRef.current
         ?.querySelector<HTMLElement>("#contact-name")

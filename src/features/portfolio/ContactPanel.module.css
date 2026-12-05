@@ -100,50 +100,88 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
+/* One field per line: reads like a sentence to fill in, not a grid. */
 .fieldRow {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  flex-direction: column;
+  gap: 0;
 }
 
 .field {
-  flex: 1 1 180px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
+  position: relative;
+  padding-top: 10px;
+  /* Room for the error line, so showing it never moves the fields. */
+  padding-bottom: 24px;
 }
 
+.fieldHeader .label {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 0.2s var(--ease-out);
+}
+
+.field:focus-within .label {
+  color: var(--ink);
+}
+
+/* Open fields: just a line underneath, big readable type. */
 .input {
   width: 100%;
-  padding: 12px 14px;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-field);
-  background: var(--field-bg);
+  padding: 6px 0 12px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(22, 22, 22, 0.35);
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
-  font-size: 16px;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  /* The line grows from the left on focus. */
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2.5px;
+  transition:
+    background-size 0.35s var(--ease-out),
+    border-color 0.2s var(--ease-out);
 }
 
 .input::placeholder {
   color: var(--ink-muted);
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.input:hover {
+  border-bottom-color: var(--ink);
 }
 
 .input:focus {
-  background: var(--white);
+  outline: none;
+  background-size: 100% 2.5px;
 }
 
 .input[aria-invalid="true"] {
-  border-color: #b00020;
+  border-bottom-color: #b00020;
+  background-image: linear-gradient(#b00020, #b00020);
 }
 
 textarea.input {
-  resize: vertical;
+  resize: none;
   field-sizing: content;
   /* Grows with the text but never takes over the whole drawer. */
-  min-height: 120px;
-  max-height: min(320px, 45dvh);
+  min-height: 76px;
+  max-height: min(150px, 22dvh);
+  line-height: 1.4;
 }
 
 .fieldHeader {
@@ -166,6 +204,14 @@ textarea.input {
   font-weight: 700;
 }
 
+.fieldError {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  line-height: 1.3;
+}
+
 .fieldError,
 .formError {
   font-size: 14px;
@@ -182,20 +228,34 @@ textarea.input {
 }
 
 .submit {
-  align-self: flex-start;
+  align-self: stretch;
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  min-width: 212px;
-  justify-content: center;
-  padding: 0 26px;
+  min-height: 58px;
+  justify-content: space-between;
+  padding: 0 22px 0 28px;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+  box-shadow: 0 10px 22px -10px rgba(22, 22, 22, 0.6);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--panel-contact);
   font-size: 16px;
   font-weight: 600;
+}
+
+.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -10px rgba(22, 22, 22, 0.6);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .submit[aria-disabled="true"] {
@@ -208,6 +268,15 @@ textarea.input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .submit,
+  .input {
+    transition: none;
+  }
+
+  .submit:hover {
+    transform: none;
+  }
+
   .formStack > * {
     transition-duration: 0.01s;
   }

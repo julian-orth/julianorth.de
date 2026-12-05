@@ -14,8 +14,7 @@
   display: flex;
   flex-direction: column;
   margin-top: 10px;
-  /* Closing rule, so every row sits between two lines. */
-  border-bottom: 2px solid var(--ink);
+  --rule-quiet: color-mix(in srgb, var(--ink) 22%, transparent);
   /* Rows adapt to the drawer width, not the viewport. */
   container-type: inline-size;
 }
@@ -32,29 +31,48 @@
   width: 100%;
   padding: 26px 0;
   border: 0;
-  border-top: 2px solid var(--ink);
+  /* Dividers are inset shadows, so a stronger line never shifts the layout.
+     Quiet by default; the active row gets a strong rule above and below. */
+  box-shadow: inset 0 1px 0 var(--rule-quiet);
   background: transparent;
   color: inherit;
   text-align: left;
   --title-size: clamp(26px, 3vw, 44px);
   --cap-offset: calc(var(--title-size) * 0.14);
-  transition: color 0.25s ease;
+  transition:
+    color 0.25s ease,
+    opacity 0.45s var(--ease-out);
 }
 
-/* Active marker: a bar in the left margin that belongs to this row alone. The
-   divider rules never change, so there is no doubt which row is meant. */
-.row::before {
+/* Strong rules above and below draw in from the left on activation and run
+   out to the right on leave. The bottom rule follows a beat later. */
+.row::before,
+.row::after {
   content: "";
   position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.row::before {
   top: 0;
+}
+
+.row::after {
   bottom: 0;
-  left: -16px;
-  width: 6px;
-  border-radius: 3px;
-  background: var(--panel-projects);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.45s var(--ease-drawer);
+  transition-delay: 0.07s;
+}
+
+.rows > li:last-child .row {
+  box-shadow:
+    inset 0 1px 0 var(--rule-quiet),
+    inset 0 -1px 0 var(--rule-quiet);
 }
 
 .rowNumber {
@@ -66,7 +84,6 @@
 
 .rowTitle {
   grid-area: title;
-  transition: transform 0.4s var(--ease-drawer);
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: var(--title-size);
@@ -114,63 +131,62 @@
   text-underline-offset: 4px;
 }
 
-.rowMore svg {
-  transition: transform 0.25s ease;
-}
-
-/* Hover, focus and press: the bar grows in, the title glides right, the arrow
-   follows and the other rows step back. Nothing here changes layout. */
+/* Active row (hover, keyboard focus, press): strong rule above and below, content
+   steps in. Nothing here changes layout. */
 .row:focus-visible,
 .row:active {
   z-index: 1;
 }
 
 .row:focus-visible::before,
-.row:active::before {
-  transform: scaleY(1);
+.row:focus-visible::after,
+.row:active::before,
+.row:active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-.row:focus-visible .rowTitle,
-.row:active .rowTitle {
-  transform: translateX(10px);
+/* All content moves together by the same amount. */
+.row > span {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.row:focus-visible > span,
+.row:active > span {
+  transform: translateX(14px);
 }
 
 @media (hover: hover) {
-  .row {
-    transition: opacity 0.3s ease;
-  }
-
   .rows:has(.row:hover) .row:not(:hover) {
-    opacity: 0.45;
+    opacity: 0.55;
   }
 
   .row:hover {
     z-index: 1;
   }
 
-  .row:hover::before {
-    transform: scaleY(1);
+  .row:hover::before,
+  .row:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  .row:hover .rowTitle {
-    transform: translateX(10px);
-  }
-
-  .row:hover .rowMore svg {
-    transform: translateX(6px);
+  .row:hover > span {
+    transform: translateX(14px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .row,
   .row::before,
-  .rowTitle,
-  .rowMore svg {
+  .row::after,
+  .row > span {
     transition: none;
   }
 
-  .row:hover .rowTitle,
-  .row:focus-visible .rowTitle,
-  .row:active .rowTitle {
+  .row:hover > span,
+  .row:focus-visible > span,
+  .row:active > span {
     transform: none;
   }
 }

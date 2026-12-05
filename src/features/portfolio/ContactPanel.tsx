@@ -54,7 +54,7 @@ export function ContactPanel({
           style={revealStyle(1)}
         >
           <div className={styles.formColumn}>
-            <ContactForm t={copy.form} />
+            <ContactForm open={open} t={copy.form} />
           </div>
 
           <div className={styles.direct}>
