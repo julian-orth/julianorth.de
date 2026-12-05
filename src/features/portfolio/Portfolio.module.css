@@ -46,16 +46,16 @@
 }
 
 /* ---------- Shell: dark backdrop, rounded frame, tab rail ----------
-   On desktop the frame runs to the right screen edge and the rail floats on
-   top of it, so whatever sits behind the tabs (stage or open drawer) shows
-   through their rounded corners and the gaps between them. */
+   On desktop the frame sits in an even dark margin and the rail floats on
+   top of its right edge, so whatever sits behind the tabs (stage or open
+   drawer) shows through their rounded corners and the gaps between them. */
 
 .shell {
   position: relative;
   display: flex;
   height: 100vh;
   height: 100dvh;
-  padding: 16px 0 16px 16px;
+  padding: 16px;
   background: var(--night);
   color: var(--paper);
   overflow: hidden;
@@ -65,7 +65,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  border-radius: var(--radius-frame) 0 0 var(--radius-frame);
+  border-radius: var(--radius-frame);
   /* clip, not hidden: a hidden overflow can still be scrolled by focus
      moves, which would drag closed drawers into view. */
   overflow: clip;
@@ -212,10 +212,78 @@
   gap: 12px;
 }
 
+.stageBase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 24px;
+}
+
+/* Info, not an action: small, muted, and pointing at the rail it explains. */
 .hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono-stack);
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
   color: var(--ink-muted);
+}
+
+.hint {
+  transition: color 0.3s var(--ease-out);
+}
+
+.hint svg {
+  flex: 0 0 auto;
+}
+
+/* ---------- Scroll nudge ----------
+   The stage does not scroll. A scroll attempt sets [data-nudge] on the shell
+   for a moment (useScrollNudge.ts): the hint lights up, its arrow points
+   twice towards the rail, and the tabs ripple out one after another. */
+
+@property --grow {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes hint-arrow {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  65% {
+    transform: translateX(5px);
+  }
+  45% {
+    transform: none;
+  }
+}
+
+@keyframes tab-ripple {
+  0%,
+  100% {
+    --grow: 0px;
+  }
+  40% {
+    --grow: calc(var(--rail-grow-hover) * 1.4);
+  }
+}
+
+.shell[data-nudge] .hint {
+  color: var(--ink);
+}
+
+.shell[data-nudge] .hint svg {
+  animation: hint-arrow 0.9s var(--ease-out);
+}
+
+.shell[data-nudge] .tab:not(.tabActive) {
+  animation: tab-ripple 0.7s var(--ease-out) calc(var(--n, 0) * 90ms);
 }
 
 /* ---------- Buttons shared by stage and panels ---------- */
@@ -436,7 +504,7 @@
   position: absolute;
   top: 16px;
   bottom: 16px;
-  right: 0;
+  right: 16px;
   z-index: 1;
   width: var(--rail-size);
   display: flex;
@@ -465,6 +533,17 @@
   --grow: 0px;
   margin-left: calc(-1 * var(--grow));
   transition: margin 0.45s var(--ease-out);
+}
+
+/* The outer corners of the first and last tab follow the frame's rounded
+   corners. Tabs are turned 180°, so the visual top right is the box's bottom
+   left, and the visual bottom right its top left. */
+.tab:first-child {
+  border-bottom-left-radius: var(--radius-frame);
+}
+
+.tab:last-child {
+  border-top-left-radius: var(--radius-frame);
 }
 
 .tab:hover {
@@ -634,13 +713,19 @@
     min-width: 0;
     gap: 6px;
     padding: 0 4px;
-    border-radius: 16px 16px 0 0;
     font-size: 14px;
     writing-mode: horizontal-tb;
     transform: none;
     /* Tabs stay glued to the bottom edge and grow upwards over the frame,
        by the same --grow amounts as on desktop. */
     margin: calc(-1 * var(--grow)) 0 0;
+  }
+
+  /* Bottom bar: every tab rounded on top only (resets the desktop corners). */
+  .tab,
+  .tab:first-child,
+  .tab:last-child {
+    border-radius: 16px 16px 0 0;
   }
 
   .hint {

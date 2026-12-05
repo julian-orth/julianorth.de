@@ -37,7 +37,7 @@ export function Stage({
       className={`${styles.stage} ${receded ? styles.stageBack : ""}`}
       inert={receded}
     >
-      <div className={styles.stageContent}>
+      <div className={styles.stageContent} data-stage-scroll>
         <header className={styles.stageHeader}>
           <span className={styles.stageIdentity}>
             <strong>Julian Orth</strong> — {t.role}
@@ -86,16 +86,22 @@ export function Stage({
               {t.ctaContact}
             </button>
           </div>
-          <span className={styles.hint}>{t.hint}</span>
         </footer>
 
-        <LegalLinks
-          locale={locale}
-          labels={footer}
-          label={legalLabel}
-          className={styles.legalLinks}
-          onOpen={onOpenLegal}
-        />
+        {/* Base line: legal links left, a quiet pointer to the rail right. */}
+        <div className={styles.stageBase}>
+          <LegalLinks
+            locale={locale}
+            labels={footer}
+            label={legalLabel}
+            className={styles.legalLinks}
+            onOpen={onOpenLegal}
+          />
+          <p className={styles.hint}>
+            {t.hint}
+            <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+          </p>
+        </div>
       </div>
     </main>
   );

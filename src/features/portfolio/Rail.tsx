@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import {
   PANEL_NUMBER,
   RAIL_PANELS,
@@ -27,11 +27,13 @@ export function Rail({ labels, active, onToggle }: RailProps) {
 
   return (
     <nav ref={ref} className={styles.rail} aria-label={labels.label}>
-      {RAIL_PANELS.map((id) => (
+      {RAIL_PANELS.map((id, index) => (
         <button
           key={id}
           type="button"
           data-panel={id}
+          // Position in the nudge ripple (see useScrollNudge).
+          style={{ "--n": index } as CSSProperties}
           className={`${styles.tab} ${active === id ? styles.tabActive : ""}`}
           aria-expanded={active === id}
           aria-controls={`panel-${id}`}

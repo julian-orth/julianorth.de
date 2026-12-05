@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { useLocaleContext } from "@/app/[locale]/LocaleContext";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/content/projects";
@@ -20,6 +20,7 @@ import {
   subscribeToHash,
 } from "./location";
 import { LEGAL_PANELS, type PanelId, type RailPanelId } from "./panels";
+import { useScrollNudge } from "./useScrollNudge";
 import styles from "./Portfolio.module.css";
 
 /**
@@ -57,6 +58,10 @@ export function Portfolio() {
 
   const anythingOpen = panel !== null;
 
+  // Trying to scroll the one-screen stage points people to the rail instead.
+  const shellRef = useRef<HTMLDivElement>(null);
+  useScrollNudge(shellRef, !anythingOpen);
+
   // Escape peels off one layer at a time: project detail first, then panel.
   useEffect(() => {
     if (!anythingOpen) return;
@@ -74,7 +79,7 @@ export function Portfolio() {
   const isOpen = (id: PanelId) => panel === id;
 
   return (
-    <div className={styles.shell}>
+    <div ref={shellRef} className={styles.shell}>
       <div className={styles.frame}>
         <Stage
           locale={locale}
