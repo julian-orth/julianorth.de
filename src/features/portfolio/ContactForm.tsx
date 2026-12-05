@@ -204,6 +204,10 @@ export function ContactForm({ t }: ContactFormProps) {
         className={styles.form}
         onSubmit={handleSubmit}
         noValidate
+        // WebMCP: describes the form as a tool for AI agents. No auto-submit,
+        // so a person still confirms before anything is sent.
+        toolname="contact_julian_orth"
+        tooldescription="Send a message to Julian Orth, frontend engineer in Munich, e.g. a project inquiry or job offer. He replies by email."
         onFocusCapture={() => void prepareToken()}
         inert={sent}
         aria-hidden={sent}
@@ -218,6 +222,7 @@ export function ContactForm({ t }: ContactFormProps) {
                 id="contact-name"
                 name="name"
                 type="text"
+                toolparamdescription="Full name of the sender."
                 className={styles.input}
                 value={name}
                 onChange={(event) => {
@@ -245,6 +250,7 @@ export function ContactForm({ t }: ContactFormProps) {
                 id="contact-email"
                 name="email"
                 type="email"
+                toolparamdescription="Email address Julian should reply to."
                 className={styles.input}
                 value={email}
                 onChange={(event) => {
@@ -272,6 +278,7 @@ export function ContactForm({ t }: ContactFormProps) {
             id="contact-website"
             name="website"
             type="text"
+            toolparamdescription="Spam trap. Always leave empty."
             tabIndex={-1}
             autoComplete="off"
             value={honeypot}
@@ -296,6 +303,7 @@ export function ContactForm({ t }: ContactFormProps) {
             <textarea
               id="contact-message"
               name="message"
+              toolparamdescription="The message itself (max. 1500 characters), in German or English."
               className={styles.input}
               rows={5}
               value={message}
