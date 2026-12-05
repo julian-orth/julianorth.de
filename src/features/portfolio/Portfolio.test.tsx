@@ -289,4 +289,34 @@ describe("Contact form", () => {
       expect.objectContaining({ method: "POST" }),
     );
   });
+
+  it("validates a field when it loses focus, not while typing", () => {
+    openContact();
+    const email = screen.getByLabelText("Email");
+
+    fireEvent.change(email, { target: { value: "ada@" } });
+    expect(screen.queryByText(/valid email/)).not.toBeInTheDocument();
+
+    fireEvent.blur(email);
+    expect(screen.getByText(/valid email/)).toBeInTheDocument();
+    expect(email).toHaveAttribute("aria-invalid", "true");
+
+    // The message clears as soon as the value is fixed.
+    fireEvent.change(email, { target: { value: "ada@example.com" } });
+    expect(screen.queryByText(/valid email/)).not.toBeInTheDocument();
+  });
+
+  it("counts message characters and flags going over the limit", () => {
+    openContact();
+    const message = screen.getByLabelText("Message");
+    expect(screen.getByText("0 / 1500")).toBeInTheDocument();
+
+    fireEvent.change(message, { target: { value: "Hello" } });
+    expect(screen.getByText("5 / 1500")).toBeInTheDocument();
+
+    fireEvent.change(message, { target: { value: "x".repeat(1501) } });
+    fireEvent.blur(message);
+    expect(screen.getByText("1501 / 1500")).toBeInTheDocument();
+    expect(screen.getByText(/under 1500/)).toBeInTheDocument();
+  });
 });

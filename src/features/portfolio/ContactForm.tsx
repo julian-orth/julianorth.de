@@ -1,20 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import type { Translations } from "@/i18n";
 import styles from "./ContactPanel.module.css";
 
 const MIN_SUBMIT_INTERVAL_MS = 8000;
 const MAX_MESSAGE_LENGTH = 1500;
+const FIELD_ORDER: FieldName[] = ["name", "email", "message"];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type FieldErrors = {
-  name?: string;
-  email?: string;
-  message?: string;
-  form?: string;
-};
+type FieldName = "name" | "email" | "message";
+
+type FieldErrors = Partial<Record<FieldName | "form", string>>;
 
 type ContactFormProps = {
   t: Translations["contact"]["form"];
@@ -29,6 +27,7 @@ export function ContactForm({ t }: ContactFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [startedAt] = useState(() => Date.now());
+  const formRef = useRef<HTMLFormElement>(null);
   const [lastSubmitAt, setLastSubmitAt] = useState<number | null>(null);
 
   const reset = () => {
@@ -40,22 +39,54 @@ export function ContactForm({ t }: ContactFormProps) {
     setSent(false);
   };
 
-  const validate = (now: number): FieldErrors => {
-    const next: FieldErrors = {};
+  const values: Record<FieldName, string> = { name, email, message };
 
+  const validateField = (
+    field: FieldName,
+    value: string,
+  ): string | undefined => {
+    const trimmed = value.trim();
+    switch (field) {
+      case "name":
+        return trimmed ? undefined : t.errors.nameRequired;
+      case "email":
+        if (!trimmed) return t.errors.emailRequired;
+        return EMAIL_PATTERN.test(trimmed) ? undefined : t.errors.invalidEmail;
+      case "message":
+        if (!trimmed) return t.errors.messageRequired;
+        return trimmed.length > MAX_MESSAGE_LENGTH
+          ? t.errors.messageTooLong
+          : undefined;
+    }
+  };
+
+  const setFieldError = (field: FieldName, error: string | undefined) =>
+    setErrors((current) => {
+      if (current[field] === error) return current;
+      const next = { ...current };
+      if (error) next[field] = error;
+      else delete next[field];
+      return next;
+    });
+
+  // Validate when the user leaves a field, not while they are still typing.
+  const handleBlur = (field: FieldName) =>
+    setFieldError(field, validateField(field, values[field]));
+
+  // Once a field shows an error, re-check as the user fixes it so the
+  // message disappears as soon as the problem is gone.
+  const handleChange = (field: FieldName, value: string) => {
+    if (errors[field]) setFieldError(field, validateField(field, value));
+  };
+
+  const validateAll = (now: number): FieldErrors => {
+    const next: FieldErrors = {};
     if (lastSubmitAt && now - lastSubmitAt < MIN_SUBMIT_INTERVAL_MS) {
       next.form = t.errors.tooFast;
     }
-    if (!name.trim()) next.name = t.errors.nameRequired;
-
-    if (!email.trim()) next.email = t.errors.emailRequired;
-    else if (!EMAIL_PATTERN.test(email.trim())) {
-      next.email = t.errors.invalidEmail;
-    }
-
-    if (!message.trim()) next.message = t.errors.messageRequired;
-    else if (message.trim().length > MAX_MESSAGE_LENGTH) {
-      next.message = t.errors.messageTooLong;
+    for (const field of FIELD_ORDER) {
+      const error = validateField(field, values[field]);
+      if (error) next[field] = error;
     }
     return next;
   };
@@ -63,10 +94,16 @@ export function ContactForm({ t }: ContactFormProps) {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const now = Date.now();
-    const nextErrors = validate(now);
+    const nextErrors = validateAll(now);
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      // Send keyboard and screen-reader users to the first problem.
+      const first = FIELD_ORDER.find((field) => nextErrors[field]);
+      if (first)
+        formRef.current
+          ?.querySelector<HTMLElement>(`#contact-${first}`)
+          ?.focus();
       return;
     }
 
@@ -118,7 +155,12 @@ export function ContactForm({ t }: ContactFormProps) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <div className={styles.fieldRow}>
         <Field
           id="contact-name"
@@ -131,7 +173,11 @@ export function ContactForm({ t }: ContactFormProps) {
               type="text"
               className={styles.input}
               value={name}
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => {
+                setName(event.target.value);
+                handleChange("name", event.target.value);
+              }}
+              onBlur={() => handleBlur("name")}
               placeholder={t.namePlaceholder}
               autoComplete="name"
               required
@@ -151,7 +197,11 @@ export function ContactForm({ t }: ContactFormProps) {
               type="email"
               className={styles.input}
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                handleChange("email", event.target.value);
+              }}
+              onBlur={() => handleBlur("email")}
               placeholder={t.emailPlaceholder}
               autoComplete="email"
               required
@@ -182,6 +232,15 @@ export function ContactForm({ t }: ContactFormProps) {
         id="contact-message"
         label={t.messageLabel}
         error={errors.message}
+        hint={
+          <span
+            className={`${styles.counter} ${
+              message.length > MAX_MESSAGE_LENGTH ? styles.counterOver : ""
+            }`}
+          >
+            {message.length} / {MAX_MESSAGE_LENGTH}
+          </span>
+        }
         input={
           <textarea
             id="contact-message"
@@ -189,12 +248,16 @@ export function ContactForm({ t }: ContactFormProps) {
             className={styles.input}
             rows={5}
             value={message}
-            onChange={(event) => setMessage(event.target.value)}
+            onChange={(event) => {
+              setMessage(event.target.value);
+              handleChange("message", event.target.value);
+            }}
+            onBlur={() => handleBlur("message")}
             placeholder={t.messagePlaceholder}
             required
             aria-invalid={Boolean(errors.message)}
             aria-describedby={
-              errors.message ? "contact-message-error" : undefined
+              errors.message ? "contact-message-error" : "contact-message-count"
             }
           />
         }
@@ -232,14 +295,23 @@ type FieldProps = {
   label: string;
   error?: string;
   input: React.ReactNode;
+  /** Shown top right beside the label, e.g. a character counter. */
+  hint?: React.ReactNode;
 };
 
-function Field({ id, label, error, input }: FieldProps) {
+function Field({ id, label, error, input, hint }: FieldProps) {
   return (
     <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
+      <div className={styles.fieldHeader}>
+        <label htmlFor={id} className={styles.label}>
+          {label}
+        </label>
+        {hint ? (
+          <span id={`${id}-count`} className={styles.fieldHint}>
+            {hint}
+          </span>
+        ) : null}
+      </div>
       {input}
       {error ? (
         <span id={`${id}-error`} className={styles.fieldError}>

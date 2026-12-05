@@ -140,6 +140,30 @@
 
 textarea.input {
   resize: vertical;
+  field-sizing: content;
+  /* Grows with the text but never takes over the whole drawer. */
+  min-height: 120px;
+  max-height: min(320px, 45dvh);
+}
+
+.fieldHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.counter {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.counterOver {
+  color: #8a0019;
+  font-weight: 700;
 }
 
 .fieldError,
