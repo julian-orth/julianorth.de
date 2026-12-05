@@ -101,7 +101,7 @@
   gap: 22px;
   margin-right: var(--rail-reserve);
   padding: 0 var(--detail-pad) var(--detail-pad);
-  overflow: auto;
+  overflow: hidden auto;
 }
 
 .detailTop {
@@ -255,7 +255,8 @@
   font-weight: 600;
 }
 
-@media (max-width: 760px) {
+/* Same breakpoint as the bottom-bar layout in Portfolio.module.css. */
+@media (max-width: 760px), (max-height: 500px) {
   .detailScroll {
     margin-right: 0;
   }

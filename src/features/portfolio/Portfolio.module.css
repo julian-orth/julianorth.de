@@ -52,7 +52,6 @@
   display: flex;
   height: 100vh;
   height: 100dvh;
-  min-height: 640px;
   padding: 16px 0 16px 16px;
   background: var(--night);
   color: var(--paper);
@@ -92,7 +91,9 @@
      behind the tabs; the beige surface itself still runs underneath. */
   position: absolute;
   inset: 0 var(--rail-reserve) 0 0;
-  overflow: auto;
+  /* Vertical only: entrance animations slide in from the side and must
+     never flash a horizontal scrollbar. */
+  overflow: hidden auto;
   padding: var(--page-gutter);
   transform-origin: 20% 50%;
   transition: transform 0.7s var(--ease-drawer);
@@ -333,7 +334,9 @@
   /* No top padding: the sticky panel header carries its own, so it can
      cover the content scrolling underneath it. */
   padding: 0 var(--drawer-pad) var(--drawer-pad);
-  overflow: auto;
+  /* Vertical only: the staggered reveal slides children in from the right
+     and must not flash a horizontal scrollbar while it runs. */
+  overflow: hidden auto;
 }
 
 /* Staggered entrance for the direct children of an open drawer. */
@@ -371,6 +374,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .kicker {
@@ -383,6 +387,9 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
+  /* Long German compounds ("Datenschutzerklärung") must break on phones. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .closeButton {
@@ -486,7 +493,9 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Narrow screens, and phones held sideways (too short for four vertical
+   tabs), switch to the bottom bar with drawers sliding up as sheets. */
+@media (max-width: 760px), (max-height: 500px) {
   .shell {
     flex-direction: column;
     padding: 12px 12px 0;
@@ -525,6 +534,7 @@
   }
 
   .tab {
+    min-width: 0;
     gap: 6px;
     padding: 0 4px;
     border-radius: 16px 16px 0 0;
@@ -546,6 +556,19 @@
 
   .hint {
     display: none;
+  }
+}
+
+/* Small phones: number above label, so four tabs share the bar evenly. */
+@media (max-width: 420px) {
+  .tab {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .tabNumber {
+    font-size: 11px;
   }
 }
 

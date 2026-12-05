@@ -55,6 +55,8 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
             {copy.jobs.map((job, index) => {
               const isOpen = expanded === index;
               const contentId = `job-${index}`;
+              // A no-break space keeps the separator with the company name.
+              const company = `·\u00a0${job.company}`;
               return (
                 <li
                   key={`${job.company}-${job.period}`}
@@ -71,7 +73,7 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                       <span className={styles.period}>{job.period}</span>
                       <span className={styles.role}>
                         {job.title}{" "}
-                        <span className={styles.org}>· {job.company}</span>
+                        <span className={styles.org}>{company}</span>
                       </span>
                       <Plus
                         className={styles.toggleIcon}
