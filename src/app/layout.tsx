@@ -6,7 +6,6 @@ import {
   Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
-import { getSiteUrl } from "@/content/site";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./[locale]/globals.css";
 
@@ -54,22 +53,16 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const siteUrl = getSiteUrl();
-
   return (
     <html
       lang="de"
       suppressHydrationWarning
       className={`${sansFont.variable} ${serifFont.variable} ${monoFont.variable}`}
     >
-      <head>
-        <link rel="alternate" href={`${siteUrl}/`} hrefLang="de" />
-        <link rel="alternate" href={`${siteUrl}/en/`} hrefLang="en" />
-        <link rel="alternate" href={`${siteUrl}/`} hrefLang="x-default" />
-      </head>
       <body suppressHydrationWarning>
         {children}
-        <Analytics />
+        {/* The analytics script only exists on Vercel deployments. */}
+        {process.env.VERCEL && <Analytics />}
         <ServiceWorker />
       </body>
     </html>

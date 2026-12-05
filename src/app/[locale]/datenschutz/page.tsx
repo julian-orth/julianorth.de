@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageChrome from "@/components/PageChrome";
 import { getTranslations } from "@/i18n";
 import { buildLocalizedPath } from "@/i18n/routing";
+import { getSiteUrl } from "@/content/site";
 import { PrivacyContent } from "@/features/legal/PrivacyContent";
 import styles from "@/features/legal/Legal.module.css";
 
@@ -31,6 +32,22 @@ export async function generateMetadata({
         en: enPath,
         "x-default": dePath,
       },
+    },
+    // Child metadata replaces the parent's openGraph block, so it is repeated here.
+    openGraph: {
+      title: t.meta.title,
+      description: t.meta.description,
+      type: "website",
+      locale: currentLocale,
+      url: `${getSiteUrl()}${canonicalPath}`,
+      siteName: "Julian Orth",
+      images: [
+        {
+          url: `${getSiteUrl()}/og/og-${currentLocale}.png`,
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
   };
 }

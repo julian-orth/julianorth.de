@@ -17,6 +17,12 @@ export async function generateMetadata({
   const canonicalPath = buildLocalizedPath(validLocale, "/");
   const dePath = buildLocalizedPath("de", "/");
   const enPath = buildLocalizedPath("en", "/");
+  const ogImage = {
+    url: `${siteUrl}/og/og-${validLocale}.png`,
+    width: 1200,
+    height: 630,
+    alt: t.meta.title,
+  };
 
   return {
     metadataBase: new URL(siteUrl),
@@ -37,11 +43,13 @@ export async function generateMetadata({
       locale: validLocale,
       url: `${siteUrl}${canonicalPath}`,
       siteName: "Julian Orth",
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: t.meta.title,
       description: t.meta.description,
+      images: [ogImage.url],
     },
   };
 }
