@@ -44,7 +44,7 @@ export function ProjectsPanel({
   return (
     <Drawer id="projects" label={t.rail.items.projects} open={open}>
       <div
-        className={`${shared.drawerScroll} ${styles.list} ${detailOpen ? styles.listDimmed : ""}`}
+        className={`${shared.drawerBody} ${styles.list} ${detailOpen ? styles.listDimmed : ""}`}
         inert={detailOpen}
       >
         <PanelHeader
@@ -56,35 +56,40 @@ export function ProjectsPanel({
           )}
           onClose={onClose}
         />
-
-        <ul className={styles.rows}>
-          {projects.map((project, index) => {
-            const text = copy.items[project.id];
-            return (
-              <li
-                key={project.id}
-                className={shared.reveal}
-                style={revealStyle(index + 1)}
-              >
-                <button
-                  type="button"
-                  className={styles.row}
-                  onClick={() => onOpenDetail(index)}
+        <div className={shared.drawerScroll}>
+          <ul className={styles.rows}>
+            {projects.map((project, index) => {
+              const text = copy.items[project.id];
+              return (
+                <li
+                  key={project.id}
+                  className={shared.reveal}
+                  style={revealStyle(index + 1)}
                 >
-                  <span className={styles.rowNumber}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className={styles.rowTitle}>{text.title}</span>
-                  <span className={styles.rowTeaser}>{text.description}</span>
-                  <span className={styles.rowMore}>
-                    {copy.details}
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                  <button
+                    type="button"
+                    className={styles.row}
+                    onClick={() => onOpenDetail(index)}
+                  >
+                    <span className={styles.rowNumber}>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.rowTitle}>{text.title}</span>
+                    <span className={styles.rowTeaser}>{text.description}</span>
+                    <span className={styles.rowMore}>
+                      {copy.details}
+                      <ArrowRight
+                        size={16}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
 
       <article

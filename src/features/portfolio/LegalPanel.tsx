@@ -21,13 +21,13 @@ export function LegalPanel({ id, t, open, onClose }: LegalPanelProps) {
 
   return (
     <Drawer id={id} label={title} open={open}>
+      <PanelHeader
+        kicker={t.legal.kicker}
+        title={title}
+        closeLabel={t.rail.closePanel.replace("{section}", title)}
+        onClose={onClose}
+      />
       <div className={shared.drawerScroll}>
-        <PanelHeader
-          kicker={t.legal.kicker}
-          title={title}
-          closeLabel={t.rail.closePanel.replace("{section}", title)}
-          onClose={onClose}
-        />
         <div className={shared.reveal} style={revealStyle(1)}>
           {id === "imprint" ? (
             <ImprintContent t={t.imprint} level={3} />

@@ -17,9 +17,13 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
     <div className={styles.legal}>
       <section className={styles.section}>
         <Heading level={level}>{t.section1}</Heading>
-        <Heading level={sub}>{t.section1a}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section1a}
+        </Heading>
         <p>{t.section1aBody}</p>
-        <Heading level={sub}>{t.section1b}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section1b}
+        </Heading>
         <Heading level={question}>{t.q1}</Heading>
         <p>{t.a1}</p>
         <Heading level={question}>{t.q2}</Heading>
@@ -32,7 +36,9 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
 
       <section className={styles.section}>
         <Heading level={level}>{t.section2}</Heading>
-        <Heading level={sub}>{t.section2b}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section2b}
+        </Heading>
         <p>{t.section2p1}</p>
         <p>{t.section2p2}</p>
         <p>{t.section2p3}</p>
@@ -41,11 +47,15 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
 
       <section className={styles.section}>
         <Heading level={level}>{t.section3}</Heading>
-        <Heading level={sub}>{t.section3a}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section3a}
+        </Heading>
         <p>{t.section3aP1}</p>
         <p>{t.section3aP2}</p>
 
-        <Heading level={sub}>{t.section3b}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section3b}
+        </Heading>
         <p>{t.section3bP1}</p>
         <p>
           Julian Orth
@@ -54,19 +64,27 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
         </p>
         <p>{t.section3bP2}</p>
 
-        <Heading level={sub}>{t.section3c}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section3c}
+        </Heading>
         <p>{t.section3cBody}</p>
 
-        <Heading level={sub}>{t.section3d}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section3d}
+        </Heading>
         <p>{t.section3dBody}</p>
 
-        <Heading level={sub}>{t.section3e}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section3e}
+        </Heading>
         <p>{t.section3eBody}</p>
       </section>
 
       <section className={styles.section}>
         <Heading level={level}>{t.section4}</Heading>
-        <Heading level={sub}>{t.section4a}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section4a}
+        </Heading>
         <p>{t.section4aP1}</p>
         <ul>
           {t.logItems.map((item) => (
@@ -75,7 +93,9 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
         </ul>
         <p>{t.section4aP2}</p>
 
-        <Heading level={sub}>{t.section4b}</Heading>
+        <Heading level={sub} className={styles.subsection}>
+          {t.section4b}
+        </Heading>
         <p>{t.section4bP1}</p>
         <p>{t.section4bP2}</p>
         <p>{t.section4bP3}</p>

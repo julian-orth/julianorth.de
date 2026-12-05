@@ -21,17 +21,16 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
 
   return (
     <Drawer id="experience" label={t.rail.items.experience} open={open}>
+      <PanelHeader
+        kicker={copy.kicker}
+        title={copy.heading}
+        closeLabel={t.rail.closePanel.replace(
+          "{section}",
+          t.rail.items.experience,
+        )}
+        onClose={onClose}
+      />
       <div className={shared.drawerScroll}>
-        <PanelHeader
-          kicker={copy.kicker}
-          title={copy.heading}
-          closeLabel={t.rail.closePanel.replace(
-            "{section}",
-            t.rail.items.experience,
-          )}
-          onClose={onClose}
-        />
-
         <section
           className={`${styles.block} ${shared.reveal}`}
           style={revealStyle(1)}

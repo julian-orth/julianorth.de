@@ -20,17 +20,13 @@ export function StackPanel({ t, open, onClose }: StackPanelProps) {
 
   return (
     <Drawer id="stack" label={t.rail.items.stack} open={open}>
+      <PanelHeader
+        kicker={copy.kicker}
+        title={copy.heading}
+        closeLabel={t.rail.closePanel.replace("{section}", t.rail.items.stack)}
+        onClose={onClose}
+      />
       <div className={shared.drawerScroll}>
-        <PanelHeader
-          kicker={copy.kicker}
-          title={copy.heading}
-          closeLabel={t.rail.closePanel.replace(
-            "{section}",
-            t.rail.items.stack,
-          )}
-          onClose={onClose}
-        />
-
         <div
           role="group"
           aria-label={copy.groupsLabel}

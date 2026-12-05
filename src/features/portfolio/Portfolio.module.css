@@ -323,6 +323,14 @@
   --focus-ring: var(--ink);
 }
 
+/* Header on top, scroll area below: the scrollbar starts under the header. */
+.drawerBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .drawerScroll {
   composes: scrollArea;
   flex: 1;
@@ -331,8 +339,6 @@
   gap: 24px;
   /* Stop the scroll area (and its scrollbar) before the rail. */
   margin-right: var(--rail-reserve);
-  /* No top padding: the sticky panel header carries its own, so it can
-     cover the content scrolling underneath it. */
   padding: 0 var(--drawer-pad) var(--drawer-pad);
   /* Vertical only: the staggered reveal slides children in from the right
      and must not flash a horizontal scrollbar while it runs. */
@@ -357,17 +363,15 @@
 /* ---------- Panel header ---------- */
 
 .panelHeader {
-  /* Stays visible, with its close button, while the drawer content scrolls. */
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  /* Sits above the scroll area, so it stays put with its close button and
+     the scrollbar starts below it. */
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-  margin: 0 calc(-1 * var(--drawer-pad));
+  margin-right: var(--rail-reserve);
   padding: var(--drawer-pad) var(--drawer-pad) 16px;
-  background: var(--panel-bg);
 }
 
 .panelTitles {
@@ -522,7 +526,8 @@
     right: 0;
   }
 
-  .drawerScroll {
+  .drawerScroll,
+  .panelHeader {
     margin-right: 0;
   }
 

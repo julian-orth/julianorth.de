@@ -34,22 +34,21 @@ export function ContactPanel({
 
   return (
     <Drawer id="contact" label={t.rail.items.contact} open={open}>
+      <PanelHeader
+        title={
+          <>
+            {copy.heading}{" "}
+            <em className={styles.accent}>{copy.headingAccent}</em>
+          </>
+        }
+        titleClassName={styles.title}
+        closeLabel={t.rail.closePanel.replace(
+          "{section}",
+          t.rail.items.contact,
+        )}
+        onClose={onClose}
+      />
       <div className={shared.drawerScroll}>
-        <PanelHeader
-          title={
-            <>
-              {copy.heading}{" "}
-              <em className={styles.accent}>{copy.headingAccent}</em>
-            </>
-          }
-          titleClassName={styles.title}
-          closeLabel={t.rail.closePanel.replace(
-            "{section}",
-            t.rail.items.contact,
-          )}
-          onClose={onClose}
-        />
-
         <div
           className={`${styles.columns} ${shared.reveal}`}
           style={revealStyle(1)}
