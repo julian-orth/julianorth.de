@@ -317,6 +317,7 @@
       "emailPlaceholder": "name@mail.de",
       "messageLabel": "Nachricht",
       "messagePlaceholder": "Beschreibe kurz dein Anliegen.",
+      "privacyNote": "Deine Angaben nutze ich nur, um dir zu antworten.",
       "honeypotLabel": "Website",
       "submit": "Nachricht senden",
       "sending": "Wird gesendet...",

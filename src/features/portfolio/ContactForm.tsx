@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
+import { ArrowRight, CircleCheck, LoaderCircle, Lock } from "lucide-react";
 import type { Translations } from "@/i18n";
 import styles from "./ContactPanel.module.css";
 
@@ -319,7 +319,7 @@ export function ContactForm({ open, t }: ContactFormProps) {
               name="message"
               toolparamdescription="The message itself (max. 1500 characters), in German or English."
               className={styles.input}
-              rows={5}
+              rows={4}
               value={message}
               onChange={(event) => {
                 setMessage(event.target.value);
@@ -339,23 +339,29 @@ export function ContactForm({ open, t }: ContactFormProps) {
           }
         />
 
-        <button
-          type="submit"
-          className={styles.submit}
-          aria-disabled={submitting}
-          aria-busy={submitting}
-        >
-          {submitting ? t.sending : t.submit}
-          {submitting ? (
-            <LoaderCircle
-              className={styles.spinner}
-              size={18}
-              aria-hidden="true"
-            />
-          ) : (
-            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-          )}
-        </button>
+        <div className={styles.submitRow}>
+          <p className={styles.privacyNote}>
+            <Lock size={14} strokeWidth={2.2} aria-hidden="true" />
+            {t.privacyNote}
+          </p>
+          <button
+            type="submit"
+            className={styles.submit}
+            aria-disabled={submitting}
+            aria-busy={submitting}
+          >
+            {submitting ? t.sending : t.submit}
+            {submitting ? (
+              <LoaderCircle
+                className={styles.spinner}
+                size={18}
+                aria-hidden="true"
+              />
+            ) : (
+              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
+        </div>
 
         {errors.form ? (
           <p className={styles.formError} role="alert">
@@ -392,24 +398,27 @@ type FieldProps = {
   label: string;
   error?: string;
   input: React.ReactNode;
-  /** Shown top right beside the label, e.g. a character counter. */
+  /** Shown top right inside the field, e.g. a character counter. */
   hint?: React.ReactNode;
 };
 
 function Field({ id, label, error, input, hint }: FieldProps) {
   return (
     <div className={styles.field}>
-      <div className={styles.fieldHeader}>
-        <label htmlFor={id} className={styles.label}>
-          {label}
-        </label>
-        {hint ? (
-          <span id={`${id}-count`} className={styles.fieldHint}>
-            {hint}
-          </span>
-        ) : null}
+      {/* The whole box is the field: label and input share one frame. */}
+      <div className={styles.control}>
+        <div className={styles.fieldHeader}>
+          <label htmlFor={id} className={styles.label}>
+            {label}
+          </label>
+          {hint ? (
+            <span id={`${id}-count`} className={styles.fieldHint}>
+              {hint}
+            </span>
+          ) : null}
+        </div>
+        {input}
       </div>
-      {input}
       {error ? (
         <span id={`${id}-error`} className={styles.fieldError}>
           {error}

@@ -317,6 +317,7 @@
       "emailPlaceholder": "name@mail.com",
       "messageLabel": "Message",
       "messagePlaceholder": "Briefly describe your request.",
+      "privacyNote": "I only use your details to reply to you.",
       "honeypotLabel": "Website",
       "submit": "Send message",
       "sending": "Sending...",
