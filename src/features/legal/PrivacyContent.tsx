@@ -1,4 +1,4 @@
-import { ProtectedEmail } from "@/components/ProtectedEmail";
+import { EmailCopy } from "@/components/EmailCopy";
 import type { Translations } from "@/i18n";
 import { Heading, deeper, type HeadingLevel } from "./Heading";
 import styles from "./Legal.module.css";
@@ -49,7 +49,7 @@ export function PrivacyContent({ t, level = 2 }: PrivacyContentProps) {
         <p>
           Julian Orth
           <br />
-          {t.emailLabel} <ProtectedEmail className={styles.link} textOnly />
+          {t.emailLabel} <EmailCopy />
         </p>
         <p>{t.section3bP2}</p>
 

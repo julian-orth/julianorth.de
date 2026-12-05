@@ -19,6 +19,12 @@
         "en": "English"
       },
       "switchTo": "Switch to {language}"
+    },
+    "email": {
+      "copy": "Copy email",
+      "copied": "Copied",
+      "copiedAnnouncement": "Email address copied to clipboard",
+      "copyFailed": "Couldn't copy – the address is selected, copy it with Ctrl/⌘ + C."
     }
   },
   "stage": {
@@ -293,10 +299,7 @@
     "heading": "Questions, projects, a chat?",
     "headingAccent": "Write to me.",
     "directLabel": "Or directly",
-    "copyEmail": "Copy email",
-    "copied": "Copied",
     "cv": "View résumé",
-    "emailSubject": "Inquiry from your portfolio",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "form": {

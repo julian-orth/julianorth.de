@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { Copy } from "lucide-react";
-import { ProtectedEmail, getProtectedEmail } from "@/components/ProtectedEmail";
+import { EmailCopy } from "@/components/EmailCopy";
 import { profileLinks } from "@/content/site";
 import type { Locale } from "@/i18n/routing";
 import type { Translations } from "@/i18n";
@@ -23,8 +21,6 @@ type ContactPanelProps = {
   onOpenLegal: (id: LegalPanelId) => void;
 };
 
-const COPIED_FEEDBACK_MS = 1800;
-
 export function ContactPanel({
   locale,
   t,
@@ -34,17 +30,6 @@ export function ContactPanel({
   onOpenLegal,
 }: ContactPanelProps) {
   const copy = t.contact;
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(getProtectedEmail());
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
-    } catch {
-      // Clipboard access can be denied; the mailto link remains available.
-    }
-  };
 
   return (
     <Drawer id="contact" label={t.rail.items.contact} open={open}>
@@ -73,20 +58,7 @@ export function ContactPanel({
 
           <div className={styles.direct}>
             <span className={styles.label}>{copy.directLabel}</span>
-            <ProtectedEmail
-              className={styles.email}
-              subject={copy.emailSubject}
-            />
-            <button
-              type="button"
-              className={styles.copyButton}
-              onClick={copyEmail}
-            >
-              <Copy size={15} strokeWidth={2} aria-hidden="true" />
-              <span aria-live="polite">
-                {copied ? copy.copied : copy.copyEmail}
-              </span>
-            </button>
+            <EmailCopy variant="card" className={styles.email} />
             <ul className={styles.links}>
               <li>
                 <a

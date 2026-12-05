@@ -1,4 +1,4 @@
-import { ProtectedEmail } from "@/components/ProtectedEmail";
+import { EmailCopy } from "@/components/EmailCopy";
 import type { Translations } from "@/i18n";
 import { Heading, type HeadingLevel } from "./Heading";
 import styles from "./Legal.module.css";
@@ -22,7 +22,7 @@ export function ImprintContent({ t, level = 2 }: ImprintContentProps) {
       <section className={styles.section}>
         <Heading level={level}>{t.contactTitle}</Heading>
         <p>
-          {t.emailLabel} <ProtectedEmail className={styles.link} textOnly />
+          {t.emailLabel} <EmailCopy />
         </p>
       </section>
 
