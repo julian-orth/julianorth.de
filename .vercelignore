@@ -1,0 +1,10 @@
+# Files the Vercel CLI must never upload. Secrets come from the project's
+# environment variables, not from local files.
+.env
+.env.*
+.vercel
+.next
+node_modules
+.vscode
+*.tsbuildinfo
+lighthouse-*.json
