@@ -13,9 +13,21 @@ export type Project = {
 };
 
 export type ProjectId =
-  "ai-movie-recommender" | "frontend-toolkit" | "portfolio-2026";
+  "carbon-receipts" | "ai-movie-recommender" | "frontend-toolkit";
 
 export const projects: readonly Project[] = [
+  {
+    id: "carbon-receipts",
+    year: "2026",
+    tags: ["React", "TypeScript", "Supabase", "Gemini"],
+    liveUrl: "https://carbon-receipts.vercel.app",
+    repoUrl: "https://github.com/julian-orth/carbon-receipts",
+    images: [
+      "/images/projects/carbon-dashboard.png",
+      "/images/projects/carbon-review.png",
+    ],
+    hasCaseStudy: true,
+  },
   {
     id: "ai-movie-recommender",
     year: "2026",
@@ -32,21 +44,13 @@ export const projects: readonly Project[] = [
     id: "frontend-toolkit",
     year: "2025",
     tags: ["React", "Next.js", "TypeScript", "Custom CSS"],
-    liveUrl: "https://frontend-toolkit-vercel.vercel.app/",
-    repoUrl: "https://github.com/julian-orth/frontend-toolkit",
+    liveUrl: "https://frontend-multi-tool.vercel.app",
+    repoUrl: "https://github.com/julian-orth/frontend-multi-tool",
     images: [
       "/images/projects/developertools_screenshot2.png",
       "/images/projects/developertools_screenshot.png",
     ],
     hasCaseStudy: true,
-  },
-  {
-    id: "portfolio-2026",
-    year: "2026",
-    tags: ["Next.js", "React 19", "TypeScript", "CSS Modules"],
-    repoUrl: "https://github.com/julian-orth/portfolio-2026-2",
-    images: [],
-    hasCaseStudy: false,
   },
 ];
 

@@ -6,7 +6,7 @@ describe("sitemap metadata", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://julianorth.de";
     const result = sitemap();
 
-    expect(result.length).toBe(10);
+    expect(result.length).toBe(12);
 
     const homeDe = result.find(
       (entry) => entry.url === "https://julianorth.de",

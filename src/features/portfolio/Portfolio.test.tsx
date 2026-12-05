@@ -95,12 +95,12 @@ describe("Portfolio shell", () => {
     renderPortfolio();
     fireEvent.click(stageButton("View projects"));
     fireEvent.click(
-      screen.getByRole("button", { name: /AI Movie Recommender/ }),
+      screen.getByRole("button", { name: /PopcornAI/ }),
     );
 
     const detail = screen.getByRole("article", { hidden: true });
     expect(
-      within(detail).getByRole("heading", { name: "AI Movie Recommender" }),
+      within(detail).getByRole("heading", { name: "PopcornAI" }),
     ).toBeInTheDocument();
 
     fireEvent.click(
@@ -156,16 +156,14 @@ describe("Portfolio shell", () => {
     expect(rail.textContent).toMatch(/^01Projects02Stack03Résumé04Contact$/);
   });
 
-  it("switches stack groups", () => {
+  it("lists every stack rule with its tools", () => {
     renderPortfolio();
     fireEvent.click(railTab("Stack"));
 
-    const quality = screen.getByRole("button", { name: /quality/i });
-    expect(quality).toHaveAttribute("aria-pressed", "false");
-
-    fireEvent.click(quality);
-    expect(quality).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(/Vitest · Testing Library/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Test behavior", hidden: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Playwright")).toBeInTheDocument();
   });
 
   it("expands and collapses experience entries", () => {

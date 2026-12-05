@@ -14,13 +14,21 @@
   display: flex;
   flex-direction: column;
   margin-top: 10px;
+  /* Closing rule, so every row sits between two lines. */
+  border-bottom: 2px solid var(--ink);
+  /* Rows adapt to the drawer width, not the viewport. */
+  container-type: inline-size;
 }
 
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 28px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  grid-template-areas: "num title teaser more";
+  /* Top-aligned: the teaser starts level with the headline's cap height. */
+  align-items: start;
+  column-gap: 28px;
   width: 100%;
   padding: 26px 0;
   border: 0;
@@ -28,45 +36,176 @@
   background: transparent;
   color: inherit;
   text-align: left;
-  transition:
-    padding 0.25s ease,
-    background 0.25s ease;
+  --title-size: clamp(26px, 3vw, 44px);
+  --cap-offset: calc(var(--title-size) * 0.14);
+  transition: color 0.25s ease;
 }
 
-.row:hover {
-  padding-left: 20px;
-  background: rgba(0, 0, 0, 0.06);
+/* Active marker: a bar in the left margin that belongs to this row alone. The
+   divider rules never change, so there is no doubt which row is meant. */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--panel-projects);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s var(--ease-drawer);
 }
 
 .rowNumber {
-  flex: 0 0 44px;
+  grid-area: num;
+  padding-top: calc(var(--cap-offset) + 2px);
   font-family: var(--font-mono-stack);
   font-size: 14px;
 }
 
 .rowTitle {
-  flex: 1 1 380px;
+  grid-area: title;
+  transition: transform 0.4s var(--ease-drawer);
   min-width: 0;
-  font-size: clamp(26px, 3vw, 44px);
+  overflow-wrap: anywhere;
+  font-size: var(--title-size);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
 
 .rowTeaser {
-  flex: 1 1 260px;
+  grid-area: teaser;
   min-width: 0;
+  padding-top: var(--cap-offset);
   font-size: 16px;
   line-height: 1.45;
 }
 
 .rowMore {
-  flex: 0 0 auto;
+  grid-area: more;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding-top: calc(var(--cap-offset) + 2px);
   font-family: var(--font-mono-stack);
   font-size: 13px;
+  white-space: nowrap;
+}
+
+.allRepos {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-target);
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: 0;
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.allRepos:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rowMore svg {
+  transition: transform 0.25s ease;
+}
+
+/* Hover, focus and press: the bar grows in, the title glides right, the arrow
+   follows and the other rows step back. Nothing here changes layout. */
+.row:focus-visible,
+.row:active {
+  z-index: 1;
+}
+
+.row:focus-visible::before,
+.row:active::before {
+  transform: scaleY(1);
+}
+
+.row:focus-visible .rowTitle,
+.row:active .rowTitle {
+  transform: translateX(10px);
+}
+
+@media (hover: hover) {
+  .row {
+    transition: opacity 0.3s ease;
+  }
+
+  .rows:has(.row:hover) .row:not(:hover) {
+    opacity: 0.45;
+  }
+
+  .row:hover {
+    z-index: 1;
+  }
+
+  .row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .row:hover .rowTitle {
+    transform: translateX(10px);
+  }
+
+  .row:hover .rowMore svg {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row::before,
+  .rowTitle,
+  .rowMore svg {
+    transition: none;
+  }
+
+  .row:hover .rowTitle,
+  .row:focus-visible .rowTitle,
+  .row:active .rowTitle {
+    transform: none;
+  }
+}
+
+/* Narrow drawer: number + title on top, teaser below, link last. */
+@container (max-width: 720px) {
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas:
+      "num title"
+      ". teaser"
+      ". more";
+    row-gap: 10px;
+    padding: 22px 0;
+  }
+
+  .rowTeaser,
+  .rowMore {
+    padding-top: 0;
+  }
+
+  .rowMore {
+    margin-top: 4px;
+  }
+}
+
+@container (max-width: 420px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "num"
+      "title"
+      "teaser"
+      "more";
+  }
 }
 
 /* ---------- Detail view, slides over the list inside the drawer ---------- */

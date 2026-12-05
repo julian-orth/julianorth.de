@@ -51,6 +51,26 @@
   font: inherit;
 }
 
+/* Career break: slim, static row with a hatched background. */
+.pause {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 14px 0;
+  border-top: 2px solid var(--ink);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--ink) 14%, transparent) 0 1.5px,
+    transparent 1.5px 9px
+  );
+}
+
+.pauseLabel {
+  font-size: 17px;
+  font-weight: 500;
+}
+
 /* Period, role, icon. The icon keeps its own column so it can never wrap
    onto a line of its own; on narrow screens period and role stack. */
 .jobToggle {
@@ -105,19 +125,40 @@
   display: none;
 }
 
+/* Meta line under the title: small mono label, clearly below the list. */
 .summary {
-  font-size: 17px;
-  line-height: 1.5;
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--panel-experience-soft);
 }
 
 .points {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-left: 20px;
-  list-style: disc;
-  font-size: 16px;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
   line-height: 1.45;
+}
+
+/* Custom marker: a short bar, echoing the 2px rules of the layout. */
+.points li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: var(--ink);
 }
 
 @keyframes fade-in {
@@ -132,6 +173,10 @@
 }
 
 @media (max-width: 760px) {
+  .pause {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .jobToggle {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 16px;

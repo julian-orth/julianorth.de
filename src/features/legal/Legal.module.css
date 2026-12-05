@@ -1,4 +1,5 @@
 .legal {
+  --rule: color-mix(in srgb, currentColor 18%, transparent);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -20,6 +21,12 @@
   flex-direction: column;
   gap: 10px;
   padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Only the rule under the page title stays strong; the dividers between
+   sections and topics are hairlines. */
+.section:first-child {
   border-top: 2px solid currentColor;
 }
 
@@ -41,7 +48,7 @@
 .section > :is(h3, h4, h5, h6).subsection:not(:first-child) {
   margin-top: 14px;
   padding-top: 18px;
-  border-top: 2px solid currentColor;
+  border-top: 1px solid var(--rule);
 }
 
 .section > :first-child + :is(h3, h4, h5, h6).subsection {

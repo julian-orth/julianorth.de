@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import type { Translations } from "@/i18n";
 import { Drawer, revealStyle } from "./Drawer";
 import { PanelHeader } from "./PanelHeader";
@@ -15,8 +12,6 @@ type StackPanelProps = {
 
 export function StackPanel({ t, open, onClose }: StackPanelProps) {
   const copy = t.stack;
-  const [selected, setSelected] = useState(0);
-  const group = copy.groups[selected];
 
   return (
     <Drawer id="stack" label={t.rail.items.stack} open={open}>
@@ -28,41 +23,33 @@ export function StackPanel({ t, open, onClose }: StackPanelProps) {
       />
       <div className={shared.drawerScroll}>
         <div
-          role="group"
-          aria-label={copy.groupsLabel}
-          className={`${styles.chips} ${shared.reveal}`}
+          className={`${styles.table} ${shared.reveal}`}
           style={revealStyle(1)}
         >
-          {copy.groups.map((item, index) => (
-            <button
-              key={item.title}
-              type="button"
-              className={styles.chip}
-              aria-pressed={index === selected}
-              onClick={() => setSelected(index)}
-            >
-              <span className={styles.chipNumber} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {item.title}
-            </button>
-          ))}
-        </div>
-
-        <div
-          className={`${styles.content} ${shared.reveal}`}
-          style={revealStyle(2)}
-        >
-          <div key={selected} className={styles.group} aria-live="polite">
-            <p className={styles.core}>
-              {group.core} <span className={styles.more}>{group.more}</span>
-            </p>
-            <p className={styles.detail}>{group.detail}</p>
+          <div className={styles.head} aria-hidden="true">
+            <span />
+            <span>{copy.ruleLabel}</span>
+            <span>{copy.meaningLabel}</span>
+            <span>{copy.toolsLabel}</span>
           </div>
-          <p className={styles.legend}>
-            <span>{copy.legendDaily}</span>
-            <span className={styles.more}>{copy.legendComfortable}</span>
-          </p>
+          <ol className={styles.rows}>
+            {copy.rows.map((row, index) => (
+              <li key={row.rule} className={styles.row}>
+                <span className={styles.num} aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className={styles.rule}>{row.rule}</h3>
+                <p className={styles.text}>{row.text}</p>
+                <ul className={styles.tools} aria-label={copy.toolsLabel}>
+                  {row.tools.map((tool) => (
+                    <li key={tool} className={styles.tool}>
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </Drawer>

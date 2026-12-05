@@ -3,8 +3,9 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/content/projects";
+import { profileLinks } from "@/content/site";
 import { buildLocalizedPath, type Locale } from "@/i18n/routing";
 import type { Translations } from "@/i18n";
 import { Drawer, revealStyle } from "./Drawer";
@@ -89,6 +90,15 @@ export function ProjectsPanel({
               );
             })}
           </ul>
+          <a
+            className={styles.allRepos}
+            href={profileLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.moreOnGithub}
+            <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+          </a>
         </div>
       </div>
 

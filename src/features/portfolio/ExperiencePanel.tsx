@@ -52,6 +52,20 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
           </h3>
           <ol className={styles.jobs}>
             {copy.jobs.map((job, index) => {
+              // A job without details (e.g. a career break) is a slim, static row.
+              if (job.highlightsRest.length === 0) {
+                return (
+                  <li
+                    key={`${job.company}-${job.period}`}
+                    className={styles.pause}
+                  >
+                    <span className={styles.period}>{job.period}</span>
+                    <span className={styles.pauseLabel}>
+                      {job.title} · {job.company}
+                    </span>
+                  </li>
+                );
+              }
               const isOpen = expanded === index;
               const contentId = `job-${index}`;
               // A no-break space keeps the separator with the company name.
@@ -118,7 +132,8 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
               >
                 <span className={styles.period}>{degree.period}</span>
                 <span className={styles.entryText}>
-                  <strong>{degree.degree}</strong> · {degree.institution}
+                  <strong>{degree.degree}</strong> · {degree.institution},{" "}
+                  {degree.location}
                   <span className={styles.entryMeta}>{degree.field}</span>
                 </span>
               </li>
