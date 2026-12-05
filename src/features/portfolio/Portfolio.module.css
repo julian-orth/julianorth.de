@@ -1,6 +1,10 @@
-/* ---------- Shell: dark backdrop, rounded frame, tab rail ---------- */
+/* ---------- Shell: dark backdrop, rounded frame, tab rail ----------
+   On desktop the frame runs to the right screen edge and the rail floats on
+   top of it, so whatever sits behind the tabs (stage or open drawer) shows
+   through their rounded corners and the gaps between them. */
 
 .shell {
+  position: relative;
   display: flex;
   height: 100vh;
   height: 100dvh;
@@ -41,6 +45,7 @@
   gap: 24px;
   min-height: 100%;
   padding: var(--page-gutter);
+  padding-right: calc(var(--page-gutter) + var(--rail-size));
   transform-origin: 20% 50%;
   transition: transform 0.7s var(--ease-drawer);
 }
@@ -228,7 +233,7 @@
   right: 0;
   display: flex;
   flex-direction: column;
-  width: min(1060px, calc(100% - 96px));
+  width: min(1060px + var(--rail-size), calc(100% - 96px));
   overflow: clip;
   /* Rounded on the open side, square where it meets the rail. */
   border-radius: var(--radius-frame) 0 0 var(--radius-frame);
@@ -282,6 +287,7 @@
   flex-direction: column;
   gap: 24px;
   padding: clamp(24px, 3.4vw, 48px);
+  padding-right: calc(clamp(24px, 3.4vw, 48px) + var(--rail-size));
   overflow: auto;
 }
 
@@ -348,9 +354,12 @@
 /* ---------- Rail ---------- */
 
 .rail {
-  position: relative;
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  right: 0;
   z-index: 1;
-  flex: 0 0 var(--rail-size);
+  width: var(--rail-size);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -442,7 +451,17 @@
     transform: none;
   }
 
+  .stageContent {
+    padding-right: var(--page-gutter);
+  }
+
+  .drawerScroll {
+    padding-right: clamp(24px, 3.4vw, 48px);
+  }
+
   .rail {
+    position: static;
+    width: auto;
     flex: 0 0 64px;
     flex-direction: row;
   }
