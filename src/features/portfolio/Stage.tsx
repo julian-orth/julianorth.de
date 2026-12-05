@@ -42,10 +42,7 @@ export function Stage({
           <span className={styles.stageIdentity}>
             <strong>Julian Orth</strong> — {t.role}
           </span>
-          <span className={styles.stageMeta}>
-            <span>{t.location}</span>
-            <LocaleSwitch />
-          </span>
+          <LocaleSwitch />
         </header>
 
         <div className={styles.stageBody}>
