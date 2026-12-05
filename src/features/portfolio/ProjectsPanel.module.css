@@ -94,21 +94,29 @@
 }
 
 .detailScroll {
+  composes: scrollArea from "./Portfolio.module.css";
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 22px;
   margin-right: var(--rail-reserve);
-  padding: clamp(24px, 3vw, 44px);
+  padding: 0 var(--detail-pad) var(--detail-pad);
   overflow: auto;
 }
 
 .detailTop {
+  /* Back button stays reachable while the project detail scrolls. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin: 0 calc(-1 * var(--detail-pad));
+  padding: var(--detail-pad) var(--detail-pad) 12px;
+  background: var(--night);
 }
 
 .backButton {

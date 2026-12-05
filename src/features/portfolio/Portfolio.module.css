@@ -1,3 +1,47 @@
+/* ---------- Scrollbars ----------
+   Overlay scrollbars (macOS) fade in and out; a styled scrollbar is always
+   visible and looks the same everywhere. Colours follow the surrounding text
+   colour, so one rule fits every drawer. */
+
+.scrollArea {
+  --scroll-thumb: color-mix(in srgb, currentColor 38%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .scrollArea::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  .scrollArea::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollArea::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--scroll-thumb);
+    background-clip: content-box;
+  }
+
+  .scrollArea::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+    background-clip: content-box;
+  }
+
+  .scrollArea::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scrollArea {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+
 /* ---------- Shell: dark backdrop, rounded frame, tab rail ----------
    On desktop the frame runs to the right screen edge and the rail floats on
    top of it, so whatever sits behind the tabs (stage or open drawer) shows
@@ -40,6 +84,7 @@
 /* Only the content zooms back; the beige surface stays edge to edge, so no
    dark bars appear around it while a drawer is open. */
 .stageContent {
+  composes: scrollArea;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -278,13 +323,16 @@
 }
 
 .drawerScroll {
+  composes: scrollArea;
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 24px;
   /* Stop the scroll area (and its scrollbar) before the rail. */
   margin-right: var(--rail-reserve);
-  padding: clamp(24px, 3.4vw, 48px);
+  /* No top padding: the sticky panel header carries its own, so it can
+     cover the content scrolling underneath it. */
+  padding: 0 var(--drawer-pad) var(--drawer-pad);
   overflow: auto;
 }
 
@@ -306,10 +354,17 @@
 /* ---------- Panel header ---------- */
 
 .panelHeader {
+  /* Stays visible, with its close button, while the drawer content scrolls. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
+  margin: 0 calc(-1 * var(--drawer-pad));
+  padding: var(--drawer-pad) var(--drawer-pad) 16px;
+  background: var(--panel-bg);
 }
 
 .panelTitles {
@@ -424,6 +479,12 @@
 }
 
 /* ---------- Small screens: rail moves below the frame ---------- */
+
+@media (max-height: 760px) {
+  .panelTitle {
+    font-size: clamp(28px, 3.4vw, 44px);
+  }
+}
 
 @media (max-width: 760px) {
   .shell {
