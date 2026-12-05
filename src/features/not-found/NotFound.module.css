@@ -1,0 +1,111 @@
+/* 404: same paper surface and type as the stage, in both languages. */
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--page-gutter);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+}
+
+.code {
+  font-family: var(--font-serif-stack);
+  font-size: clamp(96px, 18vw, 220px);
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Orange full stop as a shape, not text, echoing the "J." favicon. */
+.code::after {
+  content: "";
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--panel-projects);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 2px solid var(--ink);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.heading {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.heading em {
+  font-family: var(--font-serif-stack);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  max-width: 42ch;
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.pill:hover {
+  opacity: 0.85;
+}
+
+/* The second language gets the quieter underlined style, as on the stage. */
+.pillLink {
+  padding: 0 8px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.pillLink:hover {
+  opacity: 1;
+  text-decoration-thickness: 2.5px;
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
