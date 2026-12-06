@@ -4,9 +4,10 @@ Personal portfolio of Julian Orth, frontend engineer based in Munich.
 Live at [julianorth.de](https://julianorth.de).
 
 The site is a single page: a stage with the essentials and four colour-coded
-panels (projects, stack, experience, contact) that slide in from a tab rail.
-The résumé opens as a sheet from the bottom edge. It is available in German
-and English.
+drawers (projects, stack, CV, contact) that slide in from a tab rail. Each
+project opens as a detail view inside the projects drawer, with its own deep
+link (`/#projekte/<slug>`). On phones the drawers become bottom sheets with a
+floating tab bar. Everything is available in German and English.
 
 ## Tech stack
 
@@ -20,7 +21,7 @@ and English.
 ```
 src/
 ├─ app/
-│  ├─ [locale]/          Routes: home, case studies, imprint, privacy
+│  ├─ [locale]/          Routes: home, imprint, privacy
 │  └─ api/contact/       Contact form endpoint (Resend)
 ├─ features/portfolio/   Stage, rail, drawers and the individual panels
 ├─ components/           Shared UI: locale switch, page frame, lightbox
@@ -46,10 +47,10 @@ npm run build
 
 The contact form needs these to send mail:
 
-| Variable                  | Purpose                                   |
-| ------------------------- | ----------------------------------------- |
-| `RESEND_API_KEY`          | Resend API key                            |
-| `CONTACT_TO_EMAIL`        | Recipient of contact requests             |
-| `CONTACT_FROM_EMAIL`      | Verified sender address                   |
-| `CONTACT_MIN_INTERVAL_MS` | Optional minimum fill time (default 8000) |
-| `NEXT_PUBLIC_SITE_URL`    | Optional canonical origin for metadata    |
+| Variable               | Purpose                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `RESEND_API_KEY`       | Resend API key                                                |
+| `CONTACT_TO_EMAIL`     | Recipient of contact requests                                 |
+| `CONTACT_FROM_EMAIL`   | Sender address on a domain verified in Resend                 |
+| `CONTACT_TOKEN_SECRET` | Signs the form token (falls back to `RESEND_API_KEY`)         |
+| `NEXT_PUBLIC_SITE_URL` | Optional canonical origin (defaults to https://julianorth.de) |
