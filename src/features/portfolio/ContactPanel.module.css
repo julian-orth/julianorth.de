@@ -250,7 +250,8 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  /* The note sits at the top edge, level with the button's top. */
+  align-items: flex-start;
   gap: 12px 20px;
   margin-top: 2px;
 }
@@ -258,7 +259,7 @@ textarea.input {
 .privacyNote {
   flex: 1 1 200px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   font-size: 13px;
   line-height: 1.4;
@@ -267,6 +268,8 @@ textarea.input {
 
 .privacyNote svg {
   flex: 0 0 auto;
+  /* Centres the icon on the first line of text. */
+  margin-top: 2px;
 }
 
 .submit {

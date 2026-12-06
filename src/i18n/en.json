@@ -129,7 +129,7 @@
       "frontend-toolkit": {
         "title": "Frontend Toolkit",
         "kind": "Tool",
-        "description": "Privacy-first collection of 15+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder - all client-side.",
+        "description": "Privacy-first collection of 20+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder - all client-side.",
         "features": [
           "JSON Formatter – Validate, beautify, and format JSON with syntax highlighting",
           "UUID Generator – Create unique identifiers with support for v1, v4, and v7",
@@ -304,6 +304,7 @@
     ]
   },
   "contact": {
+    "kicker": "04 / Contact",
     "heading": "Questions, projects, a chat?",
     "headingAccent": "Write to me.",
     "directLabel": "Or directly",
@@ -317,7 +318,7 @@
       "emailPlaceholder": "name@mail.com",
       "messageLabel": "Message",
       "messagePlaceholder": "Briefly describe your request.",
-      "privacyNote": "I only use your details to reply to you.",
+      "privacyNote": "Sent securely over an encrypted connection.",
       "honeypotLabel": "Website",
       "submit": "Send message",
       "sending": "Sending...",
