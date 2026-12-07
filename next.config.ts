@@ -46,6 +46,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // The whole stylesheet is ~12 KB: shipping it inside the HTML saves the
+    // render-blocking CSS requests on a first visit.
+    inlineCss: true,
+  },
   // i18n is not supported by the App Router — handle locales in the app or middleware instead
   allowedDevOrigins: ["127.0.0.1"],
   // The former case-study pages now live as detail views in the projects drawer.
