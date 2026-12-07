@@ -7,12 +7,13 @@ import { useEffect, useRef, type RefObject } from "react";
  * drag an open sheet down to close it, swipe a rail tab up to pull its sheet
  * open. Works like native sheets:
  *
- * - The sheet follows the finger 1:1 through `transform` only, written once
- *   per frame, so dragging never re-renders React and never stutters.
+ * - The sheet follows the finger 1:1 through `transform` only, written on
+ *   every move, so dragging never re-renders React and never stutters.
  * - Inside scrolling content a downward drag only takes over when the content
  *   is scrolled to the very top; otherwise the content scrolls as usual.
- * - On release, distance and flick velocity decide; the settle animation
- *   starts at the finger's speed, so there is no jump between drag and motion.
+ * - On release, distance and flick velocity decide; the settle starts at
+ *   exactly the finger's speed and eases out, so there is no jump between
+ *   drag and motion, and no slam at the end.
  * - Touch events (not pointer events) because only a non-passive touchmove can
  *   stop iOS from starting its own scroll once we have taken over.
  *
@@ -36,7 +37,13 @@ const FLICK_VELOCITY = 0.5;
 const CLOSED_OFFSET = 1.04;
 /** Pull needed to close from a bottom tab, which sits at the screen edge. */
 const TAB_CLOSE_DISTANCE = 36;
-const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+/** Settle length: a base plus a little per pixel still to travel. */
+const SETTLE_BASE_MS = 220;
+const SETTLE_PER_PX_MS = 0.35;
+const SETTLE_MIN_MS = 240;
+const SETTLE_MAX_MS = 440;
+/** x1 of the settle curve; y1 follows from the finger's speed. */
+const CURVE_X1 = 0.25;
 
 const isSheetLayout = () => window.matchMedia(SHEET_QUERY).matches;
 
@@ -50,12 +57,49 @@ function rubberBand(overshoot: number) {
 
 type Sample = { y: number; t: number };
 
-/** Velocity in px/ms over the last ~100 ms; positive is downwards. */
-function velocityOf(samples: Sample[]) {
-  const last = samples[samples.length - 1];
-  const first = samples.find((s) => last.t - s.t <= 100) ?? samples[0];
-  const dt = last.t - first.t;
-  return dt > 0 ? (last.y - first.y) / dt : 0;
+/**
+ * Velocity in px/ms over the ~100 ms before the finger lifted; positive is
+ * downwards. iOS sends no moves while a finger rests, so the release itself
+ * is a sample: a drag that paused before letting go reads as slow, not as
+ * the flick it was a moment earlier.
+ */
+function velocityOf(samples: Sample[], release: Sample) {
+  const all = [...samples, release];
+  const first = all.find((s) => release.t - s.t <= 100) ?? release;
+  const dt = release.t - first.t;
+  return dt > 0 ? (release.y - first.y) / dt : 0;
+}
+
+/** Where the finger was when it lifted. */
+function releaseSample(event: TouchEvent, fallback: Sample): Sample {
+  const touch = event.changedTouches[0];
+  return touch ? { y: touch.clientY, t: event.timeStamp } : fallback;
+}
+
+/**
+ * Duration and easing for a settle that leaves the finger at exactly the
+ * speed it had and then eases out into the target: the curve's starting
+ * slope is the finger's velocity, so there is neither a jump nor a surge
+ * when the hand lets go. A release towards the target that is too fast for
+ * the curve shortens the settle instead of exceeding the finger's speed.
+ */
+function settleCurve(distance: number, velocity: number) {
+  let duration = Math.min(
+    Math.max(SETTLE_BASE_MS + distance * SETTLE_PER_PX_MS, SETTLE_MIN_MS),
+    SETTLE_MAX_MS,
+  );
+  // Speed along the way, as a share of the average speed (distance/duration).
+  const speed = Math.max(velocity, 0);
+  let slope = (speed * duration) / distance;
+  if (slope > 1 / CURVE_X1) {
+    duration = Math.max(distance / (speed * CURVE_X1), 120);
+    slope = 1 / CURVE_X1;
+  }
+  const y1 = (CURVE_X1 * slope).toFixed(3);
+  return {
+    duration: Math.round(duration),
+    easing: `cubic-bezier(${CURVE_X1}, ${y1}, 0.3, 1)`,
+  };
 }
 
 type Mode = "close" | "open";
@@ -75,7 +119,6 @@ class SheetDrag {
   /** Position when the finger took the sheet; drags are relative to it. */
   private readonly baseY: number;
   private y: number;
-  private frame = 0;
   private readonly generation: number;
 
   constructor(
@@ -108,16 +151,15 @@ class SheetDrag {
     this.write();
   }
 
-  /** dy: finger travel since the drag began, positive is downwards. */
+  /**
+   * dy: finger travel since the drag began, positive is downwards. Written
+   * straight away (a transform write is cheap and forces no layout), so the
+   * sheet shows the newest finger position in the very next frame.
+   */
   move(dy: number) {
     const raw = this.baseY + dy;
     this.y = raw < 0 ? -rubberBand(-raw) : Math.min(raw, this.closedY);
-    if (!this.frame) {
-      this.frame = requestAnimationFrame(() => {
-        this.frame = 0;
-        this.write();
-      });
-    }
+    this.write();
   }
 
   /**
@@ -141,7 +183,7 @@ class SheetDrag {
   }
 
   /**
-   * Animates to the target, starting at the finger's speed, then cleans up.
+   * Slides to the target, starting at the finger's speed, then cleans up.
    *
    * A Web Animation starts in the very frame the finger lifts (a CSS
    * transition needs the start position painted first) and runs on the
@@ -149,16 +191,9 @@ class SheetDrag {
    * same moment cannot make the sheet stall.
    */
   settle(target: "open" | "closed", velocity: number) {
-    cancelAnimationFrame(this.frame);
-    this.frame = 0;
-
     const from = this.y;
     const to = target === "open" ? 0 : this.closedY;
     const distance = Math.abs(to - from);
-    const speed = Math.max(Math.abs(velocity), 1.1);
-    const duration = Math.round(
-      Math.min(Math.max(distance / speed, 180), 420),
-    );
 
     const el = this.el;
     this.y = to;
@@ -180,12 +215,15 @@ class SheetDrag {
       return;
     }
 
+    // Velocity is positive downwards; measured towards the target here.
+    const towards = to >= from ? velocity : -velocity;
+    const { duration, easing } = settleCurve(distance, towards);
     const animation = el.animate(
       [
         { transform: `translate3d(0, ${from}px, 0)` },
         { transform: `translate3d(0, ${to}px, 0)` },
       ],
-      { duration, easing: EASE },
+      { duration, easing },
     );
     settles.set(el, animation);
     // A cancelled settle belongs to a newer drag, which cleans up itself.
@@ -311,7 +349,7 @@ export function useSheetDismiss(
       gesture.drag?.move(touch.clientY - gesture.dragStartY);
     };
 
-    const onEnd = () => {
+    const onEnd = (event: TouchEvent) => {
       const current = gesture;
       gesture = null;
       if (!current?.drag) return;
@@ -320,7 +358,10 @@ export function useSheetDismiss(
         current.drag.settle("open", 0);
         return;
       }
-      const velocity = velocityOf(current.samples);
+      const velocity = velocityOf(
+        current.samples,
+        releaseSample(event, current.samples[current.samples.length - 1]),
+      );
       const target = current.drag.release(velocity);
       if (target === "closed") onDismissRef.current();
       current.drag.settle(target, velocity);
@@ -414,7 +455,7 @@ export function useRailSwipe(
       gesture.drag?.move(touch.clientY - gesture.dragStartY);
     };
 
-    const onEnd = () => {
+    const onEnd = (event: TouchEvent) => {
       const current = gesture;
       gesture = null;
       if (!current?.drag) return;
@@ -430,7 +471,10 @@ export function useRailSwipe(
         400,
       );
 
-      const velocity = velocityOf(current.samples);
+      const velocity = velocityOf(
+        current.samples,
+        releaseSample(event, current.samples[current.samples.length - 1]),
+      );
       const target = current.drag.release(velocity, TAB_CLOSE_DISTANCE);
       const wasOpen = current.mode === "close";
       if ((target === "open") !== wasOpen) stateRef.current.onToggle(current.id);
