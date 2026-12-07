@@ -66,6 +66,9 @@ type Mode = "close" | "open";
  */
 const generations = new WeakMap<HTMLElement, number>();
 
+/** The settle animation a sheet is running, so a new drag can take over. */
+const settles = new WeakMap<HTMLElement, Animation>();
+
 /** Drives one sheet through a drag and its settle animation. */
 class SheetDrag {
   private readonly closedY: number;
@@ -85,10 +88,12 @@ class SheetDrag {
 
     // Start from where the sheet really is, even mid-animation (a tap that
     // is still sliding it, or an earlier settle), so taking it never jumps.
-    // Read before transitions are switched off, which would snap it.
+    // Read before transitions and settles are stopped, which would snap it.
     const { transform } = getComputedStyle(el);
     const current =
       transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+    settles.get(el)?.cancel();
+    settles.delete(el);
     this.baseY = Number.isFinite(current)
       ? Math.min(Math.max(current, 0), this.closedY)
       : mode === "close"
@@ -135,47 +140,56 @@ class SheetDrag {
       : "closed";
   }
 
-  /** Animates to the target, starting at the finger's speed, then cleans up. */
+  /**
+   * Animates to the target, starting at the finger's speed, then cleans up.
+   *
+   * A Web Animation starts in the very frame the finger lifts (a CSS
+   * transition needs the start position painted first) and runs on the
+   * compositor, so the re-render that the open/close state triggers at the
+   * same moment cannot make the sheet stall.
+   */
   settle(target: "open" | "closed", velocity: number) {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
-    this.write();
 
+    const from = this.y;
     const to = target === "open" ? 0 : this.closedY;
-    const distance = Math.abs(to - this.y);
+    const distance = Math.abs(to - from);
     const speed = Math.max(Math.abs(velocity), 1.1);
     const duration = Math.round(
       Math.min(Math.max(distance / speed, 180), 420),
     );
 
     const el = this.el;
-    let done = false;
+    this.y = to;
+    // The end position, held inline until the CSS class takes over.
+    this.write();
+
     const finish = () => {
-      if (done) return;
-      done = true;
-      el.removeEventListener("transitionend", onEnd);
-      window.clearTimeout(fallback);
       if (generations.get(el) !== this.generation) return;
+      settles.delete(el);
       // The CSS class now describes the same position, so this is invisible.
       el.style.removeProperty("transition");
       el.style.removeProperty("transform");
       el.style.removeProperty("will-change");
       delete el.dataset.dragging;
     };
-    const onEnd = (event: TransitionEvent) => {
-      if (event.target === el && event.propertyName === "transform") finish();
-    };
-    el.addEventListener("transitionend", onEnd);
-    const fallback = window.setTimeout(finish, duration + 120);
 
-    // Two frames so the start position is painted before the transition runs.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (generations.get(el) !== this.generation) return;
-        el.style.transition = `transform ${duration}ms ${EASE}`;
-        el.style.transform = `translate3d(0, ${to}px, 0)`;
-      }),
+    if (typeof el.animate !== "function" || distance < 1) {
+      finish();
+      return;
+    }
+
+    const animation = el.animate(
+      [
+        { transform: `translate3d(0, ${from}px, 0)` },
+        { transform: `translate3d(0, ${to}px, 0)` },
+      ],
+      { duration, easing: EASE },
     );
+    settles.set(el, animation);
+    // A cancelled settle belongs to a newer drag, which cleans up itself.
+    animation.finished.then(finish, () => {});
   }
 
   private write() {
@@ -267,9 +281,16 @@ export function useSheetDismiss(
       const dy = touch.clientY - gesture.startY;
 
       if (gesture.state === "pending") {
+        const atTop = !scroller || scroller.scrollTop <= 0;
+        // iOS decides on the first move whether it scrolls (or bounces) the
+        // content itself; once it does, later moves can no longer be
+        // cancelled and the sheet and the bounce fight each other. So a
+        // move that may become a drag is held back from the start.
+        const mayDrag =
+          Math.abs(dy) >= Math.abs(dx) && (fromHandle || (dy > 0 && atTop));
+        if (mayDrag && event.cancelable) event.preventDefault();
         if (Math.abs(dx) < SLOP && Math.abs(dy) < SLOP) return;
         const vertical = Math.abs(dy) > Math.abs(dx);
-        const atTop = !scroller || scroller.scrollTop <= 0;
         const canGrab =
           vertical && (fromHandle || !scroller || (dy > 0 && atTop));
         if (!canGrab) {
@@ -284,7 +305,7 @@ export function useSheetDismiss(
         gesture.drag ??= new SheetDrag(sheet, "close");
       }
 
-      event.preventDefault();
+      if (event.cancelable) event.preventDefault();
       gesture.samples.push({ y: touch.clientY, t: event.timeStamp });
       if (gesture.samples.length > 12) gesture.samples.shift();
       gesture.drag?.move(touch.clientY - gesture.dragStartY);
@@ -387,7 +408,7 @@ export function useRailSwipe(
         gesture.drag = new SheetDrag(sheet, gesture.mode);
       }
 
-      event.preventDefault();
+      if (event.cancelable) event.preventDefault();
       gesture.samples.push({ y: touch.clientY, t: event.timeStamp });
       if (gesture.samples.length > 12) gesture.samples.shift();
       gesture.drag?.move(touch.clientY - gesture.dragStartY);

@@ -716,8 +716,9 @@
   .detailScroll {
     gap: 32px;
     margin-right: 0;
-    /* Scrolls on under the floating tab bar and ends just above it. */
-    padding-bottom: calc(var(--rail-reserve) + var(--detail-pad));
+    /* Ends above the floating tab bar, so the tabs never cover content. */
+    margin-bottom: var(--rail-reserve);
+    padding-bottom: var(--detail-pad);
   }
 
   .detail {

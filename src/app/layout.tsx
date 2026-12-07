@@ -50,6 +50,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#161616",
   colorScheme: "light",
+  // Draw under notch and home indicator; the shell pads itself with
+  // env(safe-area-inset-*), so the dark margin fills those areas.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

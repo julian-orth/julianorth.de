@@ -32,6 +32,8 @@
     "role": "Frontend Engineer based in Munich",
     "headlineLead": "Modern web apps with React & TypeScript — fast, maintainable and with AI features where they",
     "headlineAccent": "genuinely help.",
+    "headlineShortLead": "Fast, maintainable web apps in React — with AI where it",
+    "headlineShortAccent": "genuinely helps.",
     "facts": {
       "stack": {
         "label": "Core stack",
@@ -216,6 +218,7 @@
     "heading": "Career",
     "profileLabel": "Profile",
     "summary": "Frontend Engineer with more than 7 years of experience, 4 of them focused on React. I build scalable web applications with React, Next.js and TypeScript, integrate APIs and AI-powered features, and work closely with backend, UX/UI design and product owners.",
+    "summaryShort": "Frontend Engineer with 7+ years of experience, 4 of them in React. I build scalable web apps with React, Next.js and TypeScript – including API and AI integration.",
     "jobsLabel": "Experience",
     "jobs": [
       {
@@ -234,6 +237,12 @@
           "Building fast Next.js product pages (Core Web Vitals, SEO) including Shopify integration",
           "Designing and developing an AI-powered React application for automated creation of educational materials",
           "Introducing TanStack Query to improve API structure, caching, and data consistency"
+        ],
+        "highlightsShort": [
+          "Web platform for seminar and participant management (React, TypeScript)",
+          "Fast Next.js product pages including Shopify integration",
+          "AI-powered app for creating educational materials",
+          "Introduced TanStack Query for cleaner API structure and caching"
         ]
       },
       {

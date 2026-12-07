@@ -50,6 +50,13 @@
    top of its right edge, so whatever sits behind the tabs (stage or open
    drawer) shows through their rounded corners and the gaps between them. */
 
+/* The page behind the shell is as dark as its margin, so whatever iOS shows
+   around it (status bar, toolbar, home indicator, overscroll) matches. */
+:global(html):has(.shell),
+:global(body):has(.shell) {
+  background: var(--night);
+}
+
 .shell {
   position: relative;
   display: flex;
@@ -80,7 +87,19 @@
   overflow: clip;
   background: var(--paper);
   color: var(--ink);
-  transition: filter 0.7s ease;
+}
+
+/* Dims the stage behind an open drawer. A fading overlay instead of a
+   filter: opacity runs on the compositor, a filter repaints the whole stage
+   every frame and makes sheets stutter on phones. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
 }
 
 /* Only the content zooms back; the beige surface stays edge to edge, so no
@@ -102,8 +121,8 @@
   transition: transform 0.7s var(--ease-drawer);
 }
 
-.stageBack {
-  filter: brightness(0.55) saturate(0.8);
+.stageBack::after {
+  opacity: 0.45;
 }
 
 .stageBack .stageContent {
@@ -140,6 +159,10 @@
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.03em;
+}
+
+.headlineShort {
+  display: none;
 }
 
 .headline em {
@@ -611,14 +634,139 @@
      screen edge and the tab bar floats on top of it, so the stage or an open
      drawer shows through the gaps and rounded corners of the tabs. */
   .shell {
+    /* Notch, Dynamic Island and home indicator (viewport-fit=cover). */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --shell-edge-right: max(12px, var(--safe-right));
+    --shell-edge-left: max(12px, var(--safe-left));
     --rail-size: 64px;
-    --rail-reserve: calc(var(--rail-size) + var(--rail-grow-active));
+    --page-gutter: 20px;
+    /* The tab bar reaches into the bottom safe area; content stops above. */
+    --rail-reserve: calc(
+      var(--rail-size) + var(--rail-grow-active) + var(--safe-bottom)
+    );
     /* Tighter sheets on phones: more content per screen, less scrolling. */
     --drawer-pad: 20px;
     --detail-pad: 20px;
 
     flex-direction: column;
-    padding: 12px 12px 0;
+    padding: max(12px, var(--safe-top)) var(--shell-edge-right) 0
+      var(--shell-edge-left);
+  }
+
+  /* Header: name and role stack on the left, the language switch stays
+     top right instead of wrapping onto a line of its own. */
+  .stageHeader {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .stageIdentity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+  }
+
+  .stageIdentity strong {
+    font-size: 14px;
+  }
+
+  .stageDash {
+    display: none;
+  }
+
+  .stageContent {
+    gap: 12px;
+    padding-block: 16px 8px;
+  }
+
+  .stageBody {
+    gap: 20px;
+  }
+
+  /* A shorter, smaller headline that fits a phone without scrolling. */
+  .headlineLong {
+    display: none;
+  }
+
+  .headlineShort {
+    display: inline;
+  }
+
+  .headline {
+    font-size: clamp(28px, 7.8vw, 40px);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  /* Facts as a 2 × 2 grid instead of four stacked rows, each value run
+     together on one or two lines. */
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+
+  .fact {
+    gap: 2px;
+    padding: 10px 12px 0 0;
+  }
+
+  .fact dt {
+    font-size: 10.5px;
+  }
+
+  .fact dd {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .factLine {
+    display: inline;
+  }
+
+  /* In lists, wrap between items, never inside one ("KI-Features"). */
+  .factLine:not(:only-child) {
+    white-space: nowrap;
+  }
+
+  .factLine:not(:last-child)::after {
+    content: " ·";
+    font-weight: 400;
+  }
+
+  .stageActions {
+    width: 100%;
+    align-items: center;
+    gap: 4px 6px;
+  }
+
+  .stageActions .pill {
+    min-height: 48px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .stageActions .pillSolid {
+    gap: 8px;
+    padding: 0 18px;
+  }
+
+  .stageActions .pillLink {
+    padding: 0 4px;
+  }
+
+  /* Both actions share one row; the arrow goes where space is short. */
+  .stageActions .pillSolid svg {
+    display: none;
+  }
+
+  /* Legal links stay reachable but take less height. */
+  .legalLinks a {
+    min-height: 32px;
   }
 
   .frame {
@@ -664,7 +812,8 @@
   }
 
   .panelTitle {
-    font-size: 30px;
+    font-size: 28px;
+    text-wrap: balance;
   }
 
   .closeButton {
@@ -690,29 +839,31 @@
     margin-right: 0;
   }
 
-  /* Content scrolls on under the floating tab bar (as the stage shows
-     through it) and ends just above it. */
+  /* The scroll area ends above the floating tab bar, so the tabs never
+     cover a field or button; the sheet's colour still runs underneath. */
   .drawerScroll {
     gap: 18px;
-    padding-bottom: calc(var(--rail-reserve) + var(--drawer-pad));
+    margin-bottom: var(--rail-reserve);
+    padding-bottom: var(--drawer-pad);
   }
 
   .rail {
     /* Tabs take vertical swipes to pull their sheet open or closed. */
     touch-action: none;
     top: auto;
-    right: 12px;
+    right: var(--shell-edge-right);
     bottom: 0;
-    left: 12px;
+    left: var(--shell-edge-left);
     width: auto;
-    height: var(--rail-size);
+    height: calc(var(--rail-size) + var(--safe-bottom));
     flex-direction: row;
   }
 
   .tab {
     min-width: 0;
     gap: 6px;
-    padding: 0 4px;
+    /* The tab colour fills the home indicator area, its label sits above. */
+    padding: 0 4px var(--safe-bottom);
     font-size: 14px;
     writing-mode: horizontal-tb;
     transform: none;
@@ -730,6 +881,13 @@
 
   .hint {
     display: none;
+  }
+}
+
+/* Phones held sideways: little height, so a smaller headline. */
+@media (max-height: 500px) {
+  .headline {
+    font-size: 28px;
   }
 }
 

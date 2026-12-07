@@ -32,6 +32,8 @@
     "role": "Frontend Engineer in München",
     "headlineLead": "Moderne Web-Apps mit React & TypeScript — schnell, wartbar und mit KI-Features, wo sie",
     "headlineAccent": "wirklich helfen.",
+    "headlineShortLead": "Schnelle, wartbare Web-Apps mit React — und KI, wo sie",
+    "headlineShortAccent": "wirklich hilft.",
     "facts": {
       "stack": {
         "label": "Kern-Stack",
@@ -216,6 +218,7 @@
     "heading": "Werdegang",
     "profileLabel": "Profil",
     "summary": "Frontend Engineer mit über 7 Jahren Erfahrung, davon 4 Jahre mit Schwerpunkt React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript, integriere APIs und KI-gestützte Features und arbeite eng mit Backend, UX/UI-Design und Product Ownern.",
+    "summaryShort": "Frontend Engineer mit über 7 Jahren Erfahrung, davon 4 mit React. Ich baue skalierbare Web-Apps mit React, Next.js und TypeScript – inklusive API- und KI-Integration.",
     "jobsLabel": "Stationen",
     "jobs": [
       {
@@ -234,6 +237,12 @@
           "Umsetzung performanter Next.js-Produktseiten (Core Web Vitals, SEO) inkl. Shopify-Integration",
           "Konzeption und Entwicklung einer KI-gestützten React-Anwendung zur automatisierten Erstellung von Lehrmaterialien",
           "Einführung von TanStack Query zur Verbesserung von API-Struktur, Caching und Datenkonsistenz"
+        ],
+        "highlightsShort": [
+          "Web-Plattform für Seminar- und Teilnehmermanagement (React, TypeScript)",
+          "Performante Next.js-Produktseiten inkl. Shopify-Integration",
+          "KI-gestützte App zur Erstellung von Lehrmaterialien",
+          "TanStack Query eingeführt: bessere API-Struktur und Caching"
         ]
       },
       {

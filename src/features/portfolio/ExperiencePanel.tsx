@@ -39,7 +39,11 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
           <h3 id="resume-profile" className={styles.blockTitle}>
             {copy.profileLabel}
           </h3>
-          <p className={styles.profile}>{copy.summary}</p>
+          {/* Phones show a shorter profile; only one version is displayed. */}
+          <p className={`${styles.profile} ${styles.wide}`}>{copy.summary}</p>
+          <p className={`${styles.profile} ${styles.narrow}`}>
+            {copy.summaryShort}
+          </p>
         </section>
 
         <section
@@ -68,8 +72,7 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
               }
               const isOpen = expanded === index;
               const contentId = `job-${index}`;
-              // A no-break space keeps the separator with the company name.
-              const company = `·\u00a0${job.company}`;
+
               return (
                 <li
                   key={`${job.company}-${job.period}`}
@@ -86,7 +89,12 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                       <span className={styles.period}>{job.period}</span>
                       <span className={styles.role}>
                         {job.title}{" "}
-                        <span className={styles.org}>{company}</span>
+                        <span className={styles.org}>
+                          {/* A no-break space keeps the dot with the name;
+                              on phones the company gets its own line. */}
+                          <span className={styles.orgDot}>·{"\u00a0"}</span>
+                          {job.company}
+                        </span>
                       </span>
                       <Plus
                         className={styles.toggleIcon}
@@ -102,13 +110,28 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                     hidden={!isOpen}
                   >
                     <p className={styles.summary}>
-                      {job.location} · {job.highlightsBold.join(" · ")}
+                      {job.location}
+                      <span className={styles.wide}>
+                        {" · "}
+                        {job.highlightsBold.join(" · ")}
+                      </span>
                     </p>
-                    <ul className={styles.points}>
+                    <ul
+                      className={`${styles.points} ${
+                        job.highlightsShort ? styles.wide : ""
+                      }`}
+                    >
                       {job.highlightsRest.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
+                    {job.highlightsShort ? (
+                      <ul className={`${styles.points} ${styles.narrow}`}>
+                        {job.highlightsShort.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </li>
               );

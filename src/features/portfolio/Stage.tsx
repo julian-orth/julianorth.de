@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import LocaleSwitch from "@/components/LocaleSwitch";
 import type { Translations } from "@/i18n";
 import { ArrowRight } from "lucide-react";
@@ -40,14 +41,22 @@ export function Stage({
       <div className={styles.stageContent} data-stage-scroll>
         <header className={styles.stageHeader}>
           <span className={styles.stageIdentity}>
-            <strong>Julian Orth</strong> — {t.role}
+            <strong>Julian Orth</strong>
+            <span className={styles.stageDash}> — </span>
+            <span className={styles.stageRole}>{t.role}</span>
           </span>
           <LocaleSwitch />
         </header>
 
         <div className={styles.stageBody}>
+          {/* Phones get a shorter line; only one version is ever displayed. */}
           <h1 className={styles.headline}>
-            {t.headlineLead} <em>{t.headlineAccent}</em>
+            <span className={styles.headlineLong}>
+              {t.headlineLead} <em>{t.headlineAccent}</em>
+            </span>
+            <span className={styles.headlineShort}>
+              {t.headlineShortLead} <em>{t.headlineShortAccent}</em>
+            </span>
           </h1>
 
           <dl className={styles.facts}>
@@ -55,10 +64,13 @@ export function Stage({
               <div key={key} className={styles.fact}>
                 <dt>{t.facts[key].label}</dt>
                 <dd>
-                  {t.facts[key].value.map((line) => (
-                    <span key={line} className={styles.factLine}>
-                      {line}
-                    </span>
+                  {/* The space between items is where phones wrap a list
+                      that runs together on one line. */}
+                  {t.facts[key].value.map((line, index) => (
+                    <Fragment key={line}>
+                      {index > 0 ? " " : null}
+                      <span className={styles.factLine}>{line}</span>
+                    </Fragment>
                   ))}
                 </dd>
               </div>

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { ArrowRight, CircleCheck, LoaderCircle, Lock } from "lucide-react";
 import type { Translations } from "@/i18n";
 import styles from "./ContactPanel.module.css";
@@ -77,6 +83,16 @@ export function ContactForm({ open, t }: ContactFormProps) {
   };
 
   const values: Record<FieldName, string> = { name, email, message };
+
+  // Return in a single-line field moves on instead of submitting early.
+  const focusNextOnEnter = (
+    event: KeyboardEvent<HTMLInputElement>,
+    nextId: string,
+  ) => {
+    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    formRef.current?.querySelector<HTMLElement>(`#${nextId}`)?.focus();
+  };
 
   const validateField = (
     field: FieldName,
@@ -246,6 +262,8 @@ export function ContactForm({ open, t }: ContactFormProps) {
                 onBlur={() => handleBlur("name")}
                 placeholder={t.namePlaceholder}
                 autoComplete="name"
+                enterKeyHint="next"
+                onKeyDown={(event) => focusNextOnEnter(event, "contact-email")}
                 required
                 readOnly={submitting}
                 aria-invalid={Boolean(errors.name)}
@@ -274,6 +292,10 @@ export function ContactForm({ open, t }: ContactFormProps) {
                 onBlur={() => handleBlur("email")}
                 placeholder={t.emailPlaceholder}
                 autoComplete="email"
+                enterKeyHint="next"
+                onKeyDown={(event) =>
+                  focusNextOnEnter(event, "contact-message")
+                }
                 required
                 readOnly={submitting}
                 aria-invalid={Boolean(errors.email)}
@@ -285,8 +307,9 @@ export function ContactForm({ open, t }: ContactFormProps) {
           />
         </div>
 
-        {/* Honeypot: invisible to people, tempting to bots. */}
-        <div className={styles.honeypot} aria-hidden="true">
+        {/* Honeypot: invisible to people, tempting to bots. Inert, so the
+            iOS keyboard's previous/next arrows never land on it. */}
+        <div className={styles.honeypot} aria-hidden="true" inert>
           <label htmlFor="contact-website">{t.honeypotLabel}</label>
           <input
             id="contact-website"

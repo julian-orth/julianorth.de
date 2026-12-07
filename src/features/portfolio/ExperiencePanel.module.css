@@ -172,8 +172,31 @@
   }
 }
 
+/* Long and short copy: phones get the condensed version. */
+.narrow {
+  display: none;
+}
+
 @media (max-width: 760px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: revert;
+  }
+
+  /* Lists keep their flex layout when shown. */
+  .points.narrow {
+    display: flex;
+  }
+
   .profile {
+    font-size: 16px;
+  }
+
+  .points {
+    gap: 8px;
     font-size: 16px;
   }
 
@@ -194,6 +217,22 @@
   .jobToggle .role {
     grid-column: 1;
     grid-row: 2;
+  }
+
+  .role {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .org {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .orgDot {
+    display: none;
   }
 
   .toggleIcon {
