@@ -155,8 +155,10 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
               >
                 <span className={styles.period}>{degree.period}</span>
                 <span className={styles.entryText}>
-                  <strong>{degree.degree}</strong> · {degree.institution},{" "}
-                  {degree.location}
+                  {/* On phones the school gets its own line, without the dot. */}
+                  <strong className={styles.degree}>{degree.degree}</strong>
+                  <span className={styles.orgDot}> · </span>
+                  {degree.institution}, {degree.location}
                   <span className={styles.entryMeta}>{degree.field}</span>
                 </span>
               </li>

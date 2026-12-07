@@ -31,6 +31,11 @@
 }
 
 /* First heading of a section is its title; later ones are sub-headings. */
+.section > :is(h2, h3, h4, h5, h6) {
+  /* Even line lengths: no lone "DDG" on a second line. */
+  text-wrap: balance;
+}
+
 .section > :is(h2, h3, h4, h5):first-child {
   font-size: 22px;
   font-weight: 600;
