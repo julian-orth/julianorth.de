@@ -6,8 +6,12 @@ import {
   Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
+import ConsoleGreeting from "@/components/ConsoleGreeting";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./[locale]/globals.css";
+// Part of the layout's stylesheet: imported only by not-found.tsx, Next
+// preloads it on every page and the browser warns that it went unused.
+import "@/features/not-found/NotFound.module.css";
 
 const sansFont = Instrument_Sans({
   subsets: ["latin"],
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* The analytics script only exists on Vercel deployments. */}
         {process.env.VERCEL && <Analytics />}
         <ServiceWorker />
+        <ConsoleGreeting />
       </body>
     </html>
   );
