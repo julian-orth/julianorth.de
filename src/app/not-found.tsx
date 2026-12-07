@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import styles from "@/features/not-found/NotFound.module.css";
 
 export const metadata: Metadata = {
-  title: "404 — Seite nicht gefunden / Page not found | Julian Orth",
+  title: "404: Seite nicht gefunden / Page not found | Julian Orth",
   robots: { index: false },
 };
 

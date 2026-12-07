@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Julian Orth — Frontend Engineer for React & TypeScript",
+    "title": "Julian Orth | Frontend Engineer for React & TypeScript",
     "description": "Portfolio of Julian Orth, a frontend engineer based in Munich with a focus on React, Next.js, and TypeScript."
   },
   "footer": {
@@ -30,9 +30,9 @@
   "stage": {
     "label": "Home",
     "role": "Frontend Engineer based in Munich",
-    "headlineLead": "Modern web apps with React & TypeScript — fast, maintainable and with AI features where they",
+    "headlineLead": "Modern web apps with React & TypeScript: fast, maintainable and with AI features where they",
     "headlineAccent": "genuinely help.",
-    "headlineShortLead": "Fast, maintainable web apps in React — with AI where it",
+    "headlineShortLead": "Fast, maintainable web apps in React, with AI where it",
     "headlineShortAccent": "genuinely helps.",
     "facts": {
       "stack": {

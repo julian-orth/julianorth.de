@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
 
   return {
     id: "/",
-    name: "Julian Orth — Frontend Engineer",
+    name: "Julian Orth | Frontend Engineer",
     short_name: "Julian Orth",
     description: t.meta.description,
     lang: "de",

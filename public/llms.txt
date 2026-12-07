@@ -1,6 +1,6 @@
-# Julian Orth — Frontend Engineer
+# Julian Orth | Frontend Engineer
 
-> Portfolio of Julian Orth, a frontend engineer based in Munich, Germany. He builds modern web apps with React, Next.js and TypeScript — fast, maintainable and with AI features where they genuinely help. 7+ years of experience, currently at NetWorld. Speaks German and English.
+> Portfolio of Julian Orth, a frontend engineer based in Munich, Germany. He builds modern web apps with React, Next.js and TypeScript: fast, maintainable and with AI features where they genuinely help. 7+ years of experience, currently at NetWorld. Speaks German and English.
 
 The site is a single page with sections (projects, stack, CV, contact) that open as drawers; each project has a detail view inside the projects drawer that can be linked directly. Every page exists in German (default, no prefix) and English (`/en`).
 
