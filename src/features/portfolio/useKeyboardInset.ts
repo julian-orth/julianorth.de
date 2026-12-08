@@ -30,45 +30,65 @@ export function useKeyboardInset(shellRef: RefObject<HTMLElement | null>) {
     if (!shell || !viewport) return;
 
     let frame = 0;
+    let lastInset = 0;
+    let lastFocused: Element | null = null;
+
+    const clear = () => {
+      shell.removeAttribute("data-keyboard");
+      shell.style.removeProperty("--keyboard");
+      lastInset = 0;
+      lastFocused = null;
+    };
 
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const focused = document.activeElement;
         const inset = Math.round(
           window.innerHeight - viewport.height - viewport.offsetTop,
         );
-
-        if (!isEditable(focused) || inset < MIN_KEYBOARD_PX) {
-          shell.removeAttribute("data-keyboard");
-          shell.style.removeProperty("--keyboard");
+        // Only a keyboard that has actually closed resets the layout. Moving
+        // between fields (the keyboard's up/down arrows) briefly leaves no
+        // field focused; collapsing the sheet in that moment would make it
+        // jump and could throw off iOS's own field navigation.
+        if (inset < MIN_KEYBOARD_PX) {
+          clear();
           return;
         }
 
-        shell.style.setProperty("--keyboard", `${inset}px`);
-        shell.setAttribute("data-keyboard", "");
-        // Undo the page pan; the sheet now ends above the keyboard.
-        if (window.scrollY !== 0) window.scrollTo(0, 0);
-        // The whole field box (label, frame) when there is one, not just
-        // the bare input inside it; scroll-margin adds some air around it.
-        (
-          focused.closest<HTMLElement>("[data-field]") ?? focused
-        ).scrollIntoView({ block: "nearest" });
+        const focused = document.activeElement;
+        if (!isEditable(focused)) return;
+
+        if (inset !== lastInset) {
+          shell.style.setProperty("--keyboard", `${inset}px`);
+          shell.setAttribute("data-keyboard", "");
+          // Undo the page pan; the sheet now ends above the keyboard.
+          if (window.scrollY !== 0) window.scrollTo(0, 0);
+        }
+
+        // Scroll only when the field or the keyboard changed, not on every
+        // viewport event, so it never fights scrolling iOS already does.
+        if (focused !== lastFocused || inset !== lastInset) {
+          // The whole field box (label, frame) when there is one, not just
+          // the bare input inside it; scroll-margin adds some air around it.
+          (
+            focused.closest<HTMLElement>("[data-field]") ?? focused
+          ).scrollIntoView({ block: "nearest" });
+        }
+
+        lastInset = inset;
+        lastFocused = focused;
       });
     };
 
     viewport.addEventListener("resize", update);
     viewport.addEventListener("scroll", update);
     document.addEventListener("focusin", update);
-    document.addEventListener("focusout", update);
     return () => {
       cancelAnimationFrame(frame);
       viewport.removeEventListener("resize", update);
       viewport.removeEventListener("scroll", update);
       document.removeEventListener("focusin", update);
-      document.removeEventListener("focusout", update);
-      shell.removeAttribute("data-keyboard");
-      shell.style.removeProperty("--keyboard");
+      clear();
     };
   }, [shellRef]);
 }
