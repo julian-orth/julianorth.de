@@ -32,6 +32,28 @@ type ContactFormProps = {
   t: Translations["contact"]["form"];
 };
 
+/** Scrolls the nearest scrolling ancestor so `element` starts at its top. */
+function scrollIntoViewTop(element: HTMLElement) {
+  let scroller = element.parentElement;
+  while (
+    scroller &&
+    !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)
+  ) {
+    scroller = scroller.parentElement;
+  }
+  if (!scroller) return;
+  const offset =
+    element.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+  if (offset >= 0) return;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  scroller.scrollTo({
+    top: Math.max(0, scroller.scrollTop + offset - 16),
+    behavior: reduceMotion ? "auto" : "smooth",
+  });
+}
+
 /** A signed token proving this form was loaded; fetched when first needed. */
 async function fetchToken(): Promise<{ value: string; at: number } | null> {
   try {
@@ -215,10 +237,15 @@ export function ContactForm({ open, t }: ContactFormProps) {
 
       setSent(true);
       // The submit button is about to become inert; keep focus in the dialog
-      // flow by moving it to the confirmation.
-      requestAnimationFrame(() =>
-        successRef.current?.focus({ preventScroll: true }),
-      );
+      // flow by moving it to the confirmation. The confirmation takes the
+      // form's place at its top, which may be scrolled out of view on a
+      // phone, so the drawer scrolls back up to it.
+      requestAnimationFrame(() => {
+        const success = successRef.current;
+        if (!success) return;
+        success.focus({ preventScroll: true });
+        scrollIntoViewTop(success);
+      });
     } catch {
       tokenRef.current = null;
       setErrors({ form: t.error });
