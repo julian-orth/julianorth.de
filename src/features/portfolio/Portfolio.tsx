@@ -20,6 +20,7 @@ import {
   subscribeToHash,
 } from "./location";
 import { LEGAL_PANELS, type PanelId, type RailPanelId } from "./panels";
+import { useLayoutSwitch } from "./useLayoutSwitch";
 import { useScrollNudge } from "./useScrollNudge";
 import styles from "./Portfolio.module.css";
 
@@ -61,6 +62,8 @@ export function Portfolio() {
   // Trying to scroll the one-screen stage points people to the rail instead.
   const shellRef = useRef<HTMLDivElement>(null);
   useScrollNudge(shellRef, !anythingOpen);
+  // Crossing the breakpoint swaps layouts instantly instead of animating.
+  useLayoutSwitch(shellRef);
 
   // Escape peels off one layer at a time: project detail first, then panel.
   useEffect(() => {

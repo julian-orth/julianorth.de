@@ -634,6 +634,17 @@
   outline-offset: -4px;
 }
 
+/* ---------- Layout switch ----------
+   Resizing across the breakpoint below moves drawers and tabs to other
+   places. useLayoutSwitch.ts sets [data-layout-switch] for that moment, so
+   they jump there instead of animating across the screen. */
+
+.shell[data-layout-switch] *,
+.shell[data-layout-switch] *::before,
+.shell[data-layout-switch] *::after {
+  transition: none !important;
+}
+
 /* ---------- Small screens: rail moves below the frame ---------- */
 
 @media (max-height: 760px) {
