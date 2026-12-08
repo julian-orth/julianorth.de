@@ -20,6 +20,7 @@ import {
   subscribeToHash,
 } from "./location";
 import { LEGAL_PANELS, type PanelId, type RailPanelId } from "./panels";
+import { useKeyboardInset } from "./useKeyboardInset";
 import { useLayoutSwitch } from "./useLayoutSwitch";
 import { useScrollNudge } from "./useScrollNudge";
 import styles from "./Portfolio.module.css";
@@ -64,6 +65,8 @@ export function Portfolio() {
   useScrollNudge(shellRef, !anythingOpen);
   // Crossing the breakpoint swaps layouts instantly instead of animating.
   useLayoutSwitch(shellRef);
+  // Sheets sit above the iOS keyboard instead of the page panning under it.
+  useKeyboardInset(shellRef);
 
   // Escape peels off one layer at a time: project detail first, then panel.
   useEffect(() => {

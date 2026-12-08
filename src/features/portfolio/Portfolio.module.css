@@ -818,6 +818,17 @@
     transform: none;
   }
 
+  /* On-screen keyboard open (useKeyboardInset.ts): the sheet keeps its top
+     edge and ends right above the keyboard, which covers the tab bar. */
+  .shell[data-keyboard] .drawerOpen {
+    bottom: var(--keyboard);
+    height: calc(100% - 28px - var(--keyboard));
+  }
+
+  .shell[data-keyboard] .drawerScroll {
+    margin-bottom: 0;
+  }
+
   /* Grab handle: sheets can be swiped down to close (sheetGesture.ts). */
   .drawer::before {
     content: "";
