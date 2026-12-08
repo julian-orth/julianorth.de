@@ -52,7 +52,9 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   // i18n is not supported by the App Router — handle locales in the app or middleware instead
-  allowedDevOrigins: ["127.0.0.1"],
+  // Phones and tablets on the home network open the dev server by its LAN
+  // address; without an entry Next blocks the scripts and nothing hydrates.
+  allowedDevOrigins: ["127.0.0.1", "192.168.*.*"],
   // The former case-study pages now live as detail views in the projects drawer.
   async redirects() {
     return [
