@@ -131,7 +131,7 @@
       "frontend-toolkit": {
         "title": "Frontend Toolkit",
         "kind": "Tool",
-        "description": "Datenschutzfreundliche Sammlung mit über 20 Entwickler-Tools, darunter JSON-Formatter, UUID-Generator und Base64-Encoder - komplett clientseitig.",
+        "description": "Datenschutzfreundliche Sammlung mit über 20 Entwickler-Tools, darunter JSON-Formatter, UUID-Generator und Base64-Encoder – komplett clientseitig.",
         "features": [
           "JSON Formatter – JSON validieren, verschönern und formatieren mit Syntax-Hervorhebung",
           "UUID Generator – Eindeutige Kennungen mit Unterstützung für v1, v4 und v7 erstellen",

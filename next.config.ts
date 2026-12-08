@@ -93,7 +93,7 @@ const nextConfig: NextConfig = {
       {
         source: "/llms.txt",
         headers: [
-          // Plain text with an explicit charset so "—" and "₂" render everywhere.
+          // Plain text with an explicit charset so "–" and "₂" render everywhere.
           { key: "Content-Type", value: "text/plain; charset=utf-8" },
         ],
       },
