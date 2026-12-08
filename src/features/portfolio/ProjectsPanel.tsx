@@ -3,7 +3,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+} from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
 import { projects, type Project } from "@/content/projects";
 import { profileLinks } from "@/content/site";
@@ -157,6 +163,16 @@ function ProjectDetail({
   const nextIndex = (index + 1) % projects.length;
   const nextTitle = copy.items[projects[nextIndex].id].title;
   const switcherRef = useRef<HTMLElement>(null);
+  const implementationRef = useRef<HTMLDivElement>(null);
+
+  const jumpToImplementation = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    implementationRef.current?.scrollIntoView({
+      behavior: reduced.matches ? "auto" : "smooth",
+      block: "start",
+    });
+    implementationRef.current?.focus({ preventScroll: true });
+  };
 
   // On narrow screens the switcher scrolls sideways: bring the current
   // project's tab into view without moving the page.
@@ -242,6 +258,14 @@ function ProjectDetail({
               ))}
             </ul>
           </div>
+          <button
+            type="button"
+            className={styles.jump}
+            onClick={jumpToImplementation}
+          >
+            {copy.fields.implementation}
+            <ArrowDown size={14} strokeWidth={2.2} aria-hidden="true" />
+          </button>
         </header>
 
         <Gallery t={t} images={project.images} title={text.title} />
@@ -251,11 +275,13 @@ function ProjectDetail({
           items={text.features}
           variant="grid"
         />
-        <ItemSection
-          label={copy.fields.implementation}
-          items={text.technical}
-          variant="rows"
-        />
+        <div ref={implementationRef} tabIndex={-1}>
+          <ItemSection
+            label={copy.fields.implementation}
+            items={text.technical}
+            variant="rows"
+          />
+        </div>
 
         <button
           type="button"
@@ -348,9 +374,6 @@ function Gallery({ t, images, title }: GalleryProps) {
               </li>
             );
           })}
-          <li className={styles.galleryHint} aria-hidden="true">
-            {copy.galleryHint.replace("{count}", String(images.length))}
-          </li>
         </ul>
       ) : null}
       {openIndex !== null
@@ -386,12 +409,7 @@ function splitItem(item: string) {
 function ItemSection({ label, items, variant }: ItemSectionProps) {
   return (
     <section className={styles.itemSection} aria-label={label}>
-      <h4 className={styles.itemHead}>
-        <span>{label}</span>
-        <span className={styles.itemCount}>
-          {String(items.length).padStart(2, "0")}
-        </span>
-      </h4>
+      <h4 className={styles.itemHead}>{label}</h4>
       <ol className={variant === "grid" ? styles.itemGrid : styles.itemRows}>
         {items.map((item, itemIndex) => {
           const { name, rest } =

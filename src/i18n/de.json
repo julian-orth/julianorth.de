@@ -171,8 +171,7 @@
     "technologies": "Technologien",
     "screenshots": "Screenshots",
     "zoom": "Vergrößern",
-    "zoomImage": "Screenshot {index} vergrößern",
-    "galleryHint": "{count} Screenshots · zum Vergrößern antippen"
+    "zoomImage": "Screenshot {index} vergrößern"
   },
   "stack": {
     "kicker": "02 / Stack",
