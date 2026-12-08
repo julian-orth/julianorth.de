@@ -129,40 +129,26 @@
         ]
       },
       "frontend-toolkit": {
-        "title": "Frontend Toolkit",
+        "title": "Frontend Multitool",
         "kind": "Tool",
-        "description": "Privacy-first collection of 20+ developer utilities, including a JSON formatter, UUID generator, and Base64 encoder – all client-side.",
+        "description": "15 developer tools in one app, from JSON and regex to colors and QR codes. Everything runs in the browser, no input ever leaves the device.",
         "features": [
-          "JSON Formatter – Validate, beautify, and format JSON with syntax highlighting",
-          "UUID Generator – Create unique identifiers with support for v1, v4, and v7",
-          "Base64 Encoder/Decoder – Encode and decode Base64 strings with MIME support",
-          "Timestamp Converter – Convert between Unix timestamps and human-readable dates",
-          "QR Code Generator – Create customizable QR codes for any text or URL",
-          "Text Diff Checker – Compare text with line-by-line difference visualization",
-          "Hash Generator – Generate MD5, SHA-1, SHA-256, and SHA-512 hashes",
-          "URL Encoder/Decoder – Encode and decode URL parameters safely",
-          "Color Converter – Convert between HEX, RGB, HSL color formats",
-          "Lorem Ipsum Generator – Generate placeholder text for designs",
-          "Markdown Preview – Live preview Markdown with syntax highlighting",
-          "CSS Minifier – Compress CSS code to reduce file size",
-          "JavaScript Minifier – Minify JavaScript code for production",
-          "Password Generator – Create secure passwords with custom options",
-          "Image Compressor – Reduce image file sizes while maintaining quality",
-          "CSS Unit Converter – Convert between px, rem, em, and other CSS units",
-          "Regex Tester – Test and debug regular expressions with live matching",
-          "JWT Decoder – Decode and inspect JSON Web Tokens",
-          "HTML Entity Encoder – Convert special characters to HTML entities",
-          "Case Converter – Transform text between different case styles"
+          "JSON formatter with validation, minify, key sorting and loading from a file or URL",
+          "UUID generator for v1, v3, v4, v5 and v7, plus validating, decoding and format conversion",
+          "Regex tester with live matches, named groups and common patterns as templates",
+          "Color picker, palettes based on color theory and a gradient generator (linear, radial, conic, 45+ presets)",
+          "Base64, URL and HTML encoders, JWT decoder, hash generator with HMAC and a password generator",
+          "Text diff (split or unified), Markdown preview, CSS minifier, timestamp converter and QR codes as PNG or SVG",
+          "Homepage with live search, favorites in the sidebar, light and dark mode"
         ],
         "technical": [
-          "Next.js 16 App Router for fast pages",
-          "React 19 with TypeScript for type-safe development",
-          "Custom CSS with design tokens and CSS variables",
-          "SEO optimized with structured data and metadata",
-          "Dark mode with localStorage persistence",
-          "Fully responsive and mobile-friendly",
-          "Zero backend – all tools run in browser",
-          "WCAG AA compliant for accessibility"
+          "No backend: every tool runs client-side, random values and hashes via the Web Crypto API",
+          "Next.js 16 App Router, React 19 and TypeScript, Tailwind CSS 4 with design tokens as CSS variables",
+          "Bilingual German/English with dedicated /en routes, set by the Next.js proxy",
+          "Tool registry with a build-time validator and a generator script for new tools",
+          "Per-tool metadata, structured data, sitemap and Open Graph image",
+          "Over 300 tests with Vitest and Testing Library",
+          "Accessible: keyboard operable, visible focus states, AA contrast in both themes"
         ]
       }
     },

@@ -85,7 +85,7 @@ describe("Portfolio shell", () => {
     renderPortfolio();
     fireEvent.click(stageButton("View projects"));
 
-    fireEvent.click(projectRow(/Frontend Toolkit/));
+    fireEvent.click(projectRow(/Frontend Multitool/));
     const detail = screen.getByRole("article", { hidden: true });
     expect(isInert(detail)).toBe(false);
 
@@ -111,7 +111,7 @@ describe("Portfolio shell", () => {
       within(detail).getByRole("button", { name: /next project/i }),
     );
     expect(
-      within(detail).getByRole("heading", { name: "Frontend Toolkit" }),
+      within(detail).getByRole("heading", { name: "Frontend Multitool" }),
     ).toBeInTheDocument();
   });
 
@@ -237,7 +237,7 @@ describe("Deep links", () => {
     const detail = screen.getByRole("article", { hidden: true });
     expect(isInert(detail)).toBe(false);
     expect(
-      within(detail).getByRole("heading", { name: "Frontend Toolkit" }),
+      within(detail).getByRole("heading", { name: "Frontend Multitool" }),
     ).toBeInTheDocument();
   });
 
@@ -258,7 +258,7 @@ describe("Deep links", () => {
     fireEvent.click(railTab("Projects"));
     expect(window.location.hash).toBe("#projekte");
 
-    fireEvent.click(projectRow(/Frontend Toolkit/));
+    fireEvent.click(projectRow(/Frontend Multitool/));
     expect(window.location.hash).toBe("#projekte/frontend-toolkit");
 
     fireEvent.keyDown(window, { key: "Escape" });

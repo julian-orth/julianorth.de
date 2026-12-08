@@ -43,14 +43,14 @@ export const projects: readonly Project[] = [
   {
     id: "frontend-toolkit",
     year: "2025",
-    tags: ["React", "Next.js", "TypeScript", "Custom CSS"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
     liveUrl: "https://frontend-multi-tool.vercel.app",
     repoUrl: "https://github.com/julian-orth/frontend-multi-tool",
     images: [
-      "/images/projects/developertools_screenshot2.png",
-      "/images/projects/developertools_screenshot.png",
+      "/images/projects/toolkit-home.png",
+      "/images/projects/toolkit-json.png",
       "/images/projects/toolkit-gradient.png",
-      "/images/projects/toolkit-palettes.png",
+      "/images/projects/toolkit-regex-light.png",
     ],
   },
 ];

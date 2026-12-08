@@ -129,40 +129,26 @@
         ]
       },
       "frontend-toolkit": {
-        "title": "Frontend Toolkit",
+        "title": "Frontend Multitool",
         "kind": "Tool",
-        "description": "Datenschutzfreundliche Sammlung mit über 20 Entwickler-Tools, darunter JSON-Formatter, UUID-Generator und Base64-Encoder – komplett clientseitig.",
+        "description": "15 Entwickler-Tools in einer App, von JSON und Regex bis zu Farben und QR-Codes. Alles läuft im Browser, keine Eingabe verlässt das Gerät.",
         "features": [
-          "JSON Formatter – JSON validieren, verschönern und formatieren mit Syntax-Hervorhebung",
-          "UUID Generator – Eindeutige Kennungen mit Unterstützung für v1, v4 und v7 erstellen",
-          "Base64 Encoder/Decoder – Base64-Strings mit MIME-Unterstützung kodieren und dekodieren",
-          "Timestamp Converter – Zwischen Unix-Timestamps und lesbaren Daten konvertieren",
-          "QR Code Generator – Anpassbare QR-Codes für Text oder URLs erstellen",
-          "Text Diff Checker – Texte mit zeilenweiser Differenzvisualisierung vergleichen",
-          "Hash Generator – MD5-, SHA-1-, SHA-256- und SHA-512-Hashes generieren",
-          "URL Encoder/Decoder – URL-Parameter sicher kodieren und dekodieren",
-          "Color Converter – Zwischen HEX-, RGB-, HSL-Farbformaten konvertieren",
-          "Lorem Ipsum Generator – Platzhaltertext für Designs generieren",
-          "Markdown Preview – Live-Vorschau von Markdown mit Syntax-Hervorhebung",
-          "CSS Minifier – CSS-Code komprimieren, um Dateigröße zu reduzieren",
-          "JavaScript Minifier – JavaScript-Code für Produktion minimieren",
-          "Password Generator – Sichere Passwörter mit benutzerdefinierten Optionen erstellen",
-          "Image Compressor – Bildgrößen reduzieren bei gleichbleibender Qualität",
-          "CSS Unit Converter – Zwischen px, rem, em und anderen CSS-Einheiten konvertieren",
-          "Regex Tester – Reguläre Ausdrücke mit Live-Matching testen und debuggen",
-          "JWT Decoder – JSON Web Tokens dekodieren und inspizieren",
-          "HTML Entity Encoder – Sonderzeichen in HTML-Entitäten umwandeln",
-          "Case Converter – Text zwischen verschiedenen Schreibweisen transformieren"
+          "JSON-Formatter mit Validierung, Minify, Schlüsselsortierung und Laden aus Datei oder URL",
+          "UUID-Generator für v1, v3, v4, v5 und v7, dazu Validieren, Dekodieren und Formatwechsel",
+          "Regex-Tester mit Live-Treffern, benannten Gruppen und häufigen Mustern als Vorlage",
+          "Farbwähler, Paletten nach Farbtheorie und Verlaufsgenerator (linear, radial, konisch, 45+ Presets)",
+          "Base64-, URL- und HTML-Encoder, JWT-Decoder, Hash-Generator mit HMAC und Passwort-Generator",
+          "Text-Diff (geteilt oder vereint), Markdown-Vorschau, CSS-Minifier, Zeitstempel-Konverter und QR-Codes als PNG oder SVG",
+          "Startseite mit Live-Suche, Favoriten in der Seitenleiste, Hell- und Dunkelmodus"
         ],
         "technical": [
-          "Next.js 16 App Router für schnelle Seiten",
-          "React 19 mit TypeScript für typsichere Entwicklung",
-          "Eigenes CSS mit Design Tokens und CSS-Variablen",
-          "SEO-optimiert mit strukturierten Daten und Metadaten",
-          "Dark Mode mit localStorage-Persistenz",
-          "Vollständig responsiv und mobilfreundlich",
-          "Kein Backend – alle Tools laufen im Browser",
-          "WCAG AA-konform für Barrierefreiheit"
+          "Kein Backend: alle Tools laufen clientseitig, Zufallswerte und Hashes über die Web Crypto API",
+          "Next.js 16 App Router, React 19 und TypeScript, Tailwind CSS 4 mit Design Tokens als CSS-Variablen",
+          "Zweisprachig Deutsch/Englisch mit eigenen /en-Routen, gesetzt über den Next.js-Proxy",
+          "Tool-Registry mit Validator im Build und Generator-Skript für neue Tools",
+          "Pro Tool eigene Metadaten, strukturierte Daten, Sitemap und Open-Graph-Bild",
+          "Über 300 Tests mit Vitest und Testing Library",
+          "Barrierefrei: per Tastatur bedienbar, sichtbare Fokuszustände, AA-Kontraste in beiden Themes"
         ]
       }
     },
