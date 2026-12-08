@@ -49,7 +49,11 @@ export function useKeyboardInset(shellRef: RefObject<HTMLElement | null>) {
         shell.setAttribute("data-keyboard", "");
         // Undo the page pan; the sheet now ends above the keyboard.
         if (window.scrollY !== 0) window.scrollTo(0, 0);
-        focused.scrollIntoView({ block: "nearest" });
+        // The whole field box (label, frame) when there is one, not just
+        // the bare input inside it; scroll-margin adds some air around it.
+        (
+          focused.closest<HTMLElement>("[data-field]") ?? focused
+        ).scrollIntoView({ block: "nearest" });
       });
     };
 

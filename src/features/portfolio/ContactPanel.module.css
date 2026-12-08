@@ -132,6 +132,9 @@
   border-radius: var(--radius-field);
   background: var(--field-fill);
   cursor: text;
+  /* Room above and below when a field is scrolled into view above the
+     keyboard (useKeyboardInset.ts), so its frame is never cut off. */
+  scroll-margin-block: 16px;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,

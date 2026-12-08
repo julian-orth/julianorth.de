@@ -456,7 +456,7 @@ function Field({ id, label, error, input, hint }: FieldProps) {
   return (
     <div className={styles.field}>
       {/* The whole box is the field: label and input share one frame. */}
-      <div className={styles.control}>
+      <div className={styles.control} data-field>
         <div className={styles.fieldHeader}>
           <label htmlFor={id} className={styles.label}>
             {label}
