@@ -23,6 +23,8 @@ export const projects: readonly Project[] = [
     images: [
       "/images/projects/carbon-dashboard.png",
       "/images/projects/carbon-review.png",
+      "/images/projects/carbon-data-basis.png",
+      "/images/projects/carbon-mobile.png",
     ],
   },
   {
@@ -34,6 +36,8 @@ export const projects: readonly Project[] = [
     images: [
       "/images/projects/popcornai_screenshot.png",
       "/images/projects/popcorinai_screenshot2.png",
+      "/images/projects/popcorn-mood.png",
+      "/images/projects/popcorn-about.png",
     ],
   },
   {
@@ -45,6 +49,8 @@ export const projects: readonly Project[] = [
     images: [
       "/images/projects/developertools_screenshot2.png",
       "/images/projects/developertools_screenshot.png",
+      "/images/projects/toolkit-gradient.png",
+      "/images/projects/toolkit-palettes.png",
     ],
   },
 ];
