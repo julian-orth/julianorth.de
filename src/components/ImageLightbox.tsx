@@ -24,6 +24,7 @@ export default function ImageLightbox({
   const safeInitialIndex =
     imageCount > 0 ? Math.min(Math.max(currentIndex, 0), imageCount - 1) : 0;
   const [activeIndex, setActiveIndex] = useState(safeInitialIndex);
+  const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // Keyboard shortcuts while the lightbox is open. Listening in the capture
@@ -85,11 +86,13 @@ export default function ImageLightbox({
 
   const goToPrevious = () => {
     if (imageCount < 2) return;
+    setZoomed(false);
     setActiveIndex((prev) => (prev === 0 ? imageCount - 1 : prev - 1));
   };
 
   const goToNext = () => {
     if (imageCount < 2) return;
+    setZoomed(false);
     setActiveIndex((prev) => (prev === imageCount - 1 ? 0 : prev + 1));
   };
 
@@ -148,17 +151,21 @@ export default function ImageLightbox({
       )}
 
       <div
-        className={styles.stage}
-        onClick={(event) => event.stopPropagation()}
+        className={`${styles.stage} ${zoomed ? styles.zoomed : ""}`}
+        // Only the image keeps the lightbox open; the space around it closes.
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) event.stopPropagation();
+        }}
       >
         <Image
           src={images[activeIndex]}
           alt={`${title} screenshot ${activeIndex + 1}`}
           width={1920}
           height={1080}
-          sizes="100vw"
+          sizes={zoomed ? "1920px" : "100vw"}
           className={styles.image}
           priority
+          onClick={() => setZoomed((value) => !value)}
         />
       </div>
     </div>
