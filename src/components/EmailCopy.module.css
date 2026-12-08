@@ -124,15 +124,55 @@
   padding: 0 10px 0 8px;
 }
 
-/* Phones: no room for the word next to the address (it would push the
-   button onto a line of its own), so the check icon confirms alone. */
+/* Phones: a smaller button beside the address, and no word next to the
+   check icon (it would push the button onto a line of its own). The
+   invisible ::before area keeps the touch target at about 44px. */
 @media (max-width: 760px) {
+  .root {
+    column-gap: 10px;
+  }
+
+  /* Scales down on narrow phones, so address and button share a line. */
+  .card .address {
+    font-size: clamp(18px, 5.6vw, 22px);
+  }
+
+  .card .button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .card .button::before {
+    inset: -5px;
+  }
+
+  .card .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .inline .button {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 5px;
+  }
+
+  .inline .button::before {
+    inset: -9px;
+  }
+
+  .inline .icon {
+    width: 13px;
+    height: 13px;
+  }
+
   .inline .buttonText {
     display: none;
   }
 
   .root[data-status="copied"].inline .button {
-    padding: 0 7px;
+    padding: 0 5px;
   }
 }
 

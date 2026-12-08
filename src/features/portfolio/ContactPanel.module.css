@@ -432,4 +432,17 @@ textarea.input {
     flex: 1 1 100%;
     justify-content: space-between;
   }
+
+  /* The privacy note belongs to the form, so it moves up into the room kept
+     free for the message field's error line; the space saved goes above the
+     button instead. */
+  .submitRow {
+    margin-top: -12px;
+    row-gap: 22px;
+  }
+
+  /* With an error showing that room is taken: back to the normal spacing. */
+  .form:has(textarea[aria-invalid="true"]) .submitRow {
+    margin-top: 2px;
+  }
 }
