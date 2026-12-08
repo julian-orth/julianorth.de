@@ -262,6 +262,21 @@
   flex: 0 0 auto;
 }
 
+/* Tablets held upright: the stage is much taller than its content, so the
+   actions join the headline and facts as one centred group instead of
+   sitting alone at the bottom edge. */
+@media (orientation: portrait) and (min-width: 761px) {
+  .stageBody {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+
+  .stageFooter {
+    margin-top: 12px;
+    margin-bottom: auto;
+  }
+}
+
 /* ---------- Scroll nudge ----------
    The stage does not scroll. A scroll attempt sets [data-nudge] on the shell
    for a moment (useScrollNudge.ts): the hint lights up, its arrow points
@@ -764,7 +779,12 @@
     display: none;
   }
 
-  /* Legal links stay reachable but take less height. */
+  /* Legal links stay reachable but take less height and attention. */
+  .legalLinks {
+    gap: 0 16px;
+    font-size: 11.5px;
+  }
+
   .legalLinks a {
     min-height: 32px;
   }
