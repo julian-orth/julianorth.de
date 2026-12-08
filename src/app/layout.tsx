@@ -13,24 +13,30 @@ import "./[locale]/globals.css";
 // preloads it on every page and the browser warns that it went unused.
 import "@/features/not-found/NotFound.module.css";
 
+// The whole home screen is text, and the fallback fonts set it at other
+// widths: with "swap" the headline first appears in Arial and then visibly
+// rewraps. "block" waits for the preloaded fonts instead (a few hundred
+// milliseconds at most on a first visit, nothing once cached) and shows the
+// fallback only if they take longer than about three seconds.
 const sansFont = Instrument_Sans({
   subsets: ["latin"],
-  display: "swap",
+  display: "block",
   variable: "--font-sans",
 });
 
 const serifFont = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
+  // Only ever used in italic; the upright cut would be preloaded for nothing.
+  style: "italic",
+  display: "block",
   variable: "--font-serif",
 });
 
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  display: "swap",
+  display: "block",
   variable: "--font-mono",
 });
 
