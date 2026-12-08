@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "@/i18n";
 import { buildLocalizedPath, LOCALES } from "@/i18n/routing";
-import { getSiteUrl } from "@/content/site";
+import { getSiteUrl, profileLinks } from "@/content/site";
 import HydrationFix from "@/components/HydrationFix";
 import LocaleProvider from "./LocaleProvider";
 
@@ -68,9 +68,55 @@ export default async function LocaleLayout({
   const { locale } = await params;
   const validLocale = locale === "de" || locale === "en" ? locale : "de";
   const t = getTranslations(validLocale);
+  const siteUrl = getSiteUrl();
+
+  // Structured data so search engines and AI assistants can tell who the
+  // site is about (name, role, location, profiles).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: "Julian Orth",
+        jobTitle: "Frontend Engineer",
+        description: t.meta.description,
+        url: siteUrl,
+        image: `${siteUrl}/images/julian-orth-profile.jpg`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: validLocale === "de" ? "München" : "Munich",
+          addressCountry: "DE",
+        },
+        knowsAbout: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Frontend Architecture",
+          "Web Performance",
+        ],
+        knowsLanguage: ["de", "en"],
+        sameAs: [profileLinks.github, profileLinks.linkedin],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "Julian Orth",
+        inLanguage: validLocale,
+        publisher: { "@id": `${siteUrl}/#person` },
+      },
+    ],
+  };
 
   return (
     <LocaleProvider locale={validLocale} t={t}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <HydrationFix />
       <a href="#main" className="skip-link">
         {t.common.skipToContent}
