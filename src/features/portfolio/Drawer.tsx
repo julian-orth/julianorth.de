@@ -1,6 +1,11 @@
 "use client";
 
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { useFocusScope } from "./useFocusScope";
 import { useSheetDismiss } from "./sheetGesture";
 import type { PanelId } from "./panels";
@@ -23,6 +28,18 @@ export function Drawer({ id, label, open, onDismiss, children }: DrawerProps) {
   const ref = useRef<HTMLElement>(null);
   useFocusScope(open, ref, "[data-panel-close]");
   useSheetDismiss(ref, open, onDismiss);
+
+  // Every opening starts at the top, wherever the drawer was left scrolled
+  // last time. Runs before paint, while the drawer is still off screen.
+  useLayoutEffect(() => {
+    if (!open) return;
+    ref.current
+      // drawerScroll composes scrollArea, so the name holds two classes.
+      ?.querySelectorAll<HTMLElement>(`.${styles.drawerScroll.split(" ")[0]}`)
+      .forEach((scroller) => {
+        scroller.scrollTop = 0;
+      });
+  }, [open]);
 
   return (
     <section
