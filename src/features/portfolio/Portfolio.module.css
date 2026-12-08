@@ -279,27 +279,12 @@
 
 /* ---------- Scroll nudge ----------
    The stage does not scroll. A scroll attempt sets [data-nudge] on the shell
-   for a moment (useScrollNudge.ts): the hint lights up, its arrow points
-   twice towards the rail, and the tabs ripple out one after another. */
+   for a moment (useScrollNudge.ts): the hint lights up and the tabs ripple out one after another. */
 
 @property --grow {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
-}
-
-@keyframes hint-arrow {
-  0%,
-  100% {
-    transform: none;
-  }
-  25%,
-  65% {
-    transform: translateX(5px);
-  }
-  45% {
-    transform: none;
-  }
 }
 
 @keyframes tab-ripple {
@@ -314,10 +299,6 @@
 
 .shell[data-nudge] .hint {
   color: var(--ink);
-}
-
-.shell[data-nudge] .hint svg {
-  animation: hint-arrow 0.9s var(--ease-out);
 }
 
 .shell[data-nudge] .tab:not(.tabActive) {
@@ -347,9 +328,113 @@
   opacity: 0.85;
 }
 
-.pillSolid {
+/* Primary action: dark capsule with an orange arrow circle. */
+.cta {
+  --circle: 44px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
+  padding: 0 6px 0 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s ease,
+    scale 0.15s ease;
+}
+
+.cta:active {
+  scale: 0.97;
+}
+
+/* The orange disc sits behind the arrows, so on touch it can spread over the
+   whole button. */
+.cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - var(--circle) / 2);
+  right: 6px;
+  width: var(--circle);
+  height: var(--circle);
+  border-radius: var(--radius-pill);
+  background: var(--panel-projects);
+  transition:
+    width 0.45s var(--ease-out),
+    scale 0.45s var(--ease-out);
+}
+
+.ctaCircle {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--circle);
+  height: var(--circle);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+}
+
+.ctaCircle svg {
+  grid-area: 1 / 1;
+  transition: translate 0.45s var(--ease-out);
+}
+
+.ctaCircle svg + svg {
+  translate: calc(-1 * var(--circle)) 0;
+}
+
+.cta:focus-visible::before {
+  scale: 1.12;
+}
+
+.cta:focus-visible svg:first-child {
+  translate: var(--circle) 0;
+}
+
+.cta:focus-visible svg + svg {
+  translate: 0 0;
+}
+
+@media (hover: hover) {
+  .cta:hover::before {
+    scale: 1.12;
+  }
+
+  .cta:hover svg:first-child {
+    translate: var(--circle) 0;
+  }
+
+  .cta:hover svg + svg {
+    translate: 0 0;
+  }
+}
+
+/* Touch has no hover: pressing fills the button instead. */
+@media (hover: none) {
+  .cta:active {
+    color: var(--ink);
+  }
+
+  .cta:active::before {
+    width: calc(100% - 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta::before,
+  .ctaCircle svg {
+    transition: none;
+  }
 }
 
 /* Secondary action: plain text with an underline that thickens on hover. */
@@ -776,18 +861,17 @@
     white-space: nowrap;
   }
 
-  .stageActions .pillSolid {
+  .stageActions .cta {
+    --circle: 34px;
     gap: 8px;
-    padding: 0 18px;
+    min-height: 46px;
+    padding-left: 15px;
+    font-size: 13px;
   }
 
   .stageActions .pillLink {
     padding: 0 4px;
-  }
-
-  /* Both actions share one row; the arrow goes where space is short. */
-  .stageActions .pillSolid svg {
-    display: none;
+    font-size: 13px;
   }
 
   /* Legal links stay reachable but take less height and attention. */
@@ -930,6 +1014,20 @@
 @media (max-height: 500px) {
   .headline {
     font-size: 28px;
+  }
+}
+
+/* Very narrow phones: both actions still fit one row. */
+@media (max-width: 374px) {
+  .stageActions .cta {
+    --circle: 30px;
+    gap: 6px;
+    padding-left: 12px;
+    font-size: 12px;
+  }
+
+  .stageActions .pillLink {
+    font-size: 12px;
   }
 }
 

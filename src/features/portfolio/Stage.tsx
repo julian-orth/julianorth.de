@@ -82,12 +82,16 @@ export function Stage({
           <div className={styles.stageActions}>
             <button
               type="button"
-              className={`${styles.pill} ${styles.pillSolid}`}
+              className={styles.cta}
               onClick={onOpenProjects}
               data-intent="projects"
             >
               {t.ctaProjects}
-              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+              {/* Two arrows: on hover one leaves and the next follows. */}
+              <span className={styles.ctaCircle} aria-hidden="true">
+                <ArrowRight size={18} strokeWidth={2} />
+                <ArrowRight size={18} strokeWidth={2} />
+              </span>
             </button>
             <button
               type="button"
