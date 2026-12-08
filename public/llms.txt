@@ -15,7 +15,6 @@ The site is a single page with sections (projects, stack, CV, contact) that open
 ## Projects
 
 - [Carbon Receipts](https://julianorth.de/en#projects/carbon-receipts): photograph a grocery receipt and see its CO₂e footprint; an AI reads the items, plain tested code does the math.
-- [PopcornAI](https://julianorth.de/en#projects/ai-movie-recommender): AI-powered movie recommendations with mood-based search and Firebase authentication.
 - [Frontend Multitool](https://julianorth.de/en#projects/frontend-toolkit): 15 developer tools in the browser (JSON, regex, gradients, colors and more); everything runs client-side, nothing is uploaded.
 
 ## Profiles

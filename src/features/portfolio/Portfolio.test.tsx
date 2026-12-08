@@ -100,11 +100,11 @@ describe("Portfolio shell", () => {
   it("cycles through projects with the next button", () => {
     renderPortfolio();
     fireEvent.click(stageButton("View projects"));
-    fireEvent.click(projectRow(/PopcornAI/));
+    fireEvent.click(projectRow(/Carbon Receipts/));
 
     const detail = screen.getByRole("article", { hidden: true });
     expect(
-      within(detail).getByRole("heading", { name: "PopcornAI" }),
+      within(detail).getByRole("heading", { name: "Carbon Receipts" }),
     ).toBeInTheDocument();
 
     fireEvent.click(
@@ -128,10 +128,12 @@ describe("Portfolio shell", () => {
       within(nav).getByRole("button", { name: /Carbon Receipts/ }),
     ).toHaveAttribute("aria-current", "true");
 
-    fireEvent.click(within(nav).getByRole("button", { name: /PopcornAI/ }));
-    expect(window.location.hash).toBe("#projekte/ai-movie-recommender");
+    fireEvent.click(
+      within(nav).getByRole("button", { name: /Frontend Multitool/ }),
+    );
+    expect(window.location.hash).toBe("#projekte/frontend-toolkit");
     expect(
-      within(detail).getByRole("heading", { name: "PopcornAI" }),
+      within(detail).getByRole("heading", { name: "Frontend Multitool" }),
     ).toBeInTheDocument();
     expect(
       within(detail).getByRole("link", { name: /view live/i }),

@@ -103,31 +103,6 @@
           "CI with lint, type check, tests and E2E, deployed on Vercel"
         ]
       },
-      "ai-movie-recommender": {
-        "title": "PopcornAI",
-        "kind": "Product",
-        "description": "AI-powered movie recommendation platform with mood-based search, personalized suggestions, and Firebase authentication.",
-        "features": [
-          "AI-powered movie recommendations using OpenAI API",
-          "Mood-based search with 8 different emotional states",
-          "Firebase Authentication for user management",
-          "Favorites management with Firestore database",
-          "Multi-language support (English & German)",
-          "Dark/Light theme with persistent storage",
-          "Responsive design for mobile and desktop",
-          "TMDB API integration for movie data"
-        ],
-        "technical": [
-          "Built with React 19 and TypeScript for type safety",
-          "Vite for fast development and optimized builds",
-          "Custom CSS with reusable UI components",
-          "Express server for OpenAI API integration",
-          "Firebase services for auth and data storage",
-          "Framer Motion for smooth animations",
-          "Tests with Vitest",
-          "Vercel deployment with serverless functions"
-        ]
-      },
       "frontend-toolkit": {
         "title": "Frontend Multitool",
         "kind": "Tool",

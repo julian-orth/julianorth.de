@@ -10,8 +10,7 @@ export type Project = {
   images: readonly string[];
 };
 
-export type ProjectId =
-  "carbon-receipts" | "ai-movie-recommender" | "frontend-toolkit";
+export type ProjectId = "carbon-receipts" | "frontend-toolkit";
 
 export const projects: readonly Project[] = [
   {
@@ -25,19 +24,6 @@ export const projects: readonly Project[] = [
       "/images/projects/carbon-review.png",
       "/images/projects/carbon-data-basis.png",
       "/images/projects/carbon-mobile.png",
-    ],
-  },
-  {
-    id: "ai-movie-recommender",
-    year: "2026",
-    tags: ["React", "TypeScript", "OpenAI", "Firebase"],
-    liveUrl: "https://popcornai-ai-movie-recommender.vercel.app/",
-    repoUrl: "https://github.com/julian-orth/ai-movie-recommender",
-    images: [
-      "/images/projects/popcornai_screenshot.png",
-      "/images/projects/popcorinai_screenshot2.png",
-      "/images/projects/popcorn-mood.png",
-      "/images/projects/popcorn-about.png",
     ],
   },
   {
