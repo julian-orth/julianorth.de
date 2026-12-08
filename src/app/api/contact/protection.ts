@@ -31,8 +31,20 @@ export const LIMITS = {
 
 // ---------- Signed, short-lived form token ----------
 
+/**
+ * `next dev` without mail credentials (they only exist on Vercel): the form
+ * still works end to end, but mails are logged instead of sent.
+ */
+export function isDevWithoutMail(): boolean {
+  return process.env.NODE_ENV === "development" && !process.env.RESEND_API_KEY;
+}
+
 function getSecret(): string | null {
-  return process.env.CONTACT_TOKEN_SECRET || process.env.RESEND_API_KEY || null;
+  return (
+    process.env.CONTACT_TOKEN_SECRET ||
+    process.env.RESEND_API_KEY ||
+    (isDevWithoutMail() ? "local-dev-only" : null)
+  );
 }
 
 function sign(payload: string, secret: string) {
@@ -167,6 +179,26 @@ export function isSameOrigin(request: Request): boolean {
       request.headers.get("host") ||
       new URL(request.url).host;
     return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fallback for requests without Origin and Sec-Fetch-Site, such as a GET
+ * from Safari before 16.4 or from any browser over plain http (a phone
+ * testing the dev server on the home network): the Referer of a same-origin
+ * fetch names our own host.
+ */
+export function hasSameOriginReferer(request: Request): boolean {
+  const referer = request.headers.get("referer");
+  if (!referer) return false;
+  try {
+    const host =
+      request.headers.get("x-forwarded-host") ||
+      request.headers.get("host") ||
+      new URL(request.url).host;
+    return new URL(referer).host === host;
   } catch {
     return false;
   }

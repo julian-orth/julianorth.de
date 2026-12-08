@@ -91,6 +91,22 @@ describe("contact API", () => {
       const response = await GET(new Request("http://localhost/api/contact"));
       expect(response.status).toBe(403);
     });
+
+    it("accepts a same-origin Referer when Origin and Sec-Fetch are missing", async () => {
+      const ours = await GET(
+        new Request("http://localhost/api/contact", {
+          headers: { Referer: "http://localhost/#kontakt", Host: "localhost" },
+        }),
+      );
+      expect(ours.status).toBe(200);
+
+      const foreign = await GET(
+        new Request("http://localhost/api/contact", {
+          headers: { Referer: "https://evil.example/", Host: "localhost" },
+        }),
+      );
+      expect(foreign.status).toBe(403);
+    });
   });
 
   describe("POST", () => {

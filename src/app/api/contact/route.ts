@@ -9,6 +9,8 @@ import {
   countLinks,
   getClientId,
   hasControlChars,
+  hasSameOriginReferer,
+  isDevWithoutMail,
   forgetMessage,
   isDuplicate,
   isSameOrigin,
@@ -44,7 +46,8 @@ function escapeHtml(value: string) {
 export async function GET(request: Request) {
   if (
     !isSameOrigin(request) &&
-    request.headers.get("sec-fetch-site") !== "same-origin"
+    request.headers.get("sec-fetch-site") !== "same-origin" &&
+    !hasSameOriginReferer(request)
   ) {
     return json({ error: "Forbidden." }, 403);
   }
@@ -138,6 +141,15 @@ export async function POST(request: Request) {
     countLinks(`${cleanName} ${cleanMessage}`) > LIMITS.maxLinks ||
     isDuplicate(cleanEmail, cleanMessage)
   ) {
+    return json({ ok: true });
+  }
+
+  if (isDevWithoutMail()) {
+    console.info("[contact] next dev without RESEND_API_KEY, not sent:", {
+      name: cleanName,
+      email: cleanEmail,
+      message: cleanMessage,
+    });
     return json({ ok: true });
   }
 
