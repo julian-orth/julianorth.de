@@ -79,8 +79,12 @@ export function ContactForm({ open, t }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [lastSubmitAt, setLastSubmitAt] = useState<number | null>(null);
+  // Bumped on every clear: the fields are rebuilt, so no browser state such
+  // as the autofill highlight survives into the next visit of the form.
+  const [formKey, setFormKey] = useState(0);
 
   const clear = () => {
+    setFormKey((key) => key + 1);
     setName("");
     setEmail("");
     setMessage("");
@@ -257,6 +261,7 @@ export function ContactForm({ open, t }: ContactFormProps) {
   return (
     <div className={styles.formStack} data-state={sent ? "sent" : "form"}>
       <form
+        key={formKey}
         ref={formRef}
         className={styles.form}
         onSubmit={handleSubmit}
