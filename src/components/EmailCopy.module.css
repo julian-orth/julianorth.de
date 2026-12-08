@@ -124,6 +124,18 @@
   padding: 0 10px 0 8px;
 }
 
+/* Phones: no room for the word next to the address (it would push the
+   button onto a line of its own), so the check icon confirms alone. */
+@media (max-width: 760px) {
+  .inline .buttonText {
+    display: none;
+  }
+
+  .root[data-status="copied"].inline .button {
+    padding: 0 7px;
+  }
+}
+
 @keyframes icon-pop {
   from {
     transform: scale(0.6);
