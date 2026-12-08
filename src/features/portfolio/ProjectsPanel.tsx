@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
@@ -41,6 +41,17 @@ export function ProjectsPanel({
   // On small screens the detail is a sheet of its own: swiping it down goes
   // back to the list, not all the way out.
   useSheetDismiss(detailRef, open && detailOpen, onCloseDetail);
+
+  // A project opened again (or after the drawer was closed) starts at the
+  // top; switching projects remounts the detail and starts there anyway.
+  useLayoutEffect(() => {
+    if (!open || !detailOpen) return;
+    // detailScroll composes scrollArea, so the name holds two classes.
+    const scroller = detailRef.current?.querySelector<HTMLElement>(
+      `.${styles.detailScroll.split(" ")[0]}`,
+    );
+    if (scroller) scroller.scrollTop = 0;
+  }, [open, detailOpen]);
 
   return (
     <Drawer
