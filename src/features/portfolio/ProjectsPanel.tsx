@@ -9,6 +9,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Maximize2,
+  Pause,
+  Play,
 } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
 import { projects, type Project } from "@/content/projects";
@@ -135,6 +137,7 @@ export function ProjectsPanel({
           t={t}
           project={projects[activeIndex]}
           index={activeIndex}
+          active={open && detailOpen}
           onBack={onCloseDetail}
           onSelect={onOpenDetail}
         />
@@ -147,6 +150,8 @@ type ProjectDetailProps = {
   t: Translations;
   project: Project;
   index: number;
+  /** The detail is on screen: only then may a video play. */
+  active: boolean;
   onBack: () => void;
   onSelect: (index: number) => void;
 };
@@ -155,6 +160,7 @@ function ProjectDetail({
   t,
   project,
   index,
+  active,
   onBack,
   onSelect,
 }: ProjectDetailProps) {
@@ -268,7 +274,13 @@ function ProjectDetail({
           </button>
         </header>
 
-        <Gallery t={t} images={project.images} title={text.title} />
+        <Gallery
+          t={t}
+          images={project.images}
+          video={project.video}
+          active={active}
+          title={text.title}
+        />
 
         <ItemSection
           label={copy.fields.highlights}
@@ -302,16 +314,23 @@ function ProjectDetail({
 type GalleryProps = {
   t: Translations;
   images: readonly string[];
+  video?: Project["video"];
+  active: boolean;
   title: string;
 };
 
-/** Cover screenshot with the remaining ones as tiles; every image zooms. */
-function Gallery({ t, images, title }: GalleryProps) {
+/**
+ * Cover (a screencast when there is one, else the first screenshot) with the
+ * screenshots as tiles below; every screenshot zooms.
+ */
+function Gallery({ t, images, video, active, title }: GalleryProps) {
   const copy = t.projects;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  if (images.length === 0) return null;
+  if (images.length === 0 && !video) return null;
+  // With a video as the cover, every screenshot becomes a tile.
+  const firstThumb = video ? 0 : 1;
 
   const open = (index: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
@@ -330,28 +349,34 @@ function Gallery({ t, images, title }: GalleryProps) {
 
   return (
     <section className={styles.gallery} aria-label={copy.screenshots}>
-      <button
-        type="button"
-        className={styles.cover}
-        onClick={(event) => open(0, event.currentTarget)}
-        aria-label={zoomLabel(0)}
-      >
-        <Image
-          src={images[0]}
-          alt={alt(0)}
-          fill
-          sizes="(max-width: 900px) 100vw, 820px"
-          className={styles.coverImage}
-        />
-        <span className={styles.zoomBadge} aria-hidden="true">
-          <Maximize2 size={14} strokeWidth={2.2} />
-          {copy.zoom}
-        </span>
-      </button>
-      {images.length > 1 ? (
-        <ul className={styles.thumbs}>
-          {images.slice(1).map((src, offset) => {
-            const imageIndex = offset + 1;
+      {video ? (
+        <VideoCover t={t} video={video} active={active} title={title} />
+      ) : (
+        <button
+          type="button"
+          className={styles.cover}
+          onClick={(event) => open(0, event.currentTarget)}
+          aria-label={zoomLabel(0)}
+        >
+          <Image
+            src={images[0]}
+            alt={alt(0)}
+            fill
+            sizes="(max-width: 900px) 100vw, 820px"
+            className={styles.coverImage}
+          />
+          <span className={styles.zoomBadge} aria-hidden="true">
+            <Maximize2 size={14} strokeWidth={2.2} />
+            {copy.zoom}
+          </span>
+        </button>
+      )}
+      {images.length > firstThumb ? (
+        <ul
+          className={`${styles.thumbs} ${images.length - firstThumb === 4 ? styles.thumbsFour : ""}`}
+        >
+          {images.slice(firstThumb).map((src, offset) => {
+            const imageIndex = offset + firstThumb;
             return (
               <li key={src}>
                 <button
@@ -388,6 +413,112 @@ function Gallery({ t, images, title }: GalleryProps) {
           )
         : null}
     </section>
+  );
+}
+
+/** Autoplay may be refused (or, in tests, missing): the poster stays then. */
+function play(element: HTMLVideoElement) {
+  Promise.resolve(element.play?.()).catch(() => undefined);
+}
+
+type VideoCoverProps = {
+  t: Translations;
+  video: NonNullable<Project["video"]>;
+  active: boolean;
+  title: string;
+};
+
+/**
+ * Silent looping screencast. It loads and plays only while the detail is on
+ * screen; with reduced motion or data saving it waits for a click on play.
+ */
+function VideoCover({ t, video, active, title }: VideoCoverProps) {
+  const copy = t.projects;
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  // A pause by the visitor sticks until they press play again.
+  const pausedByUser = useRef(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (!active) {
+      element.pause();
+      return;
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+    if (reduced.matches || saveData || pausedByUser.current) return;
+    play(element);
+  }, [active]);
+
+  const toggle = () => {
+    const element = ref.current;
+    if (!element) return;
+    if (element.paused) {
+      pausedByUser.current = false;
+      play(element);
+    } else {
+      pausedByUser.current = true;
+      element.pause();
+    }
+  };
+
+  const fullscreen = () => {
+    const element = ref.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (!element) return;
+    if (element.requestFullscreen) {
+      element.requestFullscreen().catch(() => undefined);
+    } else {
+      element.webkitEnterFullscreen?.(); // iPhone Safari
+    }
+    pausedByUser.current = false;
+    play(element);
+  };
+
+  return (
+    <figure className={`${styles.cover} ${styles.videoCover}`}>
+      <video
+        ref={ref}
+        className={styles.coverVideo}
+        src={video.src}
+        poster={video.poster}
+        aria-label={copy.video.replace("{title}", title)}
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        onClick={toggle}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        className={`${styles.videoButton} ${styles.videoToggle}`}
+        onClick={toggle}
+        aria-label={playing ? copy.pauseVideo : copy.playVideo}
+      >
+        {playing ? (
+          <Pause size={14} strokeWidth={2.2} aria-hidden="true" />
+        ) : (
+          <Play size={14} strokeWidth={2.2} aria-hidden="true" />
+        )}
+      </button>
+      <button
+        type="button"
+        className={`${styles.videoButton} ${styles.zoomBadge}`}
+        onClick={fullscreen}
+        aria-label={copy.fullscreenVideo}
+      >
+        <Maximize2 size={14} strokeWidth={2.2} aria-hidden="true" />
+        {copy.zoom}
+      </button>
+    </figure>
   );
 }
 

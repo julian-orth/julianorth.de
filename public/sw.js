@@ -4,7 +4,8 @@
  * - Pages and RSC payloads: network first, cached copy when offline.
  * - Hashed build assets (/_next/static): cache first, they never change.
  * - Images, icons, fonts: served from cache, refreshed in the background.
- * - Never touched: non-GET requests, /api (contact form), analytics, other origins.
+ * - Never touched: non-GET requests, /api (contact form), analytics, other origins,
+ *   videos (browsers fetch them in byte ranges, which the Cache API cannot store).
  *
  * Bump VERSION to drop every old cache on the next activation.
  */
@@ -48,7 +49,8 @@ function isSkipped(url, request) {
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_vercel/") ||
     url.pathname.startsWith("/_next/webpack-hmr") ||
-    url.pathname === "/sw.js"
+    url.pathname === "/sw.js" ||
+    /\.(?:mp4|webm)$/i.test(url.pathname)
   );
 }
 

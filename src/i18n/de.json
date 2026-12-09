@@ -132,7 +132,11 @@
     "technologies": "Technologien",
     "screenshots": "Screenshots",
     "zoom": "Vergrößern",
-    "zoomImage": "Screenshot {index} vergrößern"
+    "zoomImage": "Screenshot {index} vergrößern",
+    "video": "Video: {title} in Aktion",
+    "pauseVideo": "Video anhalten",
+    "playVideo": "Video abspielen",
+    "fullscreenVideo": "Video im Vollbild"
   },
   "stack": {
     "kicker": "02 / Stack",
