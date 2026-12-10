@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { LegalLinks } from "./LegalLinks";
 import type { LegalPanelId } from "./panels";
 import styles from "./Portfolio.module.css";
+import { ProfilePhoto } from "./ProfilePhoto";
 
 type StageProps = {
   locale: Locale;
@@ -40,11 +41,14 @@ export function Stage({
     >
       <div className={styles.stageContent} data-stage-scroll>
         <header className={styles.stageHeader}>
-          <span className={styles.stageIdentity}>
-            <strong>Julian Orth</strong>
-            <span className={styles.stageDash}> · </span>
-            <span className={styles.stageRole}>{t.role}</span>
-          </span>
+          <div className={styles.stageBrand}>
+            <ProfilePhoto label={t.photoLabel} />
+            <span className={styles.stageIdentity}>
+              <strong>Julian Orth</strong>
+              <span className={styles.stageDash}> · </span>
+              <span className={styles.stageRole}>{t.role}</span>
+            </span>
+          </div>
           <LocaleSwitch />
         </header>
 

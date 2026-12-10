@@ -28,6 +28,7 @@
     }
   },
   "stage": {
+    "photoLabel": "Enlarge profile photo",
     "label": "Home",
     "role": "Frontend Engineer based in Munich",
     "headlineLead": "Modern web apps with React & TypeScript: fast, maintainable and with AI features where they",

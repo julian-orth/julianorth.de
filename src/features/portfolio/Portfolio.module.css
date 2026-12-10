@@ -145,6 +145,13 @@
   font-weight: 500;
 }
 
+.stageBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 .stageBody {
   flex: 1;
   display: flex;
@@ -788,6 +795,11 @@
 
   .stageDash {
     display: none;
+  }
+
+  .stageBrand {
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .stageContent {

@@ -28,6 +28,7 @@
     }
   },
   "stage": {
+    "photoLabel": "Profilbild vergrößern",
     "label": "Startseite",
     "role": "Frontend Engineer in München",
     "headlineLead": "Moderne Web-Apps mit React & TypeScript: schnell, wartbar und mit KI-Features, wo sie",
