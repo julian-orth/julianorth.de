@@ -68,18 +68,98 @@
   overscroll-behavior: contain;
 }
 
+/* Image and video frame fill the stage as far as their aspect ratio allows
+   (set from the loaded media), so the rounded corners sit on what is shown
+   and not on an empty box around it. */
+.image,
+.videoFrame {
+  --ratio: 1.7778;
+  flex: 0 0 auto;
+  /* The stage is the screen minus the backdrop's padding (76px / 8px). */
+  width: min(100vw - 16px, (100dvh - 152px) * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  margin: auto;
+  border-radius: var(--radius-field);
+}
+
 .image {
+  cursor: zoom-in;
+}
+
+.videoFrame {
+  position: relative;
+  overflow: hidden;
+}
+
+.video {
+  display: block;
   width: 100%;
   height: 100%;
-  margin: auto;
-  object-fit: contain;
-  cursor: zoom-in;
+  cursor: pointer;
+}
+
+/* A thin bar along the bottom edge; it thickens under the pointer. The range
+   input on top does the seeking (pointer and keyboard) and stays invisible. */
+.progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 18px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(14, 14, 14, 0.35);
+  transition: height 0.15s ease;
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0;
+  background: var(--panel-projects, var(--paper));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.progress:hover .progressTrack,
+.progress:focus-within .progressTrack {
+  height: 8px;
+}
+
+.seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.progress:has(.seek:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* Bottom centre: on phones the arrows sit bottom left and right. */
+.videoToggle {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .zoomed .image {
   flex: 0 0 auto;
   width: max(180%, 1100px);
   height: auto;
+  max-width: none;
+  max-height: none;
   cursor: zoom-out;
 }
 

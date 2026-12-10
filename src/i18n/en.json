@@ -137,7 +137,7 @@
     "video": "Video: {title} in action",
     "pauseVideo": "Pause video",
     "playVideo": "Play video",
-    "fullscreenVideo": "Video in full screen"
+    "enlargeVideo": "Enlarge video"
   },
   "stack": {
     "kicker": "02 / Stack",
@@ -313,7 +313,10 @@
   "lightbox": {
     "close": "Close lightbox",
     "previous": "Previous image",
-    "next": "Next image"
+    "next": "Next image",
+    "playVideo": "Play video",
+    "pauseVideo": "Pause video",
+    "seekVideo": "Video position"
   },
   "privacy": {
     "meta": {

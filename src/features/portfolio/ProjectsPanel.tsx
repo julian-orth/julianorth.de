@@ -12,7 +12,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import ImageLightbox from "@/components/ImageLightbox";
+import ImageLightbox, { type LightboxVideo } from "@/components/ImageLightbox";
 import { projects, type Project } from "@/content/projects";
 import { profileLinks } from "@/content/site";
 import type { Translations } from "@/i18n";
@@ -326,16 +326,40 @@ type GalleryProps = {
 function Gallery({ t, images, video, active, title }: GalleryProps) {
   const copy = t.projects;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Where the cover video was when it was enlarged.
+  const [videoState, setVideoState] = useState<{
+    time: number;
+    playing: boolean;
+  }>({ time: 0, playing: true });
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   if (images.length === 0 && !video) return null;
   // With a video as the cover, every screenshot becomes a tile.
   const firstThumb = video ? 0 : 1;
+  // In the lightbox the video comes first, so the images move up one slide.
+  const slideOffset = video ? 1 : 0;
 
   const open = (index: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
-    setOpenIndex(index);
+    setOpenIndex(index + slideOffset);
   };
+  const enlargeVideo = (
+    trigger: HTMLButtonElement,
+    state: { time: number; playing: boolean },
+  ) => {
+    triggerRef.current = trigger;
+    setVideoState(state);
+    setOpenIndex(0);
+  };
+  const lightboxVideo: LightboxVideo | undefined = video
+    ? {
+        src: video.src,
+        poster: video.poster,
+        label: copy.video.replace("{title}", title),
+        startTime: videoState.time,
+        autoPlay: videoState.playing,
+      }
+    : undefined;
   const close = () => {
     setOpenIndex(null);
     triggerRef.current?.focus({ preventScroll: true });
@@ -350,7 +374,13 @@ function Gallery({ t, images, video, active, title }: GalleryProps) {
   return (
     <section className={styles.gallery} aria-label={copy.screenshots}>
       {video ? (
-        <VideoCover t={t} video={video} active={active} title={title} />
+        <VideoCover
+          t={t}
+          video={video}
+          active={active && openIndex === null}
+          title={title}
+          onEnlarge={enlargeVideo}
+        />
       ) : (
         <button
           type="button"
@@ -405,6 +435,7 @@ function Gallery({ t, images, video, active, title }: GalleryProps) {
         ? createPortal(
             <ImageLightbox
               images={[...images]}
+              video={lightboxVideo}
               currentIndex={openIndex}
               onClose={close}
               title={title}
@@ -426,13 +457,18 @@ type VideoCoverProps = {
   video: NonNullable<Project["video"]>;
   active: boolean;
   title: string;
+  /** Opens the video in the lightbox, where it continues from here. */
+  onEnlarge: (
+    trigger: HTMLButtonElement,
+    state: { time: number; playing: boolean },
+  ) => void;
 };
 
 /**
  * Silent looping screencast. It loads and plays only while the detail is on
  * screen; with reduced motion or data saving it waits for a click on play.
  */
-function VideoCover({ t, video, active, title }: VideoCoverProps) {
+function VideoCover({ t, video, active, title, onEnlarge }: VideoCoverProps) {
   const copy = t.projects;
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -466,18 +502,14 @@ function VideoCover({ t, video, active, title }: VideoCoverProps) {
     }
   };
 
-  const fullscreen = () => {
-    const element = ref.current as
-      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
-      | null;
-    if (!element) return;
-    if (element.requestFullscreen) {
-      element.requestFullscreen().catch(() => undefined);
-    } else {
-      element.webkitEnterFullscreen?.(); // iPhone Safari
-    }
-    pausedByUser.current = false;
-    play(element);
+  const enlarge = (trigger: HTMLButtonElement) => {
+    const element = ref.current;
+    // The lightbox carries on as the cover was: playing, or paused (by the
+    // visitor, reduced motion or data saving).
+    onEnlarge(trigger, {
+      time: element?.currentTime ?? 0,
+      playing: element ? !element.paused : false,
+    });
   };
 
   return (
@@ -512,8 +544,8 @@ function VideoCover({ t, video, active, title }: VideoCoverProps) {
       <button
         type="button"
         className={`${styles.videoButton} ${styles.zoomBadge}`}
-        onClick={fullscreen}
-        aria-label={copy.fullscreenVideo}
+        onClick={(event) => enlarge(event.currentTarget)}
+        aria-label={copy.enlargeVideo}
       >
         <Maximize2 size={14} strokeWidth={2.2} aria-hidden="true" />
         {copy.zoom}

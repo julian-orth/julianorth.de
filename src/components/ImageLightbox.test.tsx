@@ -8,6 +8,9 @@ const mockLocaleText = {
     close: "Close lightbox",
     previous: "Previous image",
     next: "Next image",
+    playVideo: "Play video",
+    pauseVideo: "Pause video",
+    seekVideo: "Video position",
   },
 };
 
@@ -202,6 +205,78 @@ describe("ImageLightbox", () => {
       expect(behind).not.toHaveBeenCalled();
       unmount();
       window.removeEventListener("keydown", behind);
+    });
+  });
+
+  describe("Video slide", () => {
+    const video = {
+      src: "/demo.mp4",
+      poster: "/demo.jpg",
+      label: "Video: Test Project in action",
+      autoPlay: false,
+    };
+
+    it("shows the video first, before the images", () => {
+      render(<ImageLightbox {...defaultProps} video={video} />);
+      expect(screen.getByText("1 / 4")).toBeInTheDocument();
+      expect(
+        screen.getByLabelText("Video: Test Project in action"),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    });
+
+    it("moves on from the video to the first image", async () => {
+      render(<ImageLightbox {...defaultProps} video={video} />);
+      fireEvent.keyDown(window, { key: "ArrowRight" });
+      await waitFor(() => {
+        expect(screen.getByText("2 / 4")).toBeInTheDocument();
+      });
+      expect(screen.getByRole("img")).toHaveAttribute(
+        "alt",
+        "Test Project screenshot 1",
+      );
+      expect(
+        screen.queryByLabelText("Video: Test Project in action"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("toggles playback with its own button", () => {
+      const play = vi
+        .spyOn(HTMLMediaElement.prototype, "play")
+        .mockImplementation(function (this: HTMLMediaElement) {
+          this.dispatchEvent(new Event("play"));
+          return Promise.resolve();
+        });
+      render(<ImageLightbox {...defaultProps} video={video} />);
+      fireEvent.click(screen.getByRole("button", { name: "Play video" }));
+      expect(play).toHaveBeenCalled();
+      expect(
+        screen.getByRole("button", { name: "Pause video" }),
+      ).toBeInTheDocument();
+      play.mockRestore();
+    });
+
+    it("seeks through the video with the progress slider", () => {
+      render(<ImageLightbox {...defaultProps} video={video} />);
+      const videoElement = screen.getByLabelText(
+        "Video: Test Project in action",
+      ) as HTMLVideoElement;
+      Object.defineProperty(videoElement, "duration", { value: 40 });
+      fireEvent.change(screen.getByRole("slider", { name: "Video position" }), {
+        target: { value: "500" },
+      });
+      expect(videoElement.currentTime).toBe(20);
+    });
+
+    it("opens on an image when asked to", () => {
+      render(
+        <ImageLightbox {...defaultProps} video={video} currentIndex={2} />,
+      );
+      expect(screen.getByText("3 / 4")).toBeInTheDocument();
+      expect(screen.getByRole("img")).toHaveAttribute(
+        "alt",
+        "Test Project screenshot 2",
+      );
     });
   });
 });
