@@ -7,6 +7,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import ConsoleGreeting from "@/components/ConsoleGreeting";
+import ManifestLink from "@/components/ManifestLink";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./[locale]/globals.css";
 // Part of the layout's stylesheet: imported only by not-found.tsx, Next
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         {/* The analytics script only exists on Vercel deployments. */}
         {process.env.VERCEL && <Analytics />}
+        <ManifestLink />
         <ServiceWorker />
         <ConsoleGreeting />
       </body>

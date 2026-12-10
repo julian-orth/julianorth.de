@@ -1,8 +1,23 @@
 import type { MetadataRoute } from "next";
 import { getTranslations } from "@/i18n";
 
-/** Web app manifest: makes the portfolio installable as a PWA. */
-export default function manifest(): MetadataRoute.Manifest {
+/**
+ * Web app manifest, served at /manifest.webmanifest.
+ *
+ * A route handler instead of the app/manifest.ts convention: that one links
+ * the manifest into every page, and desktop Chrome then offers to install the
+ * site as an app. ManifestLink adds the link on touch devices only, so the
+ * site can still go on a phone's home screen.
+ */
+export const dynamic = "force-static";
+
+export function GET(): Response {
+  return new Response(JSON.stringify(manifest()), {
+    headers: { "Content-Type": "application/manifest+json; charset=utf-8" },
+  });
+}
+
+function manifest(): MetadataRoute.Manifest {
   const t = getTranslations("de");
 
   return {
