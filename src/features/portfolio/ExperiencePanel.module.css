@@ -189,6 +189,25 @@
   display: none;
 }
 
+/* Location above the keywords in the meta line. */
+.location {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Below this width a long role or degree wraps at the dot. The company and
+   university get their own line instead, as on phones. */
+@media (max-width: 1000px) {
+  .org,
+  .degree {
+    display: block;
+  }
+
+  .orgDot {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .wide {
     display: none;

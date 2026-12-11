@@ -110,11 +110,12 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                     className={styles.jobBody}
                     hidden={!isOpen}
                   >
+                    {/* Location on its own line, keywords as a comma list:
+                        no separator dot can end up alone at a line break. */}
                     <p className={styles.summary}>
-                      {job.location}
+                      <span className={styles.location}>{job.location}</span>
                       <span className={styles.wide}>
-                        {" · "}
-                        {job.highlightsBold.join(" · ")}
+                        {job.highlightsBold.join(", ")}
                       </span>
                     </p>
                     <ul

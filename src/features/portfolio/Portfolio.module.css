@@ -856,9 +856,10 @@
     white-space: nowrap;
   }
 
+  /* Commas, like the stack line: they read well at a line end, where a
+     separator dot would dangle. */
   .factLine:not(:last-child)::after {
-    content: " ·";
-    font-weight: 400;
+    content: ",";
   }
 
   .stageActions {
