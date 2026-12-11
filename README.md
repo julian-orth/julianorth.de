@@ -14,7 +14,9 @@ floating tab bar. Everything is available in German and English.
 - Next.js (App Router), React 19, TypeScript
 - CSS Modules with a small set of design tokens, no UI framework
 - Vitest, Testing Library and axe for tests
-- Resend for the contact form, deployed on Vercel
+- Resend for the contact form
+- Installable as a web app (manifest and service worker)
+- Hosted on Vercel, with cookieless Vercel Web Analytics
 
 ## Project structure
 
@@ -24,8 +26,8 @@ src/
 │  ├─ [locale]/          Routes: home, imprint, privacy
 │  └─ api/contact/       Contact form endpoint (Resend)
 ├─ features/portfolio/   Stage, rail, drawers and the individual panels
-├─ components/           Shared UI: locale switch, page frame, lightbox
-├─ content/              Project and profile data
+├─ components/           Shared UI: locale switch, page frame, lightbox, service worker
+├─ content/              Project data, profile links and site URL
 ├─ i18n/                 de.json, en.json and routing helpers
 └─ proxy.ts              Locale routing (German unprefixed, English under /en)
 ```
@@ -54,3 +56,14 @@ The contact form needs these to send mail:
 | `CONTACT_FROM_EMAIL`   | Sender address on a domain verified in Resend                 |
 | `CONTACT_TOKEN_SECRET` | Signs the form token (falls back to `RESEND_API_KEY`)         |
 | `NEXT_PUBLIC_SITE_URL` | Optional canonical origin (defaults to https://julianorth.de) |
+
+## Deployment
+
+A push to `main` does not deploy. Production goes live with the Vercel CLI
+from the repo root:
+
+```bash
+vercel deploy --prod
+```
+
+Link previews (Open Graph) use `public/og/og-de.png` and `og-en.png`.
