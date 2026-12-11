@@ -46,7 +46,7 @@
       },
       "experience": {
         "label": "Experience",
-        "value": ["7+ years, currently at NetWorld"]
+        "value": ["10+ years, currently at NetWorld"]
       },
       "languages": {
         "label": "Languages",
@@ -107,7 +107,7 @@
       "frontend-toolkit": {
         "title": "Frontend Multitool",
         "kind": "Tool",
-        "description": "15 developer tools in one app, from JSON and regex to colors and QR codes. Everything runs in the browser, no input ever leaves the device.",
+        "description": "15+ developer tools in one app, from JSON and regex to colors and QR codes. Everything runs in the browser, no input ever leaves the device.",
         "features": [
           "JSON formatter with validation, minify, key sorting and loading from a file or URL",
           "UUID generator for v1, v3, v4, v5 and v7, plus validating, decoding and format conversion",
@@ -182,39 +182,42 @@
     "kicker": "03 / CV",
     "heading": "Career",
     "profileLabel": "Profile",
-    "summary": "Frontend Engineer with more than 7 years of experience, 4 of them focused on React. I build scalable web applications with React, Next.js and TypeScript, integrate APIs and AI-powered features, and work closely with backend, UX/UI design and product owners.",
-    "summaryShort": "Frontend Engineer with 7+ years of experience, 4 of them in React. I build scalable web apps with React, Next.js and TypeScript – including API and AI integration.",
+    "summary": "Frontend Engineer with more than 10 years of experience, 4 of them focused on React. At NetWorld I build a multi-tenant SaaS platform for seminar management, with portals for instructors and participants as well as AI features. My focus: clean data architecture, Core Web Vitals, accessibility and well-tested code. In the team I handle code reviews and onboarding new team members.",
+    "summaryShort": "Frontend Engineer with 10+ years of experience, 4 of them in React. At NetWorld I build a multi-tenant SaaS platform with AI features – focused on data architecture, performance and accessibility.",
     "jobsLabel": "Experience",
     "jobs": [
       {
         "title": "Frontend Engineer",
         "company": "NetWorld",
-        "location": "Munich / Berlin",
+        "location": "Berlin (remote from Munich)",
         "period": "10.2023 – Present",
         "highlightsBold": [
-          "SaaS Frontend",
-          "Performance & SEO",
+          "SaaS Platform",
+          "TanStack Query",
           "AI Features",
-          "State & Data Management"
+          "Next.js & Core Web Vitals",
+          "Code Reviews"
         ],
         "highlightsRest": [
-          "Developing a web-based platform for seminar and participant management (React, TypeScript, TanStack Query)",
-          "Building fast Next.js product pages (Core Web Vitals, SEO) including Shopify integration",
-          "Designing and developing an AI-powered React application for automated creation of educational materials",
-          "Introducing TanStack Query to improve API structure, caching, and data consistency"
+          "Co-developing a multi-tenant SaaS platform for seminar and participant management, including tenant portals for instructors and participants (React, TypeScript)",
+          "Introduced TanStack Query: fewer redundant API calls, central caching and consistent data across the whole platform",
+          "Independently built an AI-powered React app (LLM integration) that generates teaching materials automatically",
+          "Technical lead for migrating product pages to Next.js with Shopify integration, focused on Core Web Vitals and SEO",
+          "Onboarding external team members and doing code reviews in a 5-person agile team"
         ],
         "highlightsShort": [
-          "Web platform for seminar and participant management (React, TypeScript)",
-          "Fast Next.js product pages including Shopify integration",
-          "AI-powered app for creating educational materials",
-          "Introduced TanStack Query for cleaner API structure and caching"
+          "Multi-tenant SaaS platform with portals for instructors and participants",
+          "Introduced TanStack Query: central caching, consistent data",
+          "AI app (LLM) that generates teaching materials automatically",
+          "Led the Next.js migration of the product pages incl. Shopify",
+          "Code reviews and onboarding in a 5-person team"
         ]
       },
       {
         "title": "Career break",
-        "company": "Travel",
-        "location": "On the road",
-        "period": "01.2023 – 10.2023",
+        "company": "Road trip through Australia",
+        "location": "Australia",
+        "period": "02.2023 – 09.2023",
         "highlightsBold": [],
         "highlightsRest": []
       },
@@ -224,25 +227,30 @@
         "location": "Berlin",
         "period": "10.2018 – 01.2023",
         "highlightsBold": [
-          "Responsive Frontends",
+          "Client Websites",
           "CMS Components",
-          "Web Projects"
+          "Accessibility & SEO"
         ],
         "highlightsRest": [
-          "Development and maintenance of responsive frontends following design specifications including SEO, performance, and mobile optimization",
-          "Implementation of custom CMS components with TYPO3 and WordPress, including database integration and multilingual content",
-          "Collaboration on 25+ web projects across various industries (automotive, finance, education, real estate)"
+          "Delivered more than 25 client websites, from design to go-live",
+          "Built modular CMS components for TYPO3 and WordPress, including multilingual content and database integration",
+          "Accessibility, mobile first and SEO as the standard in every client project, with measurably better PageSpeed scores"
         ]
       },
       {
         "title": "Junior Frontend Developer",
         "company": "mb Support",
         "location": "Regensburg",
-        "period": "01.2016 – 03.2018",
-        "highlightsBold": ["Web Applications", "OCR Product"],
+        "period": "01.2016 – 09.2018",
+        "highlightsBold": [
+          "Web Applications",
+          "OCR Product",
+          "Website Relaunch"
+        ],
         "highlightsRest": [
-          "Development of desktop and mobile web applications focusing on usability, interaction, and UI components",
-          "Co-development of an OCR-based product for document digitization and creation of interactive workflows in Oracle APEX"
+          "Development of desktop and mobile web applications focused on usability and UI components",
+          "Co-development of an OCR-based product for document digitization with interactive workflows in Oracle APEX",
+          "Previously working student in web & graphic design (03.2015 – 12.2015): redesigned and rebuilt the company website"
         ]
       },
       {
@@ -266,7 +274,7 @@
         "institution": "University of Regensburg",
         "location": "Regensburg",
         "period": "11.2011 – 12.2015",
-        "field": "Media Informatics, Information Science"
+        "field": "Media Informatics and Information Science · Bachelor's thesis in cooperation with Integreat, a non-profit app with local information for refugees"
       },
       {
         "degree": "Abitur (High School Diploma)",

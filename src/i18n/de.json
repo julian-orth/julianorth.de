@@ -46,7 +46,7 @@
       },
       "experience": {
         "label": "Erfahrung",
-        "value": ["Über 7 Jahre, aktuell bei NetWorld"]
+        "value": ["Über 10 Jahre, aktuell bei NetWorld"]
       },
       "languages": {
         "label": "Sprachen",
@@ -107,7 +107,7 @@
       "frontend-toolkit": {
         "title": "Frontend Multitool",
         "kind": "Tool",
-        "description": "15 Entwickler-Tools in einer App, von JSON und Regex bis zu Farben und QR-Codes. Alles läuft im Browser, keine Eingabe verlässt das Gerät.",
+        "description": "Über 15 Entwickler-Tools in einer App, von JSON und Regex bis zu Farben und QR-Codes. Alles läuft im Browser, keine Eingabe verlässt das Gerät.",
         "features": [
           "JSON-Formatter mit Validierung, Minify, Schlüsselsortierung und Laden aus Datei oder URL",
           "UUID-Generator für v1, v3, v4, v5 und v7, dazu Validieren, Dekodieren und Formatwechsel",
@@ -182,39 +182,42 @@
     "kicker": "03 / Lebenslauf",
     "heading": "Werdegang",
     "profileLabel": "Profil",
-    "summary": "Frontend Engineer mit über 7 Jahren Erfahrung, davon 4 Jahre mit Schwerpunkt React. Ich entwickle skalierbare Webanwendungen mit React, Next.js und TypeScript, integriere APIs und KI-gestützte Features und arbeite eng mit Backend, UX/UI-Design und Product Ownern.",
-    "summaryShort": "Frontend Engineer mit über 7 Jahren Erfahrung, davon 4 mit React. Ich baue skalierbare Web-Apps mit React, Next.js und TypeScript – inklusive API- und KI-Integration.",
+    "summary": "Frontend Engineer mit über 10 Jahren Erfahrung, davon 4 mit Schwerpunkt React. Bei NetWorld entwickle ich eine mandantenfähige SaaS-Plattform für Seminarverwaltung mit Portalen für Dozierende und Teilnehmende sowie KI-Features. Mein Fokus: saubere Datenarchitektur, Core Web Vitals, Barrierefreiheit und gut getesteter Code. Im Team übernehme ich Code Reviews und das Onboarding neuer Teammitglieder.",
+    "summaryShort": "Frontend Engineer mit über 10 Jahren Erfahrung, davon 4 mit React. Aktuell baue ich bei NetWorld eine mandantenfähige SaaS-Plattform mit KI-Features – mit Fokus auf Datenarchitektur, Performance und Barrierefreiheit.",
     "jobsLabel": "Stationen",
     "jobs": [
       {
         "title": "Frontend Engineer",
         "company": "NetWorld",
-        "location": "München / Berlin",
+        "location": "Berlin (remote aus München)",
         "period": "10.2023 – heute",
         "highlightsBold": [
-          "SaaS-Frontend",
-          "Performance & SEO",
+          "SaaS-Plattform",
+          "TanStack Query",
           "KI-Features",
-          "State & Data Management"
+          "Next.js & Core Web Vitals",
+          "Code Reviews"
         ],
         "highlightsRest": [
-          "Entwicklung einer webbasierten Plattform für Seminar- und Teilnehmermanagement (React, TypeScript, TanStack Query)",
-          "Umsetzung performanter Next.js-Produktseiten (Core Web Vitals, SEO) inkl. Shopify-Integration",
-          "Konzeption und Entwicklung einer KI-gestützten React-Anwendung zur automatisierten Erstellung von Lehrmaterialien",
-          "Einführung von TanStack Query zur Verbesserung von API-Struktur, Caching und Datenkonsistenz"
+          "Mitentwicklung einer mandantenfähigen SaaS-Plattform zur Seminar- und Teilnehmerverwaltung, inklusive Tenant-Portalen für Dozierende und Teilnehmende (React, TypeScript)",
+          "Einführung von TanStack Query: weniger redundante API-Aufrufe, zentrales Caching und konsistente Daten über die gesamte Plattform",
+          "Eigenverantwortliche Entwicklung einer KI-gestützten React-App (LLM-Integration), die Lehrmaterialien automatisch erstellt",
+          "Technische Leitung der Migration von Produktseiten auf Next.js mit Shopify-Anbindung, Fokus auf Core Web Vitals und SEO",
+          "Onboarding externer Teammitglieder und Code Reviews in einem 5-köpfigen agilen Team"
         ],
         "highlightsShort": [
-          "Web-Plattform für Seminar- und Teilnehmermanagement (React, TypeScript)",
-          "Performante Next.js-Produktseiten inkl. Shopify-Integration",
-          "KI-gestützte App zur Erstellung von Lehrmaterialien",
-          "TanStack Query eingeführt: bessere API-Struktur und Caching"
+          "Mandantenfähige SaaS-Plattform mit Portalen für Dozierende und Teilnehmende",
+          "TanStack Query eingeführt: zentrales Caching, konsistente Daten",
+          "KI-App (LLM) zur automatischen Erstellung von Lehrmaterialien",
+          "Leitung der Next.js-Migration der Produktseiten inkl. Shopify",
+          "Code Reviews und Onboarding im 5-köpfigen Team"
         ]
       },
       {
         "title": "Auszeit",
-        "company": "Reisen",
-        "location": "Unterwegs",
-        "period": "01.2023 – 10.2023",
+        "company": "Roadtrip durch Australien",
+        "location": "Australien",
+        "period": "02.2023 – 09.2023",
         "highlightsBold": [],
         "highlightsRest": []
       },
@@ -224,25 +227,26 @@
         "location": "Berlin",
         "period": "10.2018 – 01.2023",
         "highlightsBold": [
-          "Responsive Frontends",
+          "Kundenwebsites",
           "CMS-Komponenten",
-          "Webprojekte"
+          "Barrierefreiheit & SEO"
         ],
         "highlightsRest": [
-          "Entwicklung und Wartung responsiver Frontends nach Designvorgaben inklusive SEO-, Performance- und Mobile-Optimierung",
-          "Umsetzung eigener CMS-Komponenten mit TYPO3 und WordPress, inkl. Datenbankanbindung und mehrsprachiger Inhalte",
-          "Mitarbeit an über 25 Webprojekten in verschiedenen Branchen (Automobil, Finanzen, Bildung, Immobilien)"
+          "Umsetzung von über 25 Kundenwebsites, vom Design bis zum Go-live",
+          "Entwicklung modularer CMS-Komponenten für TYPO3 und WordPress, inklusive Mehrsprachigkeit und Datenbankanbindung",
+          "Barrierefreiheit, Mobile First und SEO als Standard in allen Kundenprojekten, mit messbar besseren PageSpeed-Werten"
         ]
       },
       {
         "title": "Junior Frontend Developer",
         "company": "mb Support",
         "location": "Regensburg",
-        "period": "01.2016 – 03.2018",
-        "highlightsBold": ["Webanwendungen", "OCR-Produkt"],
+        "period": "01.2016 – 09.2018",
+        "highlightsBold": ["Webanwendungen", "OCR-Produkt", "Website-Relaunch"],
         "highlightsRest": [
-          "Entwicklung von Desktop- und mobilen Webanwendungen mit Fokus auf Usability, Interaktion und UI-Komponenten",
-          "Mitentwicklung eines OCR-basierten Produkts zur Dokumentendigitalisierung und Erstellung interaktiver Workflows in Oracle APEX"
+          "Entwicklung von Desktop- und mobilen Webanwendungen mit Fokus auf Usability und UI-Komponenten",
+          "Mitentwicklung eines OCR-basierten Produkts zur Dokumentendigitalisierung mit interaktiven Workflows in Oracle APEX",
+          "Zuvor Werkstudent Web- & Grafikdesign (03.2015 – 12.2015): Redesign und Neuaufbau der Unternehmenswebsite"
         ]
       },
       {
@@ -266,7 +270,7 @@
         "institution": "Universität Regensburg",
         "location": "Regensburg",
         "period": "11.2011 – 12.2015",
-        "field": "Medieninformatik, Informationswissenschaft"
+        "field": "Medieninformatik und Informationswissenschaft · Bachelorarbeit in Kooperation mit Integreat, einer gemeinnützigen App mit lokalen Informationen für Geflüchtete"
       },
       {
         "degree": "Abitur",
