@@ -55,9 +55,9 @@
 .pause {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
-  align-items: baseline;
+  align-items: center;
   gap: 4px 28px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-top: 2px solid var(--ink);
   background: repeating-linear-gradient(
     -45deg,
@@ -76,7 +76,7 @@
 .jobToggle {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: center;
   gap: 8px 28px;
   width: 100%;
   padding: 22px 0;
@@ -90,13 +90,22 @@
   flex: 0 0 160px;
   font-family: var(--font-mono-stack);
   font-size: 13px;
+  line-height: 1.2;
 }
 
 .role {
   min-width: 0;
   font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.02em;
+}
+
+/* Separator dot between role and company: even air on both sides. */
+.orgDot,
+.sep {
+  display: inline-block;
+  margin: 0 0.32em;
 }
 
 .org {
@@ -105,7 +114,6 @@
 }
 
 .toggleIcon {
-  align-self: center;
   transition: transform 0.35s var(--ease-out);
 }
 
@@ -113,11 +121,15 @@
   transform: rotate(45deg);
 }
 
+.jobOpen .jobToggle {
+  padding-bottom: 8px;
+}
+
 .jobBody {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 0 0 24px 188px;
+  gap: 20px;
+  padding: 0 0 28px 188px;
   animation: fade-in 0.4s var(--ease-out) both;
 }
 
@@ -250,6 +262,7 @@
   }
 
   .jobBody {
+    gap: 14px;
     padding-left: 0;
   }
 }

@@ -65,7 +65,9 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                   >
                     <span className={styles.period}>{job.period}</span>
                     <span className={styles.pauseLabel}>
-                      {job.title} · {job.company}
+                      {job.title}
+                      <span className={styles.sep}>·</span>
+                      {job.company}
                     </span>
                   </li>
                 );
@@ -88,11 +90,10 @@ export function ExperiencePanel({ t, open, onClose }: ExperiencePanelProps) {
                     >
                       <span className={styles.period}>{job.period}</span>
                       <span className={styles.role}>
-                        {job.title}{" "}
+                        {job.title}
                         <span className={styles.org}>
-                          {/* A no-break space keeps the dot with the name;
-                              on phones the company gets its own line. */}
-                          <span className={styles.orgDot}>·{"\u00a0"}</span>
+                          {/* On phones the company gets its own line. */}
+                          <span className={styles.orgDot}>·</span>
                           {job.company}
                         </span>
                       </span>
