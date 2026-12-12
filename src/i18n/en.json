@@ -46,7 +46,7 @@
       },
       "experience": {
         "label": "Experience",
-        "value": ["10+ years, currently at NetWorld"]
+        "value": ["10 years, currently at NetWorld"]
       },
       "languages": {
         "label": "Languages",
@@ -182,8 +182,8 @@
     "kicker": "03 / CV",
     "heading": "Career",
     "profileLabel": "Profile",
-    "summary": "Frontend Engineer with more than 10 years of experience, 4 of them focused on React. At NetWorld I build a multi-tenant SaaS platform for seminar management, with portals for instructors and participants as well as AI features. My focus: clean data architecture, Core Web Vitals, accessibility and well-tested code. In the team I handle code reviews and onboarding new team members.",
-    "summaryShort": "Frontend Engineer with 10+ years of experience, 4 of them in React. At NetWorld I build a multi-tenant SaaS platform with AI features – focused on data architecture, performance and accessibility.",
+    "summary": "Frontend Engineer with 10 years of experience, 4 of them focused on React. At NetWorld I build a multi-tenant SaaS platform for seminar management, with portals for instructors and participants as well as AI features. My focus: clean data architecture, Core Web Vitals, accessibility and well-tested code. In the team I handle code reviews and onboarding new team members.",
+    "summaryShort": "Frontend Engineer with 10 years of experience, 4 of them in React. At NetWorld I build a multi-tenant SaaS platform with AI features – focused on data architecture, performance and accessibility.",
     "jobsLabel": "Experience",
     "jobs": [
       {

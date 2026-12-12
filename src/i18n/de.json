@@ -46,7 +46,7 @@
       },
       "experience": {
         "label": "Erfahrung",
-        "value": ["Über 10 Jahre, aktuell bei NetWorld"]
+        "value": ["10 Jahre, aktuell bei NetWorld"]
       },
       "languages": {
         "label": "Sprachen",
@@ -182,8 +182,8 @@
     "kicker": "03 / Lebenslauf",
     "heading": "Werdegang",
     "profileLabel": "Profil",
-    "summary": "Frontend Engineer mit über 10 Jahren Erfahrung, davon 4 mit Schwerpunkt React. Bei NetWorld entwickle ich eine mandantenfähige SaaS-Plattform für Seminarverwaltung mit Portalen für Dozierende und Teilnehmende sowie KI-Features. Mein Fokus: saubere Datenarchitektur, Core Web Vitals, Barrierefreiheit und gut getesteter Code. Im Team übernehme ich Code Reviews und das Onboarding neuer Teammitglieder.",
-    "summaryShort": "Frontend Engineer mit über 10 Jahren Erfahrung, davon 4 mit React. Aktuell baue ich bei NetWorld eine mandantenfähige SaaS-Plattform mit KI-Features – mit Fokus auf Datenarchitektur, Performance und Barrierefreiheit.",
+    "summary": "Frontend Engineer mit 10 Jahren Erfahrung, davon 4 mit Schwerpunkt React. Bei NetWorld entwickle ich eine mandantenfähige SaaS-Plattform für Seminarverwaltung mit Portalen für Dozierende und Teilnehmende sowie KI-Features. Mein Fokus: saubere Datenarchitektur, Core Web Vitals, Barrierefreiheit und gut getesteter Code. Im Team übernehme ich Code Reviews und das Onboarding neuer Teammitglieder.",
+    "summaryShort": "Frontend Engineer mit 10 Jahren Erfahrung, davon 4 mit React. Aktuell baue ich bei NetWorld eine mandantenfähige SaaS-Plattform mit KI-Features – mit Fokus auf Datenarchitektur, Performance und Barrierefreiheit.",
     "jobsLabel": "Stationen",
     "jobs": [
       {
@@ -232,7 +232,7 @@
           "Barrierefreiheit & SEO"
         ],
         "highlightsRest": [
-          "Umsetzung von über 25 Kundenwebsites, vom Design bis zum Go-live",
+          "Umsetzung und Auslieferung von über 25 Kundenwebsites, vom Design bis zum Go-live",
           "Entwicklung modularer CMS-Komponenten für TYPO3 und WordPress, inklusive Mehrsprachigkeit und Datenbankanbindung",
           "Barrierefreiheit, Mobile First und SEO als Standard in allen Kundenprojekten, mit messbar besseren PageSpeed-Werten"
         ]
