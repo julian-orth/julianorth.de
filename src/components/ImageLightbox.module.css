@@ -5,7 +5,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 76px 8px;
   background: rgba(14, 14, 14, 0.95);
   --focus-ring: var(--paper);
 }
@@ -58,14 +57,41 @@
   color: var(--paper);
 }
 
-/* Uses the whole screen below the controls. A click on the image switches to a
-   larger, scrollable view. */
+/* The whole screen, under the controls. On touch screens a sideways swipe
+   drags the track with the slides beside the current one. Vertical panning
+   and pinch-zoom stay with the browser. */
 .stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+}
+
+/* One slide per screen, side by side with a gap (SLIDE_GAP in the script).
+   Each slot is the screen, so media and video controls sit where they did. */
+.slot {
+  --gap: 24px;
+  position: absolute;
+  inset: 0;
   display: flex;
-  width: 100%;
-  height: 100%;
+  padding: 76px 8px;
+  overflow: hidden;
+  transform: translate3d(calc(var(--position, 0) * (100% + var(--gap))), 0, 0);
+}
+
+/* A click on the image switches to a larger view that scrolls between the
+   controls (no swiping then). */
+.slot.zoomed {
+  inset: 76px 8px;
+  padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  touch-action: auto;
 }
 
 /* Image and video frame fill the stage as far as their aspect ratio allows
@@ -85,6 +111,10 @@
 
 .image {
   cursor: zoom-in;
+}
+
+.still {
+  cursor: default;
 }
 
 .videoFrame {

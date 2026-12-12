@@ -208,6 +208,116 @@ describe("ImageLightbox", () => {
     });
   });
 
+  describe("Touch swipe", () => {
+    const stageOf = (container: HTMLElement) =>
+      container.querySelector("[data-slot]")!.parentElement!
+        .parentElement as HTMLElement;
+
+    const swipe = (
+      stage: HTMLElement,
+      points: number[],
+      options: { pointerType?: string; y?: number[] } = {},
+    ) => {
+      const { pointerType = "touch", y = [] } = options;
+      fireEvent.pointerDown(stage, {
+        pointerId: 1,
+        pointerType,
+        clientX: points[0],
+        clientY: y[0] ?? 300,
+      });
+      points.slice(1).forEach((x, i) =>
+        fireEvent.pointerMove(stage, {
+          pointerId: 1,
+          pointerType,
+          clientX: x,
+          clientY: y[i + 1] ?? 300,
+        }),
+      );
+      fireEvent.pointerUp(stage, {
+        pointerId: 1,
+        pointerType,
+        clientX: points[points.length - 1],
+        clientY: y[points.length - 1] ?? 300,
+      });
+    };
+
+    it("goes to the next image on a swipe to the left", async () => {
+      const { container } = render(<ImageLightbox {...defaultProps} />);
+      swipe(stageOf(container), [300, 280, 200, 100]);
+      await waitFor(() =>
+        expect(screen.getByText("2 / 3")).toBeInTheDocument(),
+      );
+      expect(mockOnClose).not.toHaveBeenCalled();
+    });
+
+    it("goes to the previous image on a swipe to the right, wrapping round", async () => {
+      const { container } = render(<ImageLightbox {...defaultProps} />);
+      swipe(stageOf(container), [100, 120, 200, 300]);
+      await waitFor(() =>
+        expect(screen.getByText("3 / 3")).toBeInTheDocument(),
+      );
+    });
+
+    it("stays put on a mostly vertical drag", async () => {
+      const { container } = render(<ImageLightbox {...defaultProps} />);
+      swipe(stageOf(container), [200, 205, 210], { y: [100, 160, 260] });
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+    });
+
+    it("leaves mouse drags alone", async () => {
+      const { container } = render(<ImageLightbox {...defaultProps} />);
+      swipe(stageOf(container), [300, 200, 100], { pointerType: "mouse" });
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+    });
+
+    it("swipes both ways between just two images", async () => {
+      const { container } = render(
+        <ImageLightbox {...defaultProps} images={["/a.jpg", "/b.jpg"]} />,
+      );
+      expect(container.querySelectorAll("[data-slot]")).toHaveLength(2);
+      swipe(stageOf(container), [100, 120, 200, 300]);
+      await waitFor(() =>
+        expect(screen.getByText("2 / 2")).toBeInTheDocument(),
+      );
+      swipe(stageOf(container), [300, 280, 200, 100]);
+      await waitFor(() =>
+        expect(screen.getByText("1 / 2")).toBeInTheDocument(),
+      );
+    });
+
+    it("renders the slides beside the current one hidden from assistive tech", () => {
+      const { container } = render(<ImageLightbox {...defaultProps} />);
+      const slots = container.querySelectorAll("[data-slot]");
+      expect(slots).toHaveLength(3);
+      expect(screen.getAllByRole("img")).toHaveLength(1);
+      expect(container.querySelectorAll("[data-slot][inert]")).toHaveLength(2);
+    });
+
+    it("swipes from the video to the first image", async () => {
+      const { container } = render(
+        <ImageLightbox
+          {...defaultProps}
+          video={{
+            src: "/demo.mp4",
+            poster: "/demo.jpg",
+            label: "Demo",
+            autoPlay: false,
+          }}
+        />,
+      );
+      swipe(stageOf(container), [300, 280, 200, 100]);
+      await waitFor(() =>
+        expect(screen.getByText("2 / 4")).toBeInTheDocument(),
+      );
+      expect(screen.getByRole("img")).toHaveAttribute(
+        "alt",
+        "Test Project screenshot 1",
+      );
+    });
+  });
+
   describe("Video slide", () => {
     const video = {
       src: "/demo.mp4",
