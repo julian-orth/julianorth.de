@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import sitemap from "./sitemap";
 
 describe("sitemap metadata", () => {
-  it("generates localized core routes with alternates", () => {
+  it("lists both home pages with alternates", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://julianorth.de";
     const result = sitemap();
 
-    expect(result.length).toBe(6);
+    expect(result.length).toBe(2);
 
     const homeDe = result.find(
       (entry) => entry.url === "https://julianorth.de",
@@ -30,5 +30,12 @@ describe("sitemap metadata", () => {
     expect(result.some((entry) => entry.url.includes("/projects/"))).toBe(
       false,
     );
+  });
+
+  it("leaves out the noindex legal pages", () => {
+    process.env.NEXT_PUBLIC_SITE_URL = "https://julianorth.de";
+    const urls = sitemap().map((entry) => entry.url);
+
+    expect(urls.some((url) => /impressum|datenschutz/.test(url))).toBe(false);
   });
 });

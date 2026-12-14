@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { generateMetadata as generateLocaleMetadata } from "./layout";
+import { generateMetadata as generateImprintMetadata } from "./impressum/page";
+import { generateMetadata as generatePrivacyMetadata } from "./datenschutz/page";
 
 describe("SEO metadata", () => {
   it("generates canonical and hreflang metadata for english homepage", async () => {
@@ -19,5 +21,24 @@ describe("SEO metadata", () => {
     expect((metadata.twitter as { card?: string } | null)?.card).toBe(
       "summary_large_image",
     );
+  });
+
+  it("keeps the legal pages out of search results", async () => {
+    for (const generate of [generateImprintMetadata, generatePrivacyMetadata]) {
+      for (const locale of ["de", "en"]) {
+        const metadata = await generate({
+          params: Promise.resolve({ locale }),
+        });
+        expect(metadata.robots).toEqual({ index: false, follow: true });
+      }
+    }
+  });
+
+  it("lets search engines index the home page", async () => {
+    const metadata = await generateLocaleMetadata({
+      params: Promise.resolve({ locale: "de" }),
+    });
+    const robots = metadata.robots as { index?: boolean } | null | undefined;
+    expect(robots?.index).not.toBe(false);
   });
 });

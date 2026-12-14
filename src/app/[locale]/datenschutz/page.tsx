@@ -25,6 +25,8 @@ export async function generateMetadata({
   return {
     title: t.meta.title,
     description: t.meta.description,
+    // Legal pages stay reachable but out of search results.
+    robots: { index: false, follow: true },
     alternates: {
       canonical: canonicalPath,
       languages: {

@@ -1,56 +1,20 @@
 import { MetadataRoute } from "next";
 import { getSiteUrl } from "@/content/site";
 
+/**
+ * Only the home pages are listed: Impressum and Datenschutz are `noindex`,
+ * and a sitemap should hold just the pages meant for search results.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const locales = ["de", "en"];
   const lastModified = new Date().toISOString();
+  const languages = { de: baseUrl, en: `${baseUrl}/en` };
 
-  const localizedUrl = (locale: "de" | "en", path: string) => {
-    const normalizedPath = path === "/" ? "" : path;
-    return locale === "en"
-      ? `${baseUrl}/en${normalizedPath}`
-      : `${baseUrl}${normalizedPath}`;
-  };
-
-  const localeUrls = locales.flatMap((locale) => [
-    {
-      url: localizedUrl(locale as "de" | "en", "/"),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 1,
-      alternates: {
-        languages: {
-          de: localizedUrl("de", "/"),
-          en: localizedUrl("en", "/"),
-        },
-      },
-    },
-    {
-      url: localizedUrl(locale as "de" | "en", "/impressum"),
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-      alternates: {
-        languages: {
-          de: localizedUrl("de", "/impressum"),
-          en: localizedUrl("en", "/impressum"),
-        },
-      },
-    },
-    {
-      url: localizedUrl(locale as "de" | "en", "/datenschutz"),
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-      alternates: {
-        languages: {
-          de: localizedUrl("de", "/datenschutz"),
-          en: localizedUrl("en", "/datenschutz"),
-        },
-      },
-    },
-  ]);
-
-  return localeUrls;
+  return (["de", "en"] as const).map((locale) => ({
+    url: languages[locale],
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 1,
+    alternates: { languages },
+  }));
 }
